@@ -100,7 +100,7 @@ const Index = () => {
               <span className="gold-text">Culture.</span>
             </motion.h1>
             <motion.p variants={fadeUp} custom={2} className="text-base md:text-lg text-muted-foreground max-w-xl mb-12 leading-relaxed font-light">
-              We connect the world's most exciting brands with Africa's finest creators who shape culture. Strategy, talent, content — all under one roof.
+              We connect the world's most exciting brands with Africa's finest creators who shape culture. Strategy, talent, content, all under one roof.
             </motion.p>
             <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-5">
               <Link
