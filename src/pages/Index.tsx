@@ -1,11 +1,15 @@
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Users, TrendingUp, Eye, Star, Megaphone, Sparkles, Target } from "lucide-react";
-import heroBg from "@/assets/creator-1.jpg";
 import creator1 from "@/assets/creator-1.jpg";
 import creator2 from "@/assets/creator-2.jpg";
 import creator3 from "@/assets/creator-3.jpg";
 import creator4 from "@/assets/creator-4.jpg";
+import hero1 from "@/assets/hero1.jpg";
+import hero2 from "@/assets/hero2.jpg";
+import hero3 from "@/assets/hero3.jpg";
+import hero4 from "@/assets/hero4.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -44,13 +48,35 @@ const testimonials = [
   { quote: "From strategy to execution, the team delivered beyond our expectations. A true partner in the creator economy.", author: "GTB", role: "Brand Partner" },
 ];
 
+const heroImages = [hero1, hero2, hero3, hero4];
+
 const Index = () => {
+  const [currentImage, setCurrentImage] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) =>
+        prev === heroImages.length - 1 ? 0 : prev + 1
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
   return (
     <div className="overflow-hidden">
       {/* Hero - Full Screen Cinematic */}
       <section className="relative min-h-screen flex items-center justify-center">
         <div className="absolute inset-0">
-          <img src={heroBg} alt="African creators in a creative studio" className="w-full h-full object-cover" />
+          <motion.img
+            key={currentImage}
+            src={heroImages[currentImage]}
+            alt="African creators in a creative studio"
+            className="w-full h-full object-cover absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-transparent" />
         </div>
