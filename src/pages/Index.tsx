@@ -54,6 +54,11 @@ const Index = () => {
   const [currentImage, setCurrentImage] = useState(0);
 
   useEffect(() => {
+    heroImages.forEach((image) => {
+      const img = new Image();
+      img.src = image;
+    });
+
     const interval = setInterval(() => {
       setCurrentImage((prev) =>
         prev === heroImages.length - 1 ? 0 : prev + 1
@@ -62,6 +67,7 @@ const Index = () => {
 
     return () => clearInterval(interval);
   }, []);
+
   return (
     <div className="overflow-hidden">
       {/* Hero - Full Screen Cinematic */}
