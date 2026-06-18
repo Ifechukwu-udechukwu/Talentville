@@ -1,15 +1,19 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Users, TrendingUp, Eye, Star, Megaphone, Sparkles, Target } from "lucide-react";
+import { ArrowRight, Users, TrendingUp, Eye, Star, Film, Megaphone, Sparkles, Target } from "lucide-react";
 import creator1 from "@/assets/creator-1.jpg";
 import creator2 from "@/assets/creator-2.jpg";
 import creator3 from "@/assets/creator-3.jpg";
 import creator4 from "@/assets/creator-4.jpg";
-import hero1 from "@/assets/hero1.jpg";
-import hero2 from "@/assets/hero2.jpg";
-import hero3 from "@/assets/hero3.jpg";
-import hero4 from "@/assets/hero4.jpg";
+import hero1 from "@/assets/hero1.jpeg";
+import hero2 from "@/assets/hero2.jpeg";
+import hero3 from "@/assets/hero3.jpeg";
+import hero4 from "@/assets/hero4.jpeg";
+import hero5 from "@/assets/hero5.jpeg";
+import hero6 from "@/assets/hero6.jpeg";
+import hero7 from "@/assets/hero7.jpeg";
+import hero8 from "@/assets/hero8.jpeg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -26,11 +30,11 @@ const stats = [
   { value: "98%", label: "Client Retention", icon: Star },
 ];
 
-const services = [
-  { icon: Users, title: "Influencer Booking", desc: "Discover, negotiate, and manage creator partnerships at scale across Africa and beyond." },
-  { icon: Megaphone, title: "Brand Campaigns", desc: "Full-service influencer marketing and social media campaigns that move culture." },
-  { icon: Sparkles, title: "Experiential Marketing", desc: "Brand activations and event-driven influencer experiences that captivate audiences." },
-  { icon: Target, title: "Creative Strategy", desc: "Campaign ideation, brand storytelling, and digital strategy rooted in African creativity." },
+const pillars = [
+  { icon: Users, title: "Talent & Creator Networks", desc: "Connecting talent with platforms, brands and audiences." },
+  { icon: Megaphone, title: "Influencer Campaigns & Brand Storytelling", desc: "Driving visibility, engagement and measurable brand impact." },
+  { icon: Sparkles, title: "Productions & Creative Experiences", desc: "Creating memorable experiences that connect people with ideas and culture." },
+  { icon: Film, title: "Media & Film", desc: "Crafting stories that inspire, influence and move audiences to action." },
 ];
 
 const creators = [
@@ -48,7 +52,7 @@ const testimonials = [
   { quote: "From strategy to execution, the team delivered beyond our expectations. A true partner in the creator economy.", author: "GTB", role: "Brand Partner" },
 ];
 
-const heroImages = [hero1, hero2, hero3, hero4];
+const heroImages = [hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8];
 
 const Index = () => {
   const [currentImage, setCurrentImage] = useState(0);
@@ -144,24 +148,58 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Services */}
+      {/* What We Do */}
       <section className="py-32">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="mb-20"
+          >
             <div className="editorial-divider mb-6" />
-            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">What We Do</p>
-            <h2 className="text-4xl md:text-6xl font-display font-bold leading-tight">Full-spectrum creator<br /><span className="italic font-normal">marketing</span> services.</h2>
+            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
+              What We Do
+            </p>
+            <h2 className="text-4xl md:text-6xl font-display font-bold leading-tight">
+              Four pillars.
+              <br />
+              <span className="italic font-normal">One ecosystem.</span>
+            </h2>
           </motion.div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.map((service, i) => (
-              <motion.div key={service.title} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.7 }}
+            {pillars.map((p, i) => (
+              <motion.div
+                key={p.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.7 }}
                 className="group glass-gold rounded-sm p-10 md:p-12 hover:border-gold/30 transition-all duration-500"
               >
-                <service.icon className="text-gold mb-6" size={32} />
-                <h3 className="font-display text-2xl font-semibold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
+                <p.icon className="text-gold mb-6" size={32} />
+                <h3 className="font-display text-2xl font-semibold mb-3">
+                  {p.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {p.desc}
+                </p>
               </motion.div>
             ))}
+          </div>
+
+          {/* Button */}
+          <div className="flex justify-center mt-12">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-3 rounded-sm px-8 py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground transition-all hover:opacity-90 glow-gold"
+              style={{ background: "var(--gradient-gold)" }}
+            >
+              Explore Our Services
+              <ArrowRight size={14} />
+            </Link>
           </div>
         </div>
       </section>
