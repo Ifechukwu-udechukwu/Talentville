@@ -20,9 +20,9 @@ const fadeUp = {
 };
 
 const stats = [
-  { value: "500M+", label: "Total Reach", icon: Eye },
+  { value: "200M+", label: "Total Reach", icon: Eye },
   { value: "2,000+", label: "Creators", icon: Users },
-  { value: "850+", label: "Campaigns", icon: Megaphone },
+  { value: "100+", label: "Campaigns", icon: Megaphone },
   { value: "98%", label: "Client Retention", icon: Star },
 ];
 
