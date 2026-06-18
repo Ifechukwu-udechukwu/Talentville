@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "@/assets/logo.png";
 
 const navItems = [
   { label: "About", href: "/about" },
@@ -22,14 +23,23 @@ const Navbar = () => {
         <Link
           to="/"
           onClick={() => setOpen(false)}
-          className="flex flex-col items-start leading-none"
+          className="flex items-center gap-3"
         >
-          <span className="font-display text-xl md:text-2xl font-bold tracking-wide gold-text">
-            The Talentville
-          </span>
-          <span className="text-[10px] md:text-xs font-body font-medium tracking-[0.35em] uppercase text-gold/70">
-            Africa
-          </span>
+          <img
+            src={logo}
+            alt="Talentville Africa Logo"
+            className="h-12 w-auto"
+          />
+
+          <div className="flex flex-col items-start leading-none">
+            <span className="font-display text-xl md:text-2xl font-bold tracking-wide gold-text">
+              The Talentville
+            </span>
+
+            <span className="text-[10px] md:text-xs font-body font-medium tracking-[0.35em] uppercase text-gold/70">
+              Africa
+            </span>
+          </div>
         </Link>
 
         {/* Desktop */}
