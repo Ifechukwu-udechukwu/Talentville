@@ -7,7 +7,7 @@ import logo from "@/assets/logo.png";
 const navItems = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Talent", href: "/creators" },
+  { label: "LOUD URBAN CHOIR", href: "/creators" },
   { label: "Campaigns", href: "/campaigns" },
   { label: "For Brands", href: "/for-brands" },
   { label: "Contact", href: "/contact" },
@@ -59,7 +59,7 @@ const Navbar = () => {
             className="inline-flex items-center justify-center rounded-sm px-6 py-2.5 text-xs font-bold tracking-wider uppercase text-gold-foreground transition-all hover:opacity-90 glow-gold"
             style={{ background: "var(--gradient-gold)" }}
           >
-            Start a Campaign
+            Book Us
           </Link>
         </div>
 
@@ -95,7 +95,7 @@ const Navbar = () => {
                 className="inline-flex items-center justify-center rounded-sm px-6 py-3 text-xs font-bold tracking-wider uppercase text-gold-foreground"
                 style={{ background: "var(--gradient-gold)" }}
               >
-                Start a Campaign
+                Book Us
               </Link>
             </div>
           </motion.div>

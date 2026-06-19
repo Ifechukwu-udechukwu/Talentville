@@ -15,12 +15,31 @@ const Footer = () => {
               We turn creators into campaigns and campaigns into culture.
             </p>
             <div className="flex gap-5 mt-8">
-              {[Instagram, Twitter, Linkedin, Youtube].map((Icon, i) => (
-                <a key={i} href="#" className="text-muted-foreground hover:text-gold transition-colors">
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
+  {[
+    {
+      icon: Instagram,
+      link: "https://instagram.com/talentvilleafrica",
+    },
+    {
+      icon: Linkedin,
+      link: "https://www.linkedin.com/company/the-talentville-agency/",
+    },
+    {
+      icon: Youtube,
+      link: "https://youtube.com/@thetalentvilleafrica7802",
+    },
+  ].map(({ icon: Icon, link }, i) => (
+    <a
+      key={i}
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-muted-foreground hover:text-gold transition-colors"
+    >
+      <Icon size={18} />
+    </a>
+  ))}
+</div>
           </div>
 
           <div>
@@ -45,7 +64,7 @@ const Footer = () => {
 
           <div>
             <h4 className="font-display font-semibold text-sm mb-6 text-gold">Get in Touch</h4>
-            <p className="text-sm text-muted-foreground">hello@thetalentville.africa</p>
+            <p className="text-sm text-muted-foreground">hello@talentville.africa</p>
             <p className="text-sm text-muted-foreground mt-3">Lagos • Canada • USA</p>
           </div>
         </div>

@@ -14,6 +14,13 @@ import hero5 from "@/assets/hero5.jpeg";
 import hero6 from "@/assets/hero6.jpeg";
 import hero7 from "@/assets/hero7.jpeg";
 import hero8 from "@/assets/hero8.jpeg";
+import johnvents from "@/assets/johnvents.png";
+import sage from "@/assets/sage.jpeg";
+import gtb from "@/assets/gtb.png";
+import rena from "@/assets/rena.png";
+import eco from "@/assets/eco.webp";
+import nlng from "@/assets/nlng.jpeg";
+import brand from "@/assets/brand.jpeg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -37,14 +44,21 @@ const pillars = [
   { icon: Film, title: "Media & Film", desc: "Crafting stories that inspire, influence and move audiences to action." },
 ];
 
-const creators = [
-  { name: "Fashion & Lifestyle", niche: "Visual Storytelling", followers: "2.4M", engagement: "4.8%", image: creator1 },
-  { name: "Film & Production", niche: "Cinematic Content", followers: "1.8M", engagement: "5.2%", image: creator2 },
-  { name: "Music & Culture", niche: "Audio & Voice", followers: "3.1M", engagement: "6.1%", image: creator3 },
-  { name: "Post-Production", niche: "Editing & VFX", followers: "900K", engagement: "7.3%", image: creator4 },
+const workTiles = [
+  { label: "Brands", image: brand },
+  { label: "Productions", image: creator2 },
+  { label: "Experiences", image: creator3 },
+  { label: "Talent", image: creator4 },
 ];
 
-const brands = ["Johnvents", "Capital Sage", "GTB", "Renaissance Capital", "Ecobank", "NLNG"];
+const brands = [
+  { name: "Johnvents", logo: johnvents },
+  { name: "Capital Sage", logo: sage },
+  { name: "GTB", logo: gtb },
+  { name: "Renaissance Capital", logo: rena },
+  { name: "Ecobank", logo: eco },
+  { name: "NLNG", logo: nlng },
+];
 
 const testimonials = [
   { quote: "The Talentville Africa transformed our brand presence. The creators they matched us with felt authentic and drove real results.", author: "Johnvents", role: "Brand Partner" },
@@ -114,12 +128,7 @@ const Index = () => {
               >
                 Book Talent <ArrowRight size={14} />
               </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-3 rounded-sm px-8 py-4 text-xs font-bold tracking-widest uppercase border border-gold/30 text-gold hover:bg-gold/10 transition-all"
-              >
-                Start a Campaign
-              </Link>
+
             </motion.div>
           </motion.div>
         </div>
@@ -128,8 +137,6 @@ const Index = () => {
           transition={{ duration: 2, repeat: Infinity }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-[10px] tracking-[0.3em] uppercase text-gold/50">Scroll</span>
-          <div className="w-px h-8 bg-gradient-to-b from-gold/50 to-transparent" />
         </motion.div>
       </section>
 
@@ -145,6 +152,22 @@ const Index = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Who We Are */}
+      <section className="py-32 border-y border-gold/10">
+        <div className="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-16 items-center">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
+            <div className="editorial-divider mb-6" />
+            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Who We Are</p>
+            <h2 className="text-4xl md:text-6xl font-display font-bold leading-tight">
+              We Engineer <span className="italic font-normal">Visibility.</span>
+            </h2>
+          </motion.div>
+          <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.15 }} className="text-base md:text-lg text-muted-foreground leading-relaxed font-light">
+            We sit at the intersection of strategy, talent and culture — designing the platforms, partnerships and stories that move brands, audiences and institutions forward. Influence is not accidental. It is designed.
+          </motion.p>
         </div>
       </section>
 
@@ -204,36 +227,28 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Featured Creators */}
+      {/* Our Work tiles */}
       <section className="py-32 bg-card/40">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}
-            className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6"
-          >
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
             <div>
               <div className="editorial-divider mb-6" />
-              <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Our Talent</p>
-              <h2 className="text-4xl md:text-6xl font-display font-bold">Featured <span className="italic font-normal">Creators</span></h2>
+              <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Our Work</p>
+              <h2 className="text-4xl md:text-6xl font-display font-bold">Brands. Productions.<br /><span className="italic font-normal">Experiences. Talent.</span></h2>
             </div>
             <Link to="/creators" className="text-xs font-semibold tracking-widest uppercase text-gold hover:text-gold-light flex items-center gap-2 transition-colors">
-              View full roster <ArrowRight size={12} />
+              View impact stories <ArrowRight size={12} />
             </Link>
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {creators.map((creator, i) => (
-              <motion.div key={creator.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.7 }}
-                className="group glass-gold rounded-sm overflow-hidden hover:border-gold/40 transition-all duration-500 cursor-pointer"
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {workTiles.map((tile, i) => (
+              <motion.div key={tile.label} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.7 }}
+                className="relative h-80 group overflow-hidden rounded-sm glass-gold"
               >
-                <div className="h-56 overflow-hidden">
-                  <img src={creator.image} alt={creator.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display font-semibold text-lg">{creator.name}</h3>
-                  <p className="text-xs text-gold mt-1 tracking-wide">{creator.niche}</p>
-                  <div className="flex justify-between mt-5 text-xs text-muted-foreground">
-                    <span>{creator.followers} followers</span>
-                    <span>{creator.engagement} engagement</span>
-                  </div>
+                <img src={tile.image} alt={tile.label} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <p className="font-display text-2xl font-bold gold-text">{tile.label}</p>
                 </div>
               </motion.div>
             ))}
@@ -241,20 +256,48 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Brands */}
-      <section className="py-24 border-y border-gold/10">
+      {/* The Company We Keep — sliding logos + testimonials */}
+      <section className="py-32 border-y border-gold/10">
         <div className="container mx-auto px-4 md:px-8">
-          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-center text-muted-foreground mb-14">Trusted by Leading Brands</p>
-          <div className="flex flex-wrap justify-center gap-x-16 gap-y-8">
-            {brands.map((brand) => (
-              <span key={brand} className="font-display text-2xl md:text-3xl font-bold text-muted-foreground/25 hover:text-gold/60 transition-colors duration-500 cursor-default">
-                {brand}
-              </span>
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-16 text-center">
+            <div className="editorial-divider mx-auto mb-6" />
+            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">The Company We Keep</p>
+            <h2 className="text-4xl md:text-6xl font-display font-bold">Brands, institutions<br />& partners we <span className="italic font-normal">keep.</span></h2>
+          </motion.div>
+        </div>
+
+        {/* Sliding logos marquee */}
+        <div className="relative overflow-hidden mb-20" aria-label="Partner brands">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+          <div className="flex w-max animate-marquee gap-16 md:gap-24 px-8 items-center">
+
+            {[...brands, ...brands, ...brands].map((brand, i) => (
+
+              <div
+                key={`${brand.name}-${i}`}
+                className="flex items-center gap-4 whitespace-nowrap group"
+              >
+
+                <img
+                  src={brand.logo}
+                  alt={brand.name}
+                  className="h-10 md:h-14 w-auto object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-500"
+                />
+
+                <span
+                  className="font-display text-3xl md:text-4xl font-bold text-muted-foreground/30 group-hover:text-gold/70 transition-colors duration-500"
+                >
+                  {brand.name}
+                </span>
+
+              </div>
+
             ))}
+
           </div>
         </div>
       </section>
-
       {/* Testimonials */}
       <section className="py-32">
         <div className="container mx-auto px-4 md:px-8">
@@ -296,7 +339,7 @@ const Index = () => {
                 className="inline-flex items-center gap-3 rounded-sm px-10 py-5 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold"
                 style={{ background: "var(--gradient-gold)" }}
               >
-                Start a Campaign <ArrowRight size={14} />
+                Work With Us <ArrowRight size={14} />
               </Link>
             </div>
           </motion.div>
