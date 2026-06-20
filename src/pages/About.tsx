@@ -49,31 +49,6 @@ const About = () => (
         </div>
       </div>
     </section>
-
-    {/* Team */}
-    <section className="py-32 bg-card/40">
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-20">
-          <div className="editorial-divider mb-6" />
-          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Our Team</p>
-          <h2 className="text-4xl md:text-6xl font-display font-bold">The <span className="italic font-normal">people</span> behind the magic.</h2>
-        </motion.div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {team.map((member, i) => (
-            <motion.div key={member.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.7 }}
-              className="glass-gold rounded-sm p-8"
-            >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-gold to-gold-dark mb-6 flex items-center justify-center text-gold-foreground font-display font-bold text-lg">
-                {member.name.split(" ").map(n => n[0]).join("")}
-              </div>
-              <h3 className="font-display text-lg font-semibold">{member.name}</h3>
-              <p className="text-xs text-gold mt-1 tracking-wide">{member.role}</p>
-              <p className="text-sm text-muted-foreground mt-4 leading-relaxed">{member.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
   </div>
 );
 
