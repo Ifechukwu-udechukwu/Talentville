@@ -69,7 +69,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-sm mb-6 text-gold">Services</h4>
             <div className="flex flex-col gap-4">
-              {["Influencer campaigns & brand ", "storytelling ", "Media & film ", "Events & Creative experiences", "Talent & creators networks"].map((item) => (
+              {["Influencer campaigns & brand storytelling  ", "Media & film ", "Events & Creative experiences", "Talent & creators networks"].map((item) => (
                 <span key={item} className="text-sm text-muted-foreground">{item}</span>
               ))}
             </div>
