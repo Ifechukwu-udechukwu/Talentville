@@ -7,10 +7,10 @@ import logo from "@/assets/logo.png";
 const navItems = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "LOUD URBAN CHOIR", href: "/creators" },
-  { label: "Campaigns", href: "/campaigns" },
-  { label: "For Brands", href: "/for-brands" },
-  { label: "Contact", href: "/contact" },
+  { label: "our work", href: "/our-work" },
+  { label: "loud urban choir", href: "/loud-urban-choir" },
+  { label: "our team", href: "/our-team" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 const Navbar = () => {

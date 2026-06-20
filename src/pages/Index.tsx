@@ -8,7 +8,6 @@ import creator3 from "@/assets/creator-3.jpg";
 import creator4 from "@/assets/creator-4.jpg";
 import hero1 from "@/assets/hero1.jpeg";
 import hero2 from "@/assets/hero2.jpeg";
-import hero3 from "@/assets/hero3.jpeg";
 import hero4 from "@/assets/hero4.jpeg";
 import hero5 from "@/assets/hero5.jpeg";
 import hero6 from "@/assets/hero6.jpeg";
@@ -66,25 +65,27 @@ const testimonials = [
   { quote: "From strategy to execution, the team delivered beyond our expectations. A true partner in the creator economy.", author: "GTB", role: "Brand Partner" },
 ];
 
-const heroImages = [hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8];
+const heroImages = [hero1, hero2, hero4, hero5, hero6, hero7, hero8];
 
 const Index = () => {
   const [currentImage, setCurrentImage] = useState(0);
 
-  useEffect(() => {
-    heroImages.forEach((image) => {
-      const img = new Image();
-      img.src = image;
-    });
+ useEffect(() => {
 
-    const interval = setInterval(() => {
-      setCurrentImage((prev) =>
-        prev === heroImages.length - 1 ? 0 : prev + 1
-      );
-    }, 5000);
+  heroImages.forEach((image) => {
+    const img = new Image();
+    img.src = image;
+  });
 
-    return () => clearInterval(interval);
-  }, []);
+  const interval = setInterval(() => {
+    setCurrentImage((prev) =>
+      prev === heroImages.length - 1 ? 0 : prev + 1
+    );
+  }, 5000);
+
+  return () => clearInterval(interval);
+
+}, []);
 
   return (
     <div className="overflow-hidden">
@@ -107,26 +108,25 @@ const Index = () => {
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <motion.div initial="hidden" animate="visible" className="max-w-4xl">
             <motion.div variants={fadeUp} custom={0} className="editorial-divider mb-8" />
-            <motion.p variants={fadeUp} custom={0} className="text-xs font-body font-semibold tracking-[0.4em] uppercase text-gold mb-8">
-              Africa's Premier Creator Agency
+            <motion.p
+              variants={fadeUp}
+              custom={1}
+              className="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-muted-foreground mb-6"
+            >
+              Building the bridge between
             </motion.p>
-            <motion.h1 variants={fadeUp} custom={1} className="text-5xl md:text-7xl lg:text-[6.5rem] font-display font-bold leading-[0.9] tracking-tight mb-8">
-              Where Brands
+           <motion.h1 variants={fadeUp} custom={2} className="font-display font-bold leading-[0.9] tracking-tight mb-10 text-5xl md:text-7xl lg:text-[7.5rem]">
+              <span className="italic font-normal">Talent,</span> <span className="italic font-normal">Culture</span>
               <br />
-              Meet <span className="italic font-normal">African</span>
-              <br />
-              <span className="gold-text">Culture.</span>
+              & <span className="gold-text">Impact.</span>
             </motion.h1>
-            <motion.p variants={fadeUp} custom={2} className="text-base md:text-lg text-muted-foreground max-w-xl mb-12 leading-relaxed font-light">
-              We connect the world's most exciting brands with Africa's finest creators who shape culture. Strategy, talent, content, all under one roof.
-            </motion.p>
             <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-5">
               <Link
                 to="/creators"
                 className="inline-flex items-center gap-3 rounded-sm px-8 py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground transition-all hover:opacity-90 glow-gold"
                 style={{ background: "var(--gradient-gold)" }}
               >
-                Book Talent <ArrowRight size={14} />
+                OUR TEAM <ArrowRight size={14} />
               </Link>
 
             </motion.div>
@@ -166,7 +166,7 @@ const Index = () => {
             </h2>
           </motion.div>
           <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.15 }} className="text-base md:text-lg text-muted-foreground leading-relaxed font-light">
-            We sit at the intersection of strategy, talent and culture — designing the platforms, partnerships and stories that move brands, audiences and institutions forward. Influence is not accidental. It is designed.
+            We sit at the intersection of strategy, talent and culture, designing the platforms, partnerships and stories that move brands, audiences and institutions forward. Influence is not accidental. It is designed.
           </motion.p>
         </div>
       </section>
@@ -262,7 +262,7 @@ const Index = () => {
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-16 text-center">
             <div className="editorial-divider mx-auto mb-6" />
             <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">The Company We Keep</p>
-            <h2 className="text-4xl md:text-6xl font-display font-bold">Brands, institutions<br />& partners we <span className="italic font-normal">keep.</span></h2>
+            <h2 className="text-4xl md:text-6xl font-display font-bold">Brands we <span className="italic font-normal">keep.</span></h2>
           </motion.div>
         </div>
 
@@ -332,14 +332,14 @@ const Index = () => {
             <div className="absolute inset-0 opacity-10" style={{ background: "var(--gradient-gold)" }} />
             <div className="relative z-10">
               <div className="editorial-divider mx-auto mb-8" />
-              <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">Ready to go <span className="italic font-normal">viral?</span></h2>
-              <p className="text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed">Let's build campaigns that don't just reach audiences — they move African culture forward.</p>
+               <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">Let's build the <span className="italic font-normal">next chapter.</span></h2>
+              <p className="text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed">Every great collaboration starts with a conversation.</p>
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-3 rounded-sm px-10 py-5 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold"
                 style={{ background: "var(--gradient-gold)" }}
               >
-                Work With Us <ArrowRight size={14} />
+                contact Us <ArrowRight size={14} />
               </Link>
             </div>
           </motion.div>

@@ -12,42 +12,55 @@ const Footer = () => {
               <span className="text-[10px] font-body font-medium tracking-[0.35em] uppercase text-gold/70">Africa</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              We turn creators into campaigns and campaigns into culture.
+              Building the bridge between talent, culture and impact.
             </p>
             <div className="flex gap-5 mt-8">
-  {[
-    {
-      icon: Instagram,
-      link: "https://instagram.com/talentvilleafrica",
-    },
-    {
-      icon: Linkedin,
-      link: "https://www.linkedin.com/company/the-talentville-agency/",
-    },
-    {
-      icon: Youtube,
-      link: "https://youtube.com/@thetalentvilleafrica7802",
-    },
-  ].map(({ icon: Icon, link }, i) => (
-    <a
-      key={i}
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-muted-foreground hover:text-gold transition-colors"
-    >
-      <Icon size={18} />
-    </a>
-  ))}
-</div>
+              {[
+                {
+                  icon: Instagram,
+                  link: "https://instagram.com/talentvilleafrica",
+                },
+                {
+                  icon: Linkedin,
+                  link: "https://www.linkedin.com/company/the-talentville-agency/",
+                },
+                {
+                  icon: Youtube,
+                  link: "https://youtube.com/@thetalentvilleafrica7802",
+                },
+              ].map(({ icon: Icon, link }, i) => (
+                <a
+                  key={i}
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-gold transition-colors"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div>
-            <h4 className="font-display font-semibold text-sm mb-6 text-gold">Company</h4>
+            <h4 className="font-display font-semibold text-sm mb-6 text-gold">
+              Company
+            </h4>
+
             <div className="flex flex-col gap-4">
-              {["About", "Services", "Campaigns", "Contact"].map((item) => (
-                <Link key={item} to={`/${item.toLowerCase()}`} className="text-sm text-muted-foreground hover:text-gold transition-colors">
-                  {item}
+              {[
+                { name: "About", link: "/about" },
+                { name: "Services", link: "/services" },
+                { name: "Our Work", link: "/our-work" },
+                { name: "Loud Urban Choir", link: "/loud-urban-choir" },
+                { name: "Contact", link: "/contact" },
+              ].map((item) => (
+                <Link
+                  key={item.link}
+                  to={item.link}
+                  className="text-sm text-muted-foreground hover:text-gold transition-colors"
+                >
+                  {item.name}
                 </Link>
               ))}
             </div>
@@ -56,7 +69,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-sm mb-6 text-gold">Services</h4>
             <div className="flex flex-col gap-4">
-              {["Influencer Booking", "Brand Campaigns", "Experiential Marketing", "Creative Strategy"].map((item) => (
+              {["Influencer campaigns & brand ", "storytelling ", "Media & film ", "Events & Creative experiences", "Talent & creators networks"].map((item) => (
                 <span key={item} className="text-sm text-muted-foreground">{item}</span>
               ))}
             </div>
@@ -64,7 +77,7 @@ const Footer = () => {
 
           <div>
             <h4 className="font-display font-semibold text-sm mb-6 text-gold">Get in Touch</h4>
-            <p className="text-sm text-muted-foreground">hello@talentville.africa</p>
+            <p className="text-sm text-muted-foreground">info@talentvilleafrica.com </p>
             <p className="text-sm text-muted-foreground mt-3">Lagos • Canada • USA</p>
           </div>
         </div>

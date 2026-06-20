@@ -7,11 +7,11 @@ import Layout from "./components/Layout";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Services from "./pages/Services";
-import Creators from "./pages/Creators";
-import Campaigns from "./pages/Campaigns";
-import ForBrands from "./pages/ForBrands";
+import LoudUrbanChoir from "./pages/LoudUrbanChoir";
+import OurWork from "./pages/OurWork";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import OurTeam from "./pages/OurTeam";
 
 const queryClient = new QueryClient();
 
@@ -26,9 +26,9 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/creators" element={<Creators />} />
-            <Route path="/campaigns" element={<Campaigns />} />
-            <Route path="/for-brands" element={<ForBrands />} />
+            <Route path="/loud-urban-choir" element={<LoudUrbanChoir />} />
+            <Route path="/our-work" element={<OurWork />} />
+            <Route path="/our-team" element={<OurTeam />} />
             <Route path="/contact" element={<Contact />} />
           </Route>
           <Route path="*" element={<NotFound />} />
