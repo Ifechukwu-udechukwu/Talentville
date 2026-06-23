@@ -22,6 +22,8 @@ import eco8 from "@/assets/eco8.jpg";
 import eco9 from "@/assets/eco9.jpg";
 import eco10 from "@/assets/eco10.jpg";
 import eventvideo3 from "@/assets/event-video3.mp4"
+import eventvideo4 from "@/assets/event-video4.mp4"
+
 
 
 
@@ -158,6 +160,7 @@ images: mediaImages,
 
 videos:[
 eventvideo3,
+eventvideo4
 ]
 
 
