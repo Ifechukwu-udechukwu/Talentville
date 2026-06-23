@@ -21,11 +21,8 @@ import eco7 from "@/assets/eco7.jpg";
 import eco8 from "@/assets/eco8.jpg";
 import eco9 from "@/assets/eco9.jpg";
 import eco10 from "@/assets/eco10.jpg";
-import eventVideo1 from "@/assets/event-video1.mp4";
-import eventVideo2 from "@/assets/event-video2.mp4";
+
 import eventVideo3 from "@/assets/event-video3.mp4";
-import eventVideo4 from "@/assets/event-video4.mp4";
-import eventVideo5 from "@/assets/event-video5.mp4";
 
 
 const mediaImages = Object.values(
@@ -161,11 +158,8 @@ images: mediaImages,
 
 videos:[
 
-eventVideo1,
-eventVideo2,
 eventVideo3,
-eventVideo4,
-eventVideo5
+
 
 ]
 
