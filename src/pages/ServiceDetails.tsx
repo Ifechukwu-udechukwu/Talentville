@@ -151,39 +151,38 @@ const ServiceDetails = () => {
 
 
 
-              {/* Images */}
-              <h3 className="text-xl font-bold mb-5">
-                Behind The Scenes
-              </h3>
+             {/* Images */}
+<h3 className="text-xl font-bold mb-5">
+  Behind The Scenes
+</h3>
 
 
+<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-12">
 
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+{campaign.images.map((img,index)=>(
 
 
-                {campaign.images.map((img,index)=>(
+<div
+key={index}
+className="aspect-square rounded-lg overflow-hidden bg-black/10"
+>
 
 
-                  <div
-                    key={index}
-                    className="h-72 rounded-lg overflow-hidden bg-black/10"
-                  >
-
-                    <img
-                      src={img}
-                      alt={`${campaign.name}-${index}`}
-                      className="w-full h-full object-contain"
-                    />
+<img
+src={img}
+alt={`${campaign.name}-${index}`}
+className="w-full h-full object-cover"
+/>
 
 
-                  </div>
+</div>
 
 
-                ))}
+))}
 
 
-              </div>
+</div>
 
 
 
