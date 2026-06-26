@@ -6,6 +6,11 @@ import servicesHero from "@/assets/services-hero.jpg";
 
 const sections = [
 
+
+  // ===============================
+  // INFLUENCER CAMPAIGNS
+  // ===============================
+
   {
     slug: "influencer-campaigns",
 
@@ -23,6 +28,12 @@ const sections = [
     "Driving visibility, engagement and measurable brand impact through creator-led narratives.",
   },
 
+
+
+
+  // ===============================
+  // MEDIA & FILM
+  // ===============================
 
   {
     slug: "media-film",
@@ -42,8 +53,15 @@ const sections = [
   },
 
 
+
+
+
+  // ===============================
+  // PRODUCTIONS & CREATIVE EXPERIENCES
+  // ===============================
+
   {
-    slug: "creative-experiences",
+    slug: "productions-experiences",
 
     icon: Sparkles,
 
@@ -59,6 +77,13 @@ const sections = [
     "Creating memorable experiences that connect people with ideas and culture.",
   },
 
+
+
+
+
+  // ===============================
+  // TALENT NETWORKS
+  // ===============================
 
   {
     slug: "talent-networks",
@@ -77,24 +102,36 @@ const sections = [
     "Connecting talent with platforms, brands and audiences."
   }
 
+
 ];
+
 
 
 
 const Services = () => (
 
+
 <div className="overflow-hidden">
+
 
 
 <section className="section-hero min-h-[70vh]">
 
+
+
 <div className="absolute inset-0">
 
+
 <img
+
 src={servicesHero}
+
 alt="Talentville services"
+
 className="w-full h-full object-cover"
+
 />
+
 
 
 <div className="section-hero-overlay" />
@@ -104,7 +141,11 @@ className="w-full h-full object-cover"
 
 
 
+
+
+
 <div className="container mx-auto px-4 md:px-8 relative z-10">
+
 
 
 <motion.div
@@ -120,7 +161,10 @@ className="max-w-3xl"
 >
 
 
+
+
 <div className="editorial-divider mb-6" />
+
 
 
 <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-6">
@@ -130,14 +174,21 @@ Our Services
 </p>
 
 
+
+
 <h1 className="text-5xl md:text-7xl font-display font-bold">
 
-We engineer  {" "}
- <span className="italic font-normal">
-  visibility.
+We engineer{" "}
+
+<span className="italic font-normal">
+
+visibility.
+
 </span>
 
+
 </h1>
+
 
 
 </motion.div>
@@ -152,17 +203,26 @@ We engineer  {" "}
 
 
 
+
+
+
 <section className="py-32">
 
 
+
 <div className="container mx-auto px-4 md:px-8">
+
 
 
 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
 
 
+
+
 {sections.map((s,i)=>(
+
+
 
 
 <Link
@@ -174,14 +234,27 @@ to={`/services/${s.slug}`}
 >
 
 
+
+
 <motion.div
 
 
-initial={{opacity:0,y:40}}
+initial={{
+opacity:0,
+y:40
+}}
 
-whileInView={{opacity:1,y:0}}
 
-viewport={{once:true}}
+whileInView={{
+opacity:1,
+y:0
+}}
+
+
+viewport={{
+once:true
+}}
+
 
 transition={{
 delay:i*0.1,
@@ -189,20 +262,24 @@ duration:0.7
 }}
 
 
+
 className="
-glass-gold 
-rounded-sm 
-p-10 
-md:p-12 
-group 
-hover:border-gold/30 
-transition-all 
+glass-gold
+rounded-sm
+p-10
+md:p-12
+group
+hover:border-gold/30
+transition-all
 duration-500
 cursor-pointer
 "
 
 
 >
+
+
+
 
 
 <s.icon
@@ -215,39 +292,61 @@ size={32}
 
 
 
+
+
+
 <h2 className="font-display text-2xl font-semibold mb-3">
 
+
 {s.title}
+
 
 </h2>
 
 
 
+
+
+
 <p className="text-muted-foreground text-sm leading-relaxed">
+
 
 {s.desc}
 
+
 </p>
+
 
 
 
 </motion.div>
 
 
+
 </Link>
+
+
 
 
 ))}
 
 
 
+
 </div>
 
 
+
+
 </div>
+
+
 
 
 </section>
+
+
+
 
 
 
@@ -255,6 +354,7 @@ size={32}
 
 
 );
+
 
 
 export default Services;
