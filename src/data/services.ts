@@ -273,10 +273,10 @@ role:
 
 
 
-videos:[
-"/videos/visa-video1.mp4",
-"/videos/visa-video2.mp4"
-]
+// videos:[
+// "/videos/visa-video1.mp4",
+// "/videos/visa-video2.mp4"
+// ]
 
 
 },
@@ -382,11 +382,11 @@ images:[
  loud11,loud12,loud13,loud14,loud15,loud16,loud17,loud18,loud19,loud20
 ],
 
-videos:[
+// videos:[
 
-"/videos/loud-video.mp4"
+// "/videos/loud-video.mp4"
 
-]
+// ]
 
 
 }
