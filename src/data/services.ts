@@ -71,26 +71,26 @@ import gtco19 from "@/assets/gtco19.jpg";
 
 
 // Sing With Loud
-// import loud1 from "@/assets/loud1.jpg";
-// import loud2 from "@/assets/loud2.jpg";
-// import loud3 from "@/assets/loud3.jpg";
-// import loud4 from "@/assets/loud4.jpg";
-// import loud5 from "@/assets/loud5.jpg";
-// import loud6 from "@/assets/loud6.jpg";
-// import loud7 from "@/assets/loud7.jpg";
-// import loud8 from "@/assets/loud8.jpg";
-// import loud9 from "@/assets/loud9.jpg";
-// import loud10 from "@/assets/loud10.jpg";
-// import loud11 from "@/assets/loud11.jpg";
-// import loud12 from "@/assets/loud12.jpg";
-// import loud13 from "@/assets/loud13.jpg";
-// import loud14 from "@/assets/loud14.jpg";
-// import loud15 from "@/assets/loud15.jpg";
-// import loud16 from "@/assets/loud16.jpg";
-// import loud17 from "@/assets/loud17.jpg";
-// import loud18 from "@/assets/loud18.jpg";
-// import loud19 from "@/assets/loud19.jpg";
-// import loud20 from "@/assets/loud20.jpg";
+import loud1 from "@/assets/loud1.jpg";
+import loud2 from "@/assets/loud2.jpg";
+import loud3 from "@/assets/loud3.jpg";
+import loud4 from "@/assets/loud4.jpg";
+import loud5 from "@/assets/loud5.jpg";
+import loud6 from "@/assets/loud6.jpg";
+import loud7 from "@/assets/loud7.jpg";
+import loud8 from "@/assets/loud8.jpg";
+import loud9 from "@/assets/loud9.jpg";
+import loud10 from "@/assets/loud10.jpg";
+import loud11 from "@/assets/loud11.jpg";
+import loud12 from "@/assets/loud12.jpg";
+import loud13 from "@/assets/loud13.jpg";
+import loud14 from "@/assets/loud14.jpg";
+import loud15 from "@/assets/loud15.jpg";
+import loud16 from "@/assets/loud16.jpg";
+import loud17 from "@/assets/loud17.jpg";
+import loud18 from "@/assets/loud18.jpg";
+import loud19 from "@/assets/loud19.jpg";
+import loud20 from "@/assets/loud20.jpg";
 
 
 
@@ -377,10 +377,10 @@ role:
 
 
 
-// images:[
-//  loud1,loud2,loud3,loud4,loud5,loud6,loud7,loud8,loud9,loud10,
-//  loud11,loud12,loud13,loud14,loud15,loud16,loud17,loud18,loud19,loud20
-// ],
+images:[
+ loud1,loud2,loud3,loud4,loud5,loud6,loud7,loud8,loud9,loud10,
+ loud11,loud12,loud13,loud14,loud15,loud16,loud17,loud18,loud19,loud20
+],
 
 videos:[
 
