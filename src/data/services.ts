@@ -49,25 +49,25 @@ import bovi20 from "@/assets/bovi20.jpg";
 
 
 // GTCO End-of-Year Concerts
-// import gtco1 from "@/assets/gtco1.jpg";
-// import gtco2 from "@/assets/gtco2.jpg";
-// import gtco3 from "@/assets/gtco3.jpg";
-// import gtco4 from "@/assets/gtco4.jpg";
-// import gtco5 from "@/assets/gtco5.jpg";
-// import gtco6 from "@/assets/gtco6.jpg";
-// import gtco7 from "@/assets/gtco7.jpg";
-// import gtco8 from "@/assets/gtco8.jpg";
-// import gtco9 from "@/assets/gtco9.jpg";
-// import gtco10 from "@/assets/gtco10.jpg";
-// import gtco11 from "@/assets/gtco11.jpg";
-// import gtco12 from "@/assets/gtco12.jpg";
-// import gtco13 from "@/assets/gtco13.jpg";
-// import gtco14 from "@/assets/gtco14.jpg";
-// import gtco15 from "@/assets/gtco15.jpg";
-// import gtco16 from "@/assets/gtco16.jpg";
-// import gtco17 from "@/assets/gtco17.jpg";
-// import gtco18 from "@/assets/gtco18.jpg";
-// import gtco19 from "@/assets/gtco19.jpg";
+import gtco1 from "@/assets/gtco1.jpg";
+import gtco2 from "@/assets/gtco2.jpg";
+import gtco3 from "@/assets/gtco3.jpg";
+import gtco4 from "@/assets/gtco4.jpg";
+import gtco5 from "@/assets/gtco5.jpg";
+import gtco6 from "@/assets/gtco6.jpg";
+import gtco7 from "@/assets/gtco7.jpg";
+import gtco8 from "@/assets/gtco8.jpg";
+import gtco9 from "@/assets/gtco9.jpg";
+import gtco10 from "@/assets/gtco10.jpg";
+import gtco11 from "@/assets/gtco11.jpg";
+import gtco12 from "@/assets/gtco12.jpg";
+import gtco13 from "@/assets/gtco13.jpg";
+import gtco14 from "@/assets/gtco14.jpg";
+import gtco15 from "@/assets/gtco15.jpg";
+import gtco16 from "@/assets/gtco16.jpg";
+import gtco17 from "@/assets/gtco17.jpg";
+import gtco18 from "@/assets/gtco18.jpg";
+import gtco19 from "@/assets/gtco19.jpg";
 
 
 // Sing With Loud
@@ -342,10 +342,10 @@ role:
 
 
 
-// images:[
-//  gtco1,gtco2,gtco3,gtco4,gtco5,gtco6,gtco7,gtco8,gtco9,gtco10,
-//  gtco11,gtco12,gtco13,gtco14,gtco15,gtco16,gtco17,gtco18,gtco19
-// ]
+images:[
+ gtco1,gtco2,gtco3,gtco4,gtco5,gtco6,gtco7,gtco8,gtco9,gtco10,
+ gtco11,gtco12,gtco13,gtco14,gtco15,gtco16,gtco17,gtco18,gtco19
+]
 
 
 },
