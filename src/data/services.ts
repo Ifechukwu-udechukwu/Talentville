@@ -49,48 +49,48 @@ import bovi20 from "@/assets/bovi20.jpg";
 
 
 // GTCO End-of-Year Concerts
-import gtco1 from "@/assets/gtco1.jpg";
-import gtco2 from "@/assets/gtco2.jpg";
-import gtco3 from "@/assets/gtco3.jpg";
-import gtco4 from "@/assets/gtco4.jpg";
-import gtco5 from "@/assets/gtco5.jpg";
-import gtco6 from "@/assets/gtco6.jpg";
-import gtco7 from "@/assets/gtco7.jpg";
-import gtco8 from "@/assets/gtco8.jpg";
-import gtco9 from "@/assets/gtco9.jpg";
-import gtco10 from "@/assets/gtco10.jpg";
-import gtco11 from "@/assets/gtco11.jpg";
-import gtco12 from "@/assets/gtco12.jpg";
-import gtco13 from "@/assets/gtco13.jpg";
-import gtco14 from "@/assets/gtco14.jpg";
-import gtco15 from "@/assets/gtco15.jpg";
-import gtco16 from "@/assets/gtco16.jpg";
-import gtco17 from "@/assets/gtco17.jpg";
-import gtco18 from "@/assets/gtco18.jpg";
-import gtco19 from "@/assets/gtco19.jpg";
+// import gtco1 from "@/assets/gtco1.jpg";
+// import gtco2 from "@/assets/gtco2.jpg";
+// import gtco3 from "@/assets/gtco3.jpg";
+// import gtco4 from "@/assets/gtco4.jpg";
+// import gtco5 from "@/assets/gtco5.jpg";
+// import gtco6 from "@/assets/gtco6.jpg";
+// import gtco7 from "@/assets/gtco7.jpg";
+// import gtco8 from "@/assets/gtco8.jpg";
+// import gtco9 from "@/assets/gtco9.jpg";
+// import gtco10 from "@/assets/gtco10.jpg";
+// import gtco11 from "@/assets/gtco11.jpg";
+// import gtco12 from "@/assets/gtco12.jpg";
+// import gtco13 from "@/assets/gtco13.jpg";
+// import gtco14 from "@/assets/gtco14.jpg";
+// import gtco15 from "@/assets/gtco15.jpg";
+// import gtco16 from "@/assets/gtco16.jpg";
+// import gtco17 from "@/assets/gtco17.jpg";
+// import gtco18 from "@/assets/gtco18.jpg";
+// import gtco19 from "@/assets/gtco19.jpg";
 
 
 // Sing With Loud
-import loud1 from "@/assets/loud1.jpg";
-import loud2 from "@/assets/loud2.jpg";
-import loud3 from "@/assets/loud3.jpg";
-import loud4 from "@/assets/loud4.jpg";
-import loud5 from "@/assets/loud5.jpg";
-import loud6 from "@/assets/loud6.jpg";
-import loud7 from "@/assets/loud7.jpg";
-import loud8 from "@/assets/loud8.jpg";
-import loud9 from "@/assets/loud9.jpg";
-import loud10 from "@/assets/loud10.jpg";
-import loud11 from "@/assets/loud11.jpg";
-import loud12 from "@/assets/loud12.jpg";
-import loud13 from "@/assets/loud13.jpg";
-import loud14 from "@/assets/loud14.jpg";
-import loud15 from "@/assets/loud15.jpg";
-import loud16 from "@/assets/loud16.jpg";
-import loud17 from "@/assets/loud17.jpg";
-import loud18 from "@/assets/loud18.jpg";
-import loud19 from "@/assets/loud19.jpg";
-import loud20 from "@/assets/loud20.jpg";
+// import loud1 from "@/assets/loud1.jpg";
+// import loud2 from "@/assets/loud2.jpg";
+// import loud3 from "@/assets/loud3.jpg";
+// import loud4 from "@/assets/loud4.jpg";
+// import loud5 from "@/assets/loud5.jpg";
+// import loud6 from "@/assets/loud6.jpg";
+// import loud7 from "@/assets/loud7.jpg";
+// import loud8 from "@/assets/loud8.jpg";
+// import loud9 from "@/assets/loud9.jpg";
+// import loud10 from "@/assets/loud10.jpg";
+// import loud11 from "@/assets/loud11.jpg";
+// import loud12 from "@/assets/loud12.jpg";
+// import loud13 from "@/assets/loud13.jpg";
+// import loud14 from "@/assets/loud14.jpg";
+// import loud15 from "@/assets/loud15.jpg";
+// import loud16 from "@/assets/loud16.jpg";
+// import loud17 from "@/assets/loud17.jpg";
+// import loud18 from "@/assets/loud18.jpg";
+// import loud19 from "@/assets/loud19.jpg";
+// import loud20 from "@/assets/loud20.jpg";
 
 
 
@@ -342,10 +342,10 @@ role:
 
 
 
-images:[
- gtco1,gtco2,gtco3,gtco4,gtco5,gtco6,gtco7,gtco8,gtco9,gtco10,
- gtco11,gtco12,gtco13,gtco14,gtco15,gtco16,gtco17,gtco18,gtco19
-]
+// images:[
+//  gtco1,gtco2,gtco3,gtco4,gtco5,gtco6,gtco7,gtco8,gtco9,gtco10,
+//  gtco11,gtco12,gtco13,gtco14,gtco15,gtco16,gtco17,gtco18,gtco19
+// ]
 
 
 },
@@ -377,10 +377,10 @@ role:
 
 
 
-images:[
- loud1,loud2,loud3,loud4,loud5,loud6,loud7,loud8,loud9,loud10,
- loud11,loud12,loud13,loud14,loud15,loud16,loud17,loud18,loud19,loud20
-],
+// images:[
+//  loud1,loud2,loud3,loud4,loud5,loud6,loud7,loud8,loud9,loud10,
+//  loud11,loud12,loud13,loud14,loud15,loud16,loud17,loud18,loud19,loud20
+// ],
 
 videos:[
 
