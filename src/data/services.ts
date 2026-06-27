@@ -273,7 +273,7 @@ role:
 
 
 videos:[
-"/videos/visa-video1.mp4" 
+"/videos/visa-video1.MP4" 
 ]
 
 
