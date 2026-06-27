@@ -23,3 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 src/assets/*.mp4
+public/videos/new/
