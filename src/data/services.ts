@@ -214,7 +214,6 @@ campaigns:[
 
 {
 
-name:"Creative Media & Events",
 
 subtitle:"Behind The Stories",
 
