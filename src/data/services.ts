@@ -214,8 +214,9 @@ campaigns:[
 
 {
 
+logo: johnventsLogo,
 
-subtitle:"Behind The Stories",
+subtitle:"Behind The Scenes",
 
 
 description:

@@ -102,38 +102,31 @@ const ServiceDetails = () => {
 
 
 
-                {/* LOGO */}
+                {/* LOGO + PROJECT NAME */}
 
-                {campaign.logo && (
-
-
-                  <img
-
-                    src={campaign.logo}
-
-                    alt={campaign.name}
-
-                    className="h-20 w-40 object-contain mb-6"
-
-                  />
+                <div className="flex items-center gap-6 mb-6">
 
 
-                )}
+                  {campaign.logo && (
+
+                    <img
+                      src={campaign.logo}
+                      alt={campaign.name}
+                      className="h-16 w-32 object-contain"
+                    />
+
+                  )}
 
 
 
+                  <h2 className="text-3xl md:text-4xl font-display font-bold">
+
+                    {campaign.name}
+
+                  </h2>
 
 
-
-
-                {/* PROJECT NAME */}
-
-
-                <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">
-
-                  {campaign.name}
-
-                </h2>
+                </div>
 
 
 
