@@ -1,4 +1,4 @@
-import { Users, FileText, Eye } from "lucide-react";
+import { Users, FileText, Eye, Megaphone, CalendarDays, Mic, Clapperboard, BriefcaseBusiness, Trophy, Handshake, Star, Tv, } from "lucide-react";
 import johnventsLogo from "@/assets/johnvents.png";
 import ecoLogo from "@/assets/eco.webp";
 import john1 from "@/assets/john1.jpeg";
@@ -92,15 +92,19 @@ import loud18 from "@/assets/loud18.jpg";
 import loud19 from "@/assets/loud19.jpg";
 import loud20 from "@/assets/loud20.jpg";
 
+import boviCreator from "@/assets/bovi.jpg";
+import rwpCreator from "@/assets/rwp.jpg";
+import loudUrbanChoir from "@/assets/loudurbanchoir.jpeg";
+
 
 
 
 const mediaImages = Object.values(
-  import.meta.glob("@/assets/media/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    query: "?url",
-    import: "default",
-  })
+    import.meta.glob("@/assets/media/*.{jpg,jpeg,png,webp}", {
+        eager: true,
+        query: "?url",
+        import: "default",
+    })
 );
 
 
@@ -206,197 +210,375 @@ export const serviceDetails = {
 
     "media-film": {
 
-title:"Media & Film",
+        title: "Media & Film",
 
 
-campaigns:[
+        campaigns: [
 
 
-{
+            {
 
-logo: johnventsLogo,
+                logo: johnventsLogo,
 
-subtitle:"Behind The Scenes",
+                subtitle: "Behind The Scenes",
 
 
-description:
-"Capturing moments, experiences and stories through premium media production.",
+                description:
+                    "Capturing moments, experiences and stories through premium media production.",
 
 
-images: mediaImages,
+                images: mediaImages,
 
 
-videos:[
-"/videos/event-video3.mp4",
-  "/videos/event-video4.mp4"
-]
+                videos: [
+                    "/videos/event-video3.mp4",
+                    "/videos/event-video4.mp4"
+                ]
 
 
-}
+            }
 
 
-]
+        ]
 
 
-},
+    },
 
 
 
-"productions-experiences": {
+    "productions-experiences": {
 
-title:"Productions & Creative Experiences",
+        title: "Productions & Creative Experiences",
 
 
-campaigns:[
+        campaigns: [
 
 
-{
+            {
 
 
-logo: visaLogo,
+                logo: visaLogo,
 
-name:"Visa on Arrival",
+                name: "Visa on Arrival",
 
 
-subtitle:"Travel Reality Series",
+                subtitle: "Travel Reality Series",
 
 
-description:
+                description:
 
-"Visa on Arrival is a travel reality series that follows participants on immersive journeys across Africa, highlighting culture, adventure, and human connection.",
+                    "Visa on Arrival is a travel reality series that follows participants on immersive journeys across Africa, highlighting culture, adventure, and human connection.",
 
 
 
-role:
+                role:
 
-"Talentville Africa managed the casting process, leading talent sourcing, auditions, and participant selection to build a compelling and diverse cast for the series.",
+                    "Talentville Africa managed the casting process, leading talent sourcing, auditions, and participant selection to build a compelling and diverse cast for the series.",
 
 
 
-videos:[
-"/videos/visa-video1.MP4" 
-]
+                videos: [
+                    "/videos/visa-video1.MP4"
+                ]
 
 
-},
+            },
 
 
 
 
-{
+            {
 
 
-logo:boviLogo,
+                logo: boviLogo,
 
-name:"Bovi Presents: The African Comedy Show",
+                name: "Bovi Presents: The African Comedy Show",
 
 
-subtitle:"Live Comedy Experience",
+                subtitle: "Live Comedy Experience",
 
 
-description:
+                description:
 
-"One of Africa’s premier live comedy experiences, bringing together top comedians and thousands of fans for an unforgettable night of entertainment.",
+                    "One of Africa’s premier live comedy experiences, bringing together top comedians and thousands of fans for an unforgettable night of entertainment.",
 
 
 
-role:
+                role:
 
-"Talentville Africa produced the event from concept to execution, overseeing production planning, technical coordination, venue operations, talent scheduling, and seamless event delivery.",
+                    "Talentville Africa produced the event from concept to execution, overseeing production planning, technical coordination, venue operations, talent scheduling, and seamless event delivery.",
 
 
 
-images:[
- bovi1,bovi2,bovi3,bovi4,bovi5,bovi6,bovi7,bovi8,bovi9,bovi10,
- bovi11,bovi12,bovi13,bovi14,bovi15,bovi16,bovi17,bovi18,bovi19,bovi20
-]
+                images: [
+                    bovi1, bovi2, bovi3, bovi4, bovi5, bovi6, bovi7, bovi8, bovi9, bovi10,
+                    bovi11, bovi12, bovi13, bovi14, bovi15, bovi16, bovi17, bovi18, bovi19, bovi20
+                ]
 
 
-},
+            },
 
 
 
 
 
-{
+            {
 
 
-logo:gtcoLogo,
+                logo: gtcoLogo,
 
-name:"GTCO End-of-Year Concerts",
+                name: "GTCO End-of-Year Concerts",
 
 
-subtitle:"Corporate Entertainment Experience",
+                subtitle: "Corporate Entertainment Experience",
 
 
-description:
+                description:
 
-"GTCO’s annual end-of-year celebration is one of Nigeria’s biggest corporate entertainment events, featuring performances from leading African artists and world-class live production.",
+                    "GTCO’s annual end-of-year celebration is one of Nigeria’s biggest corporate entertainment events, featuring performances from leading African artists and world-class live production.",
 
 
 
-role:
+                role:
 
-"Talentville Africa led production management, coordinating technical operations, stage management, production logistics, artist scheduling, and live show execution to deliver a seamless audience experience.",
+                    "Talentville Africa led production management, coordinating technical operations, stage management, production logistics, artist scheduling, and live show execution to deliver a seamless audience experience.",
 
 
 
-images:[
- gtco1,gtco2,gtco3,gtco4,gtco5,gtco6,gtco7,gtco8,gtco9,gtco10,
- gtco11,gtco12,gtco13,gtco14,gtco15,gtco16,gtco17,gtco18,gtco19
-]
+                images: [
+                    gtco1, gtco2, gtco3, gtco4, gtco5, gtco6, gtco7, gtco8, gtco9, gtco10,
+                    gtco11, gtco12, gtco13, gtco14, gtco15, gtco16, gtco17, gtco18, gtco19
+                ]
 
 
-},
+            },
 
 
 
 
 
-{
+            {
 
 
-logo:loudLogo,
+                logo: loudLogo,
 
-name:"Sing With Loud",
+                name: "Sing With Loud",
 
 
-subtitle:"Christmas Concert Experience",
+                subtitle: "Christmas Concert Experience",
 
 
-description:
+                description:
 
-"Sing with Loud is an immersive Christmas concert celebrating the season through music, live performances, and festive storytelling.",
+                    "Sing with Loud is an immersive Christmas concert celebrating the season through music, live performances, and festive storytelling.",
 
 
 
-role:
+                role:
 
-"Talentville Africa produced the inaugural edition, overseeing creative production, show flow, technical coordination, artist management, and live event execution to create a memorable holiday experience.",
+                    "Talentville Africa produced the inaugural edition, overseeing creative production, show flow, technical coordination, artist management, and live event execution to create a memorable holiday experience.",
 
 
 
-images:[
- loud1,loud2,loud3,loud4,loud5,loud6,loud7,loud8,loud9,loud10,
- loud11,loud12,loud13,loud14,loud15,loud16,loud17,loud18,loud19,loud20
-],
+                images: [
+                    loud1, loud2, loud3, loud4, loud5, loud6, loud7, loud8, loud9, loud10,
+                    loud11, loud12, loud13, loud14, loud15, loud16, loud17, loud18, loud19, loud20
+                ],
 
-videos:[
+                videos: [
 
-"/videos/loud-video.mp4"
+                    "/videos/loud-video.mp4"
 
-]
+                ]
 
 
-}
+            }
 
 
 
-]
+        ]
 
 
-}
+    },
 
-    
+    "talent-networks": {
+
+        title: "Talent & Creator Network",
+
+
+        campaigns: [
+
+
+            {
+
+                image: boviCreator,
+
+                name: "BOVI",
+
+                subtitle:
+                    "Comedian • Actor • Host • Storyteller",
+
+                description:
+                    "One of Africa’s most celebrated comedy voices.",
+
+
+
+                available: [
+
+                    {
+                        name: "Brand Campaigns",
+                        icon: Megaphone
+                    },
+
+                    {
+                        name: "Corporate Events",
+                        icon: CalendarDays
+                    },
+
+                    {
+                        name: "Hosting",
+                        icon: Users
+                    },
+
+                    {
+                        name: "TV & Film",
+                        icon: Clapperboard
+                    },
+
+                    {
+                        name: "Speaking",
+                        icon: Mic
+                    },
+
+                    {
+                        name: "Commercials",
+                        icon: BriefcaseBusiness
+                    }
+
+
+                ]
+
+
+            },
+
+
+
+            {
+
+                image: rwpCreator ,
+
+                name: "REAL WARRI PIKIN",
+
+                subtitle:
+                    "Comedian • Actress • Digital Creator",
+
+
+                description:
+                    "Authentic storytelling with unmatched audience connection.",
+
+
+                available: [
+
+                    {
+                        name: "Brand Partnerships",
+                        icon: Handshake
+                    },
+
+                    {
+                        name: "Ambassador Roles",
+                        icon: Trophy
+                    },
+
+                    {
+                        name: "Commercials",
+                        icon: BriefcaseBusiness
+                    },
+
+                    {
+                        name: "TV & Film",
+                        icon: Clapperboard
+                    }
+
+
+                ]
+
+            },
+
+
+
+
+            {
+
+                image: loudUrbanChoir,
+
+                name: "LOUD URBAN CHOIR",
+
+
+                subtitle:
+                    "Contemporary Choral Collective • Live Performance • Culture",
+
+
+                description:
+                    "An award winning collective reimagining today’s biggest songs through bold vocal arrangements, contemporary performance, and unforgettable live experiences.",
+
+
+
+                available: [
+
+                    {
+                        name: "Live Concerts",
+                        icon: Mic
+                    },
+
+                    {
+                        name: "Festivals",
+                        icon: Star
+                    },
+
+                    {
+                        name: "Corporate Events",
+                        icon: CalendarDays
+                    },
+
+                    {
+                        name: "Television Performances",
+                        icon: Tv
+                    },
+
+                    {
+                        name: "Award Shows",
+                        icon: Trophy
+                    },
+
+                    {
+                        name: "Brand Campaigns",
+                        icon: Megaphone
+                    },
+
+                    {
+                        name: "Private Experiences",
+                        icon: Star
+                    },
+
+                    {
+                        name: "Creative Collaborations",
+                        icon: Handshake
+                    }
+
+
+                ],
+
+
+                button: true
+
+
+            }
+
+
+        ]
+
+    }
+
+
 
 }

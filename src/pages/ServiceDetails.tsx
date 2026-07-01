@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { serviceDetails } from "@/data/services";
 
@@ -7,6 +7,8 @@ const ServiceDetails = () => {
 
 
   const { service } = useParams();
+
+  const navigate = useNavigate();
 
 
 
@@ -71,6 +73,249 @@ const ServiceDetails = () => {
 
 
           {data.campaigns.map((campaign) => {
+
+            if (service === "talent-networks") {
+
+              return (
+
+                <div
+
+                  key={campaign.name}
+
+                  className="
+border
+border-white/10
+rounded-xl
+overflow-hidden
+mb-8
+bg-black/30
+"
+
+                >
+
+
+                  <div className="grid md:grid-cols-3">
+
+
+                    {/* CREATOR IMAGE */}
+
+                    <div className="h-[350px] md:h-auto">
+
+
+                      <img
+
+                        src={campaign.image}
+
+                        alt={campaign.name}
+
+                        className="
+w-full
+h-full
+object-cover
+"
+
+                      />
+
+
+                    </div>
+
+
+
+
+
+
+                    {/* CREATOR INFORMATION */}
+
+                    <div className="
+p-8
+flex
+flex-col
+justify-center
+">
+
+
+                      <h2 className="
+text-4xl
+font-display
+font-bold
+mb-3
+">
+
+                        {campaign.name}
+
+                      </h2>
+
+
+
+                      <h3 className="
+text-gold
+text-lg
+mb-6
+">
+
+                        {campaign.subtitle}
+
+                      </h3>
+
+
+
+
+                      <p className="
+italic
+text-muted-foreground
+leading-relaxed
+mb-8
+">
+
+                        {campaign.description}
+
+                      </p>
+
+
+                    </div>
+
+
+
+
+
+
+
+                    {/* AVAILABLE FOR */}
+
+                    <div className="
+border-t
+md:border-t-0
+md:border-l
+border-white/10
+p-8
+">
+
+
+                      <h3 className="
+text-xl
+font-bold
+mb-6
+">
+
+                        Available For
+
+                      </h3>
+
+
+
+
+                      <div className="space-y-4">
+
+
+                        {campaign.available.map((item, index) => {
+
+                          const Icon = item.icon;
+
+
+                          return (
+
+                            <div
+
+                              key={index}
+
+                              className="
+flex
+items-center
+gap-4
+text-muted-foreground
+"
+
+                            >
+
+
+                              <Icon
+
+                                size={22}
+
+                                className="text-gold"
+
+                              />
+
+
+
+                              <span>
+
+                                {item.name}
+
+                              </span>
+
+
+
+                            </div>
+
+
+                          )
+
+
+                        })}
+
+
+
+                      </div>
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+
+
+                  {campaign.button && (
+
+
+                    <div className="flex justify-center">
+
+                      <button
+
+                        onClick={() => navigate("/loud-urban-choir")}
+
+                        className="
+mt-6
+mb-8
+px-8
+py-3
+text-xs
+uppercase
+font-bold
+text-gold-foreground
+rounded-sm
+"
+
+                        style={{
+
+                          background: "var(--gradient-gold)"
+
+                        }}
+
+                      >
+
+                        Meet The Collective
+
+                      </button>
+
+                    </div>
+
+
+                  )}
+
+
+
+                </div>
+
+
+              )
+
+            }
 
 
             const imageOpen =
@@ -394,30 +639,13 @@ const ServiceDetails = () => {
 
 
 
-                          <div
-
-                            key={index}
-
-                            className="aspect-square rounded-lg overflow-hidden"
-
-                          >
-
-
-
+                          <div className="rounded-lg overflow-hidden h-64 md:h-72">
                             <img
-
                               src={img}
-
                               alt={campaign.name}
-
                               className="w-full h-full object-cover"
-
                             />
-
-
-
                           </div>
-
 
 
                         ))}
