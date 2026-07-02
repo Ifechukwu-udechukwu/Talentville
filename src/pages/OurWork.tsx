@@ -3,8 +3,162 @@ import { TrendingUp, Eye, Users } from "lucide-react";
 import campaignsHero from "@/assets/campaigns-hero.jpg";
 
 const campaigns = [
-  { brand: "Johnvents", goal: "3-in-1 Campaign Launch — a 360 pan-Nigerian roll-out campaign", creators: "150 creators + 3 brand ambassadors", reach: "80M", engagement: "9.4%", impressions: "250M", color: "from-gold to-gold-dark" },
-  { brand: "Ecobank", goal: "The Bank & Chill — digital campaign for online banking", creators: "3 brand ambassadors", reach: "35M", engagement: "7.2%", impressions: "90M", color: "from-primary to-accent" },
+
+  {
+    brand: "Johnvents",
+
+    goal:
+      "3-in-1 Campaign Launch — a 360 pan-Nigerian roll-out campaign",
+
+    creators:
+      "150 creators + 3 brand ambassadors",
+
+    reach:
+      "80M",
+
+    engagement:
+      "9.4%",
+
+    impressions:
+      "250M",
+
+    color:
+      "from-gold to-gold-dark"
+  },
+
+
+
+  {
+    brand: "Ecobank",
+
+    goal:
+      "The Bank & Chill — digital campaign for online banking",
+
+    creators:
+      "3 brand ambassadors",
+
+    reach:
+      "35M",
+
+    engagement:
+      "7.2%",
+
+    impressions:
+      "90M",
+
+    color:
+      "from-primary to-accent"
+  },
+
+
+
+
+  // VISA ON ARRIVAL
+
+  {
+    brand:
+      "Visa on Arrival",
+
+    goal:
+      "Travel reality series connecting audiences through immersive journeys across Africa.",
+
+
+    creators:
+      "300+ actors casted",
+
+
+    reach:
+      "100M+",
+
+
+    engagement:
+      "9.5%",
+
+
+    impressions:
+      "9 Seasons",
+
+
+    color:
+      "from-green-400 to-green-700"
+
+  },
+
+
+
+
+
+  // GTCO ANNUAL END OF YEAR CONCERTS
+
+  {
+    brand:
+      "GTCO Annual End of Year Concerts",
+
+
+    goal:
+      "One of Africa’s biggest corporate entertainment experiences featuring world-class live performances.",
+
+
+    creators:
+      "50+ Artists | 100+ Crew",
+
+
+    reach:
+      "300M+",
+
+
+    engagement:
+      "9.4%",
+
+
+    impressions:
+      "3 Editions",
+
+
+    color:
+      "from-orange-400 to-orange-700"
+
+  },
+
+
+
+
+
+
+
+  // SING WITH LOUD
+
+  {
+    brand:
+      "Sing With Loud",
+
+
+    goal:
+      "An immersive Christmas concert experience celebrating music, culture and live performance.",
+
+
+    creators:
+      "20+ Artists | 30+ Crew",
+
+
+    reach:
+      "500k+",
+
+
+    engagement:
+      "9%",
+
+
+    impressions:
+      "1 Edition",
+
+
+    color:
+      "from-gray-400 to-gray-700"
+
+  }
+
+
 ];
 
 const Campaigns = () => (
