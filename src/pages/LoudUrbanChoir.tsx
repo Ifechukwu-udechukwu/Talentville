@@ -253,7 +253,7 @@ const LoudUrbanChoir = () => {
             className="relative h-[520px] md:h-[600px] overflow-hidden rounded-sm "
           >
             <img
-              src={hero10}
+              src={hero3}
               alt="Loud Urban Choir performance"
               className="w-full h-full object-contain hover:scale-105 transition duration-700"
             />
