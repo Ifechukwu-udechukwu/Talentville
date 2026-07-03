@@ -115,7 +115,7 @@ const LoudUrbanChoir = () => {
                 opacity: { duration: 1.2 },
                 scale: { duration: 4, ease: "linear" },
               }}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-[50%_30%]"
             />
 
           ))}
