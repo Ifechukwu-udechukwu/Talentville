@@ -255,7 +255,7 @@ const LoudUrbanChoir = () => {
             <img
               src={hero10}
               alt="Loud Urban Choir performance"
-              className="w-full h-full object-cover hover:scale-105 transition duration-700"
+              className="w-full h-full object-center hover:scale-105 transition duration-700"
             />
           </motion.div>
         </div>
