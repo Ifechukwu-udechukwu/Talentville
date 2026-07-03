@@ -23,6 +23,7 @@ const highlights = [
   { icon: Calendar, label: "DIGITAL VIEWS", value: "20M+" },
   { icon: Music, label: "Genre", value: "Contemporary Vocal Collective" },
   { icon: Mic, label: "Performances", value: "100+" },
+  { icon: Star, label: "Top Countries", value: "🇳🇬 🇬🇧 🇬🇭 🇨🇦" }
 ];
 
 const performances = [
@@ -144,7 +145,7 @@ const LoudUrbanChoir = () => {
       {/* Quick Stats */}
       <section className="py-20 border-y border-gold/10">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+          <div className="flex flex-nowrap justify-between gap-10 overflow-x-auto">
             {highlights.map((item, i) => (
               <motion.div
                 key={item.label}
@@ -152,7 +153,7 @@ const LoudUrbanChoir = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
-                className="text-center"
+                className="text-center min-w-[180px]"
               >
                 <item.icon size={20} className="text-gold mx-auto mb-3" />
                 <p className="text-2xl md:text-3xl font-display font-bold mb-1">{item.value}</p>
