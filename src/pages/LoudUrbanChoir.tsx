@@ -1,14 +1,27 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Music, Mic, Calendar, Users, Megaphone,Tent,Briefcase,Tv,Star,Handshake,UserRound, } from "lucide-react";
-import creator2 from "@/assets/creator-2.jpg";
+import { useState, useEffect } from "react";
+import { ArrowRight, Music, Mic, Calendar, Users, Megaphone, Tent, Briefcase, Tv, Star, Handshake, UserRound } from "lucide-react";
+import { FaSpotify, FaTiktok,FaInstagram, FaYoutube } from "react-icons/fa";
+import hero1 from "@/assets/loudslide1.jpeg";
+import hero2 from "@/assets/loudslide2.jpeg";
+import hero3 from "@/assets/loudslide3.jpeg";
+import hero4 from "@/assets/loudslide4.jpeg";
+import hero5 from "@/assets/loudslide5.jpeg";
+import hero6 from "@/assets/loudslide6.jpeg";
+import hero7 from "@/assets/loudslide7.jpeg";
+import hero8 from "@/assets/loudslide8.jpeg";
+import hero9 from "@/assets/loudslide9.jpeg";
+import hero10 from "@/assets/loudslide10.jpeg";
 
-// TEMPLATE: Replace all placeholder text and images with real Loud Urban Choir content.
+
+
+const heroImages = [hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8, hero9, hero10];
 
 const highlights = [
   { icon: Users, label: "18 MEMBERS + 1 MUSIC DIRECOR", value: "19" },
   { icon: Calendar, label: "DIGITAL VIEWS", value: "20M+" },
-  { icon: Music, label: "Genre", value: "Contemporary Vocal Collective | Afrobeats | Pop | Soul | Live Entertainment" },
+  { icon: Music, label: "Genre", value: "Contemporary Vocal Collective" },
   { icon: Mic, label: "Performances", value: "100+" },
 ];
 
@@ -44,265 +57,318 @@ const availableFor = [
   { icon: Handshake, label: "Creative Collaborations" },
 ];
 
-const LoudUrbanChoir = () => (
-  <div className="overflow-hidden">
-    {/* Hero */}
-    <section className="section-hero min-h-[75vh]">
-      <div className="absolute inset-0">
-        <img
-          src={creator2}
-          alt="Loud Urban Choir"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
-      </div>
-      <div className="container mx-auto px-4 md:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-3xl"
-        >
-          <div className="editorial-divider mb-6" />
-          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-6">
-            Talents / Loud Urban Choir
-          </p>
-          <h1 className="text-5xl md:text-7xl font-display font-bold leading-[0.9] mb-6">
-            Loud Urban <span className="italic font-normal">Choir.</span>
-          </h1>
-          <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl font-light">
-            A choral collective reimagining today's biggest songs through bold vocal arrangements, contemporary performance and unforgettable live experiences.
-          </p>
-        </motion.div>
-      </div>
-    </section>
+const socialLinks = [
+  {
+    icon: FaInstagram,
+    label: "Instagram",
+    url: "https://www.instagram.com/officialloud_?igsh=MXhlZG11ZnQzNGo4NQ==",
+  },
+  {
+    icon: FaYoutube,
+    label: "YouTube",
+    url: "https://youtube.com/@loudurbanchoir4306?si=ws19nEibX4Zp_6U2",
+  },
+  {
+    icon: FaTiktok,
+    label: "TikTok",
+    url: "https://www.tiktok.com/@officialloud?_r=1&_t=ZS-97ili17VNae",
+  },
+  {
+    icon: FaSpotify,
+    label: "Spotify",
+    url: "https://open.spotify.com/artist/your-id-here",
+  },
+];
 
-    {/* Quick Stats */}
-    <section className="py-20 border-y border-gold/10">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
-          {highlights.map((item, i) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="text-center"
-            >
-              <item.icon size={20} className="text-gold mx-auto mb-3" />
-              <p className="text-2xl md:text-3xl font-display font-bold mb-1">{item.value}</p>
-              <p className="text-xs tracking-widest uppercase text-muted-foreground">{item.label}</p>
-            </motion.div>
+
+
+const LoudUrbanChoir = () => {
+
+  const [currentImage, setCurrentImage] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="overflow-hidden">
+      {/* Hero */}
+      <section className="section-hero min-h-[75vh]">
+        <div className="absolute inset-0 overflow-hidden">
+
+          {heroImages.map((image, index) => (
+
+            <motion.img
+              key={index}
+              src={image}
+              alt={`Loud Urban Choir ${index + 1}`}
+              initial={{ opacity: 0 }}
+              animate={{
+                opacity: currentImage === index ? 1 : 0,
+                scale: currentImage === index ? 1.05 : 1,
+              }}
+              transition={{
+                opacity: { duration: 1.2 },
+                scale: { duration: 4, ease: "linear" },
+              }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+
           ))}
+
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+
         </div>
-      </div>
-    </section>
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="max-w-3xl"
+          >
+            <div className="editorial-divider mb-6" />
+            <h1 className="text-5xl md:text-7xl font-display font-bold leading-[0.9] mb-6">
+              Loud Urban <span className="italic font-normal">Choir.</span>
+            </h1>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl font-light">
+              A choral collective reimagining today's biggest songs through bold vocal arrangements, contemporary performance and unforgettable live experiences.
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
-    {/* Available For */}
+      {/* Quick Stats */}
+      <section className="py-20 border-y border-gold/10">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+            {highlights.map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                className="text-center"
+              >
+                <item.icon size={20} className="text-gold mx-auto mb-3" />
+                <p className="text-2xl md:text-3xl font-display font-bold mb-1">{item.value}</p>
+                <p className="text-xs tracking-widest uppercase text-muted-foreground">{item.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-<section className="py-20 border-b border-gold/10">
+      {/* Available For */}
 
+      <section className="py-20 border-b border-gold/10">
   <div className="container mx-auto px-4 md:px-8">
 
     <h2 className="text-xl font-bold uppercase tracking-wider mb-10">
-
       Available For
-
     </h2>
 
+    {/* Available For Grid */}
     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 border border-gold/10 rounded-sm overflow-hidden">
-
       {availableFor.map((item, index) => {
-
         const Icon = item.icon;
 
         return (
-
           <div
             key={index}
-            className="
-              flex
-              flex-col
-              items-center
-              justify-center
-              gap-4
-              py-8
-              px-4
-              border-r
-              border-gold/10
-              last:border-r-0
-            "
+            className="flex flex-col items-center justify-center gap-4 py-8 px-4 border-r border-gold/10 last:border-r-0"
           >
-
-            <Icon
-              size={34}
-              className="text-gold"
-            />
-
+            <Icon size={34} className="text-gold" />
             <p className="text-[11px] uppercase text-center leading-5 font-semibold">
-
               {item.label}
-
             </p>
-
           </div>
-
         );
-
       })}
+    </div> <br /><br /> <br />
 
+    {/* Social Media Grid */}
+    <div className="mt-10 flex items-center justify-center gap-20">
+      {socialLinks.map((social, i) => {
+        const Icon = social.icon;
+
+        return (
+          <a
+            key={i}
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 border border-gold/20 rounded-sm hover:bg-gold/10 transition hover:scale-105"
+            title={social.label}
+          >
+            <Icon className="text-gold" size={20} />
+          </a>
+        );
+      })}
     </div>
 
   </div>
-
 </section>
 
-    {/* About */}
-    <section className="py-32">
-      <div className="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-16 items-start">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="editorial-divider mb-6" />
-          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">ABOUT US:</p>
-          <h2 className="text-4xl md:text-5xl font-display font-bold leading-tight mb-6">
-            The voice of <span className="italic font-normal">the city.</span>
-          </h2>
-          <div className="space-y-5 text-muted-foreground leading-relaxed font-light">
-            <p>
-              [Replace this paragraph with the origin story of Loud Urban Choir — how they formed,
-              their mission, and what they stand for in the Nigerian music and performance scene.]
-            </p>
-            <p>
-              [Replace this paragraph with what they are known for — their vocal style, signature
-              arrangements, and the kind of events and stages they grace.]
-            </p>
-          </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="h-96 overflow-hidden rounded-sm border border-gold/15"
-        >
-          <img
-            src={creator2}
-            alt="Loud Urban Choir performance"
-            className="w-full h-full object-cover"
-          />
-        </motion.div>
-      </div>
-    </section>
 
-    {/* Selected Performances */}
-    <section className="py-32 bg-card/40">
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-16 max-w-2xl"
-        >
-          <div className="editorial-divider mb-6" />
-          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
-            Selected Performances
-          </p>
-          <h2 className="text-4xl md:text-6xl font-display font-bold">
-            Moments on <span className="italic font-normal">stage.</span>
-          </h2>
-        </motion.div>
-        <div className="space-y-10">
-          {performances.map((show, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.7 }}
-              className="glass-gold rounded-sm p-8 md:p-10"
-            >
-              <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-3">
-                <h3 className="font-display text-xl md:text-2xl font-semibold">{show.title}</h3>
-                <span className="text-xs font-semibold tracking-widest uppercase text-gold">
-                  {show.venue} — {show.year}
+
+      {/* About */}
+      <section className="py-32">
+        <div className="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="editorial-divider mb-6" />
+            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">ABOUT US:</p>
+            <h2 className="text-4xl md:text-5xl font-display font-bold leading-tight mb-6">
+              The voice of <span className="italic font-normal">the city.</span>
+            </h2>
+            <div className="space-y-5 text-muted-foreground leading-relaxed font-light">
+              <p>
+                The Official Loud Urban Choir is a 20-member collective of dynamic vocalists known for their captivating blend of urban contemporary music and traditional choral harmony. With rich vocal layers, polished stagecraft, and a signature sound that fuses Afrobeat influences with eclectic arrangements, Loud creates unforgettable musical moments. 
+              </p>
+              <p>
+                Formed in 2018, Loud made its major debut on the stage of Basketmouth Uncensored in 2019. Since then, the group has performed at high-profile events across corporate, social, and entertainment spaces, becoming one of the most exciting and diverse vocal ensembles on the African continent. 
+              </p>
+              <p>
+                Loud’s repertoire spans classic and contemporary covers, presented through a unique lens that celebrates creativity, diversity, and culture. The choir has shared stages with major artists including Grammy Award-winner Burna Boy, Phyno, Kizz Daniel, and Wande Coal. Brand collaborations include performances for Diageo, Coca-Cola, British Council, and RMB South Africa, among others. 
+              </p>
+              <p>
+                Loud continues to redefine what a modern vocal group can be — genre-fluid, inclusive, and globally resonant. 
+              </p>
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative h-[520px] md:h-[600px] overflow-hidden rounded-sm border border-gold/15"
+          >
+            <img
+              src={hero10}
+              alt="Loud Urban Choir performance"
+              className="w-full h-full object-cover hover:scale-105 transition duration-700"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+
+
+
+      {/* Selected Performances */}
+      <section className="py-32 bg-card/40">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="mb-16 max-w-2xl"
+          >
+            <div className="editorial-divider mb-6" />
+            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
+              Selected Performances
+            </p>
+            <h2 className="text-4xl md:text-6xl font-display font-bold">
+              Moments on <span className="italic font-normal">stage.</span>
+            </h2>
+          </motion.div>
+          <div className="space-y-10">
+            {performances.map((show, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.7 }}
+                className="glass-gold rounded-sm p-8 md:p-10"
+              >
+                <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-3">
+                  <h3 className="font-display text-xl md:text-2xl font-semibold">{show.title}</h3>
+                  <span className="text-xs font-semibold tracking-widest uppercase text-gold">
+                    {show.venue} — {show.year}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{show.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Media / Gallery Placeholder */}
+      <section className="py-32">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="mb-16 max-w-2xl"
+          >
+            <div className="editorial-divider mb-6" />
+            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">MEET THE COLLECTIVE:</p>
+            <h2 className="text-4xl md:text-5xl font-display font-bold">
+              In <span className="italic font-normal">pictures.</span>
+            </h2>
+          </motion.div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div
+                key={n}
+                className="aspect-square rounded-sm border border-gold/15 bg-card flex items-center justify-center"
+              >
+                <span className="text-xs tracking-widest uppercase text-muted-foreground">
+                  Image {n}
                 </span>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">{show.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* Media / Gallery Placeholder */}
-    <section className="py-32">
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-16 max-w-2xl"
-        >
-          <div className="editorial-divider mb-6" />
-          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">MEET THE COLLECTIVE:</p>
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            In <span className="italic font-normal">pictures.</span>
-          </h2>
-        </motion.div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div
-              key={n}
-              className="aspect-square rounded-sm border border-gold/15 bg-card flex items-center justify-center"
-            >
-              <span className="text-xs tracking-widest uppercase text-muted-foreground">
-                Image {n}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* Booking CTA */}
-    <section className="pb-32">
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="glass-gold rounded-sm p-16 md:p-24 text-center relative overflow-hidden"
-        >
-          <div className="absolute inset-0 opacity-10" style={{ background: "var(--gradient-gold)" }} />
-          <div className="relative z-10">
-            <div className="editorial-divider mx-auto mb-8" />
-            <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-              Book the <span className="italic font-normal">choir.</span>
-            </h2>
-            <p className="text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed">
-              For events, performances, collaborations and special appearances — get in touch to bring
-              Loud Urban Choir to your stage.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-3 rounded-sm px-10 py-5 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold"
-              style={{ background: "var(--gradient-gold)" }}
-            >
-              Enquire Now <ArrowRight size={14} />
-            </Link>
+            ))}
           </div>
-        </motion.div>
-      </div>
-    </section>
-  </div>
-);
+        </div>
+      </section>
+
+      {/* Booking CTA */}
+      <section className="pb-32">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="glass-gold rounded-sm p-16 md:p-24 text-center relative overflow-hidden"
+          >
+            <div className="absolute inset-0 opacity-10" style={{ background: "var(--gradient-gold)" }} />
+            <div className="relative z-10">
+              <div className="editorial-divider mx-auto mb-8" />
+              <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
+                Book the <span className="italic font-normal">choir.</span>
+              </h2>
+              <p className="text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed">
+                For events, performances, collaborations and special appearances — get in touch to bring
+                Loud Urban Choir to your stage.
+              </p>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-3 rounded-sm px-10 py-5 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                Book Now <ArrowRight size={14} />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+};
 
 export default LoudUrbanChoir;
