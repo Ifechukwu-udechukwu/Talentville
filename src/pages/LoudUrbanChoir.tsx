@@ -250,12 +250,12 @@ const LoudUrbanChoir = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative h-[520px] md:h-[600px] overflow-hidden rounded-sm border border-gold/15"
+            className="relative h-[520px] md:h-[600px] overflow-hidden rounded-sm "
           >
             <img
               src={hero10}
               alt="Loud Urban Choir performance"
-              className="w-full h-full object-center hover:scale-105 transition duration-700"
+              className="w-full h-full object-contain hover:scale-105 transition duration-700"
             />
           </motion.div>
         </div>
