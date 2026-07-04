@@ -14,6 +14,25 @@ import hero8 from "@/assets/loudslide8.jpeg";
 import hero9 from "@/assets/loudslide9.jpeg";
 import hero10 from "@/assets/loudslide10.jpeg";
 
+import osareti from "@/assets/osareti.jpeg";
+import gideon from "@/assets/gideon.jpeg";
+import flora from "@/assets/flora.jpeg";
+import maechi from "@/assets/maechi.jpeg";
+import cabrini from "@/assets/cabrini.jpeg";
+import kenny from "@/assets/kenny.jpeg";
+import elizabeth from "@/assets/elizabeth.jpeg";
+import tamara from "@/assets/tamara.jpeg";
+import precious from "@/assets/precious.jpeg";
+import cynthia from "@/assets/cynthia.jpeg";
+import anita from "@/assets/anita.png";
+import troms from "@/assets/troms.jpeg";
+import jojo from "@/assets/jojo.jpeg";
+import dapo from "@/assets/dapo.jpeg";
+import freeborn from "@/assets/freeborn.png";
+import peace from "@/assets/peace.jpeg";
+import faith from "@/assets/faith.jpeg";
+import david from "@/assets/david.jpeg";
+
 
 
 const heroImages = [hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8, hero9, hero10];
@@ -24,6 +43,27 @@ const highlights = [
   { icon: Music, label: "Genre", value: "Contemporary Vocal Collective" },
   { icon: Mic, label: "Performances", value: "100+" },
   { icon: Star, label: "Top Countries", value: "🇳🇬 🇬🇧 🇬🇭 🇨🇦" }
+];
+
+const collectiveMembers = [
+  { image: osareti, name: "Osareti Benjamin Ayemere" },
+  { image: gideon, name: "Gideon Adesipe (GIDION)" },
+  { image: flora, name: "Flora Ayodele" },
+  { image: maechi, name: "MAECHI" },
+  { image: cabrini, name: "Cabrini Divo" },
+  { image: kenny, name: "Kenny Paul" },
+  { image: elizabeth, name: "Elizabeth Iheanacho" },
+  { image: tamara, name: "Tamara" },
+  { image: precious, name: "Precious Oki" },
+  { image: cynthia, name: "Cynthia Princewill" },
+  { image: anita, name: "Anita Jini" },
+  { image: troms, name: "Troms" },
+  { image: jojo, name: "Jojo Vocals" },
+  { image: dapo, name: "Dapo Pelmar" },
+  { image: freeborn, name: "Precious Binaebi Freeborn" },
+  { image: peace, name: "Peace Okenwa" },
+  { image: faith, name: "Faith Afiemo" },
+  { image: david, name: "David Akor" },
 ];
 
 const performances = [
@@ -270,17 +310,17 @@ const LoudUrbanChoir = () => {
       {/* Selected Performances */}
       <div className="text-center mb-16">
 
-  <div className="editorial-divider mx-auto mb-6" />
+        <div className="editorial-divider mx-auto mb-6" />
 
-  <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
-    Selected Performances
-  </p>
+        <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
+          Selected Performances
+        </p>
 
-  <h2 className="text-4xl md:text-6xl font-display font-bold">
-    Moments on <span className="italic font-normal">stage.</span>
-  </h2>
+        <h2 className="text-4xl md:text-6xl font-display font-bold">
+          Moments on <span className="italic font-normal">stage.</span>
+        </h2>
 
-</div>
+      </div>
 
 
       <div className="grid md:grid-cols-2 gap-10">
@@ -323,7 +363,7 @@ const LoudUrbanChoir = () => {
         ))}
 
       </div>
- 
+
 
       {/* youtube button */}
       <div className="flex justify-center mt-16">
@@ -359,20 +399,44 @@ const LoudUrbanChoir = () => {
               In <span className="italic font-normal">pictures.</span>
             </h2>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div
-                key={n}
-                className="aspect-square rounded-sm border border-gold/15 bg-card flex items-center justify-center"
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+            {collectiveMembers.map((member, index) => (
+
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className="group"
               >
-                <span className="text-xs tracking-widest uppercase text-muted-foreground">
-                  Image {n}
-                </span>
-              </div>
+
+                <div className="overflow-hidden rounded-sm border border-gold/15">
+
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-[380px] object-cover transition duration-500 group-hover:scale-105"
+                  />
+
+                </div>
+
+                <h3 className="mt-4 text-center font-display text-lg md:text-xl font-semibold">
+                  {member.name}
+                </h3>
+
+              </motion.div>
+
             ))}
+
           </div>
         </div>
       </section>
+
+
+
+
 
       {/* Booking CTA */}
       <section className="pb-32">
@@ -394,17 +458,21 @@ const LoudUrbanChoir = () => {
                 For events, performances, collaborations and special appearances — get in touch to bring
                 Loud Urban Choir to your stage.
               </p>
-              <Link
-                to="/contact"
+              <a
+                href="https://wa.me/2348093331112?text=Hello%20I%20want%20to%20book%20Loud%20Urban%20Choir"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 rounded-sm px-10 py-5 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold"
                 style={{ background: "var(--gradient-gold)" }}
               >
                 Book Now <ArrowRight size={14} />
-              </Link>
+              </a>
             </div>
           </motion.div>
         </div>
       </section>
+
+
     </div>
   );
 };
