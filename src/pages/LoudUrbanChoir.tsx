@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { ArrowRight, Music, Mic, Calendar, Users, Megaphone, Tent, Briefcase, Tv, Star, Handshake, UserRound } from "lucide-react";
-import { FaSpotify, FaTiktok,FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaSpotify, FaTiktok, FaInstagram, FaYoutube } from "react-icons/fa";
 import hero1 from "@/assets/loudslide1.jpeg";
 import hero2 from "@/assets/loudslide2.jpeg";
 import hero3 from "@/assets/loudslide3.jpeg";
@@ -28,22 +28,24 @@ const highlights = [
 
 const performances = [
   {
-    title: "[Performance Title]",
-    venue: "[Venue / City]",
-    year: "[Year]",
-    description: "Short description of the performance and its significance.",
+    title: "Loud Urban Choir at Unilag - 3Kings Concert",
+    subtitle: "3Kings Concert • Lagos",
+    video: "/videos/loudunilag.mp4",
   },
   {
-    title: "[Performance Title]",
-    venue: "[Venue / City]",
-    year: "[Year]",
-    description: "Short description of the performance and its significance.",
+    title: "Loud Urban Choir at Chivas Regal UCL Watch Party",
+    subtitle: "Chivas Regal Performance",
+    video: "/videos/loudchivas.mp4",
   },
   {
-    title: "[Performance Title]",
-    venue: "[Venue / City]",
-    year: "[Year]",
-    description: "Short description of the performance and its significance.",
+    title: "Loud Urban Choir at John Alamu All-White Party",
+    subtitle: "John Alamu All-White  Performance",
+    video: "/videos/loudjohnalamu.mp4",
+  },
+  {
+    title: "Loud Urban Choir at Wedding Ceremony",
+    subtitle: "Special Performance",
+    video: "/videos/loudwedding.mp4",
   },
 ];
 
@@ -167,53 +169,53 @@ const LoudUrbanChoir = () => {
       {/* Available For */}
 
       <section className="py-20 border-b border-gold/10">
-  <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 md:px-8">
 
-    <h2 className="text-xl font-bold uppercase tracking-wider mb-10">
-      Available For
-    </h2>
+          <h2 className="text-xl font-bold uppercase tracking-wider mb-10">
+            Available For
+          </h2>
 
-    {/* Available For Grid */}
-    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 border border-gold/10 rounded-sm overflow-hidden">
-      {availableFor.map((item, index) => {
-        const Icon = item.icon;
+          {/* Available For Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 border border-gold/10 rounded-sm overflow-hidden">
+            {availableFor.map((item, index) => {
+              const Icon = item.icon;
 
-        return (
-          <div
-            key={index}
-            className="flex flex-col items-center justify-center gap-4 py-8 px-4 border-r border-gold/10 last:border-r-0"
-          >
-            <Icon size={34} className="text-gold" />
-            <p className="text-[11px] uppercase text-center leading-5 font-semibold">
-              {item.label}
-            </p>
+              return (
+                <div
+                  key={index}
+                  className="flex flex-col items-center justify-center gap-4 py-8 px-4 border-r border-gold/10 last:border-r-0"
+                >
+                  <Icon size={34} className="text-gold" />
+                  <p className="text-[11px] uppercase text-center leading-5 font-semibold">
+                    {item.label}
+                  </p>
+                </div>
+              );
+            })}
+          </div> <br /><br /> <br />
+
+          {/* Social Media Grid */}
+          <div className="mt-10 flex items-center justify-center gap-20">
+            {socialLinks.map((social, i) => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={i}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 border border-gold/20 rounded-sm hover:bg-gold/10 transition hover:scale-105"
+                  title={social.label}
+                >
+                  <Icon className="text-gold" size={20} />
+                </a>
+              );
+            })}
           </div>
-        );
-      })}
-    </div> <br /><br /> <br />
 
-    {/* Social Media Grid */}
-    <div className="mt-10 flex items-center justify-center gap-20">
-      {socialLinks.map((social, i) => {
-        const Icon = social.icon;
-
-        return (
-          <a
-            key={i}
-            href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 border border-gold/20 rounded-sm hover:bg-gold/10 transition hover:scale-105"
-            title={social.label}
-          >
-            <Icon className="text-gold" size={20} />
-          </a>
-        );
-      })}
-    </div>
-
-  </div>
-</section>
+        </div>
+      </section>
 
 
 
@@ -233,16 +235,16 @@ const LoudUrbanChoir = () => {
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed font-light">
               <p>
-                The Official Loud Urban Choir is a 20-member collective of dynamic vocalists known for their captivating blend of urban contemporary music and traditional choral harmony. With rich vocal layers, polished stagecraft, and a signature sound that fuses Afrobeat influences with eclectic arrangements, Loud creates unforgettable musical moments. 
+                The Official Loud Urban Choir is a 20-member collective of dynamic vocalists known for their captivating blend of urban contemporary music and traditional choral harmony. With rich vocal layers, polished stagecraft, and a signature sound that fuses Afrobeat influences with eclectic arrangements, Loud creates unforgettable musical moments.
               </p>
               <p>
-                Formed in 2018, Loud made its major debut on the stage of Basketmouth Uncensored in 2019. Since then, the group has performed at high-profile events across corporate, social, and entertainment spaces, becoming one of the most exciting and diverse vocal ensembles on the African continent. 
+                Formed in 2018, Loud made its major debut on the stage of Basketmouth Uncensored in 2019. Since then, the group has performed at high-profile events across corporate, social, and entertainment spaces, becoming one of the most exciting and diverse vocal ensembles on the African continent.
               </p>
               <p>
-                Loud’s repertoire spans classic and contemporary covers, presented through a unique lens that celebrates creativity, diversity, and culture. The choir has shared stages with major artists including Grammy Award-winner Burna Boy, Phyno, Kizz Daniel, and Wande Coal. Brand collaborations include performances for Diageo, Coca-Cola, British Council, and RMB South Africa, among others. 
+                Loud’s repertoire spans classic and contemporary covers, presented through a unique lens that celebrates creativity, diversity, and culture. The choir has shared stages with major artists including Grammy Award-winner Burna Boy, Phyno, Kizz Daniel, and Wande Coal. Brand collaborations include performances for Diageo, Coca-Cola, British Council, and RMB South Africa, among others.
               </p>
               <p>
-                Loud continues to redefine what a modern vocal group can be — genre-fluid, inclusive, and globally resonant. 
+                Loud continues to redefine what a modern vocal group can be — genre-fluid, inclusive, and globally resonant.
               </p>
             </div>
           </motion.div>
@@ -266,45 +268,80 @@ const LoudUrbanChoir = () => {
 
 
       {/* Selected Performances */}
-      <section className="py-32 bg-card/40">
-        <div className="container mx-auto px-4 md:px-8">
+      <div className="text-center mb-16">
+
+  <div className="editorial-divider mx-auto mb-6" />
+
+  <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
+    Selected Performances
+  </p>
+
+  <h2 className="text-4xl md:text-6xl font-display font-bold">
+    Moments on <span className="italic font-normal">stage.</span>
+  </h2>
+
+</div>
+
+
+      <div className="grid md:grid-cols-2 gap-10">
+
+        {performances.map((show, index) => (
+
           <motion.div
+            key={index}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mb-16 max-w-2xl"
+            transition={{ delay: index * 0.1 }}
           >
-            <div className="editorial-divider mb-6" />
-            <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
-              Selected Performances
-            </p>
-            <h2 className="text-4xl md:text-6xl font-display font-bold">
-              Moments on <span className="italic font-normal">stage.</span>
-            </h2>
-          </motion.div>
-          <div className="space-y-10">
-            {performances.map((show, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.7 }}
-                className="glass-gold rounded-sm p-8 md:p-10"
+
+            <div className="overflow-hidden rounded-sm border border-gold/10 bg-black">
+
+              <video
+                controls
+                className="w-full aspect-video object-cover"
               >
-                <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-3">
-                  <h3 className="font-display text-xl md:text-2xl font-semibold">{show.title}</h3>
-                  <span className="text-xs font-semibold tracking-widest uppercase text-gold">
-                    {show.venue} — {show.year}
-                  </span>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{show.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+                <source src={show.video} type="video/mp4" />
+              </video>
+
+            </div>
+
+            <div className="mt-5">
+
+              <h3 className="text-2xl font-display font-bold">
+                {show.title}
+              </h3>
+
+              <p className="text-sm uppercase tracking-widest text-gold mt-2">
+                {show.subtitle}
+              </p>
+
+            </div>
+
+          </motion.div>
+
+        ))}
+
+      </div>
+ 
+
+      {/* youtube button */}
+      <div className="flex justify-center mt-16">
+
+        <a
+          href="https://youtube.com/@loudurbanchoir4306?si=ws19nEibX4Zp_6U2"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-3 px-10 py-4 rounded-sm text-xs font-bold uppercase tracking-widest text-gold-foreground glow-gold"
+          style={{ background: "var(--gradient-gold)" }}
+        >
+          View More On YouTube
+          <ArrowRight size={14} />
+        </a>
+
+      </div>
+
+
 
       {/* Media / Gallery Placeholder */}
       <section className="py-32">
