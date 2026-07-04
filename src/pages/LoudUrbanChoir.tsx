@@ -416,6 +416,7 @@ const LoudUrbanChoir = () => {
 
                   <img
                     src={member.image}
+                    loading="lazy"
                     alt={member.name}
                     className="w-full h-[380px] object-cover transition duration-500 group-hover:scale-105"
                   />
