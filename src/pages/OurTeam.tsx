@@ -2,8 +2,15 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Linkedin, Instagram } from "lucide-react";
 import forBrandsHero from "@/assets/for-brands-hero.jpg";
+import ann from "@/assets/ann.jpeg";
+import timilehin from "@/assets/timilehin .jpeg";
+import amosu from "@/assets/amosu.png";
+import ademola from "@/assets/ademola.jpeg";
+import amarachi from "@/assets/amarachi.jpeg";
+import raheem from "@/assets/raheem.jpeg";
+import okenwa from "@/assets/okenwa.jpeg";
+import gbohunmi from "@/assets/gbohunmi.jpeg";
 
-// TEMPLATE: Replace each entry with a real team member.
 type TeamMember = {
   name: string;
   role: string;
@@ -13,28 +20,16 @@ type TeamMember = {
   instagram?: string;
 };
 
-const leadership: TeamMember[] = [
-  {
-    name: "[Founder Name]",
-    role: "Founder & Chief Executive",
-    bio: "Short bio — background, what they lead at Talentville, and the kind of work they're known for.",
-  },
-  {
-    name: "[Co-Founder Name]",
-    role: "Co-Founder & Managing Partner",
-    bio: "Short bio — background, what they lead at Talentville, and the kind of work they're known for.",
-  },
-];
 
 const team: TeamMember[] = [
-  { name: "[Full Name]", role: "Head of Talent", bio: "One line on what they do and who they work with." },
-  { name: "[Full Name]", role: "Head of Brand Partnerships", bio: "One line on what they do and who they work with." },
-  { name: "[Full Name]", role: "Head of Production", bio: "One line on what they do and who they work with." },
-  { name: "[Full Name]", role: "Creative Director", bio: "One line on what they do and who they work with." },
-  { name: "[Full Name]", role: "Head of Media & Film", bio: "One line on what they do and who they work with." },
-  { name: "[Full Name]", role: "Strategy Lead", bio: "One line on what they do and who they work with." },
-  { name: "[Full Name]", role: "Talent Manager", bio: "One line on what they do and who they work with." },
-  { name: "[Full Name]", role: "Operations & Legal", bio: "One line on what they do and who they work with." },
+  { name: "[Ann Obaseki ]", role: "Founder & Chief Executive", bio: " ", photo: ann, },
+  { name: "[Oluwaseyifunmi Timilehin ]", role: "Producer", bio: " ", photo: timilehin, },
+  { name: "[Mofaramola Amosu]", role: "Road Manager & Producer", bio: " ", photo: amosu, },
+  { name: "[Ademola Adebambo ]", role: "Head of Operations & Associate Producer", bio: " ", photo: ademola },
+  { name: "[Amarachi Ngwaba ]", role: "Head of Events", bio: " ", photo: amarachi, },
+  { name: "[Raheem Moses]", role: "Head of music", bio: " ", photo: raheem },
+  { name: "[Peace Okenwa]", role: "Partnerships & Collaborations", bio: " ", photo: okenwa, },
+  { name: "[Gbohunmi David ]", role: "Content Coordinator", bio: " ", photo: gbohunmi },
 ];
 
 const TeamCard = ({ member, large = false }: { member: TeamMember; large?: boolean }) => {
@@ -129,37 +124,8 @@ const OurTeam = () => (
       </div>
     </section>
 
-    {/* Leadership */}
-    <section className="py-32">
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-20 max-w-2xl"
-        >
-          <div className="editorial-divider mb-6" />
-          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Leadership</p>
-          <h2 className="text-4xl md:text-6xl font-display font-bold">
-            Who leads <span className="italic font-normal">the studio.</span>
-          </h2>
-        </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
-          {leadership.map((member, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.7 }}
-            >
-              <TeamCard member={member} large />
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+
+
 
     {/* Team */}
     <section className="pb-32">
