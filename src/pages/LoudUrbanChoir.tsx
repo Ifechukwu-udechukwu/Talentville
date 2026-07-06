@@ -187,7 +187,7 @@ const LoudUrbanChoir = () => {
       {/* Quick Stats */}
       <section className="py-20 border-y border-gold/10">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="flex flex-nowrap justify-between gap-10 overflow-x-auto">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             {highlights.map((item, i) => (
               <motion.div
                 key={item.label}
@@ -195,7 +195,7 @@ const LoudUrbanChoir = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
-                className="text-center min-w-[180px]"
+                className="text-center "
               >
                 <item.icon size={20} className="text-gold mx-auto mb-3" />
                 <p className="text-2xl md:text-3xl font-display font-bold mb-1">{item.value}</p>
@@ -235,7 +235,7 @@ const LoudUrbanChoir = () => {
           </div> <br /><br /> <br />
 
           {/* Social Media Grid */}
-          <div className="mt-10 flex items-center justify-center gap-20">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-6 md:gap-12">
             {socialLinks.map((social, i) => {
               const Icon = social.icon;
 
