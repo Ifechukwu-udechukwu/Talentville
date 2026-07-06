@@ -32,6 +32,8 @@ import freeborn from "@/assets/freeborn.png";
 import peace from "@/assets/peace.jpeg";
 import faith from "@/assets/faith.jpeg";
 import david from "@/assets/david.jpeg";
+import shiiro from "@/assets/shiiro.jpeg";
+
 
 
 
@@ -46,6 +48,7 @@ const highlights = [
 ];
 
 const collectiveMembers = [
+  {image: shiiro, name: "shiiro", role: "Music director"},
   { image: osareti, name: "Osareti Benjamin Ayemere" },
   { image: gideon, name: "Gideon Adesipe (GIDION)" },
   { image: flora, name: "Flora Ayodele" },
@@ -423,9 +426,17 @@ const LoudUrbanChoir = () => {
 
                 </div>
 
-                <h3 className="mt-4 text-center font-display text-lg md:text-xl font-semibold">
-                  {member.name}
-                </h3>
+                <div className="mt-4 text-center">
+
+                  <h3 className="font-display text-lg md:text-xl font-semibold">
+                    {member.name}
+                  </h3>
+
+                  <p className="mt-2 text-xs uppercase tracking-[0.25em] text-gold">
+                    {member.role}
+                  </p>
+
+                </div>
 
               </motion.div>
 
