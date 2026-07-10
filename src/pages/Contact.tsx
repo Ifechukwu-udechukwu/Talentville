@@ -25,7 +25,7 @@ const Contact = () => {
                 Whether you're a brand looking to launch a campaign or a creator wanting to join our roster, we'd love to hear from you.
               </p>
               <div className="space-y-4 text-sm text-muted-foreground">
-                <p className="text-gold font-medium">hello@thetalentville.africa</p>
+                <p className="text-gold font-medium"> info@talentvilleafrica.com</p>
                 <p>Lagos • Canada • USA</p>
                 <div className="flex gap-5 pt-4">
                   {[Instagram, Twitter, Linkedin].map((Icon, i) => (
@@ -34,6 +34,8 @@ const Contact = () => {
                 </div>
               </div>
             </motion.div>
+
+
 
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }}>
               {submitted ? (
@@ -44,47 +46,111 @@ const Contact = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="glass-gold rounded-sm p-10 space-y-6">
+
+                  {/* Name */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">Name</label>
-                    <input required type="text" className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold" placeholder="Your name" />
+                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                      Name
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      placeholder="Your name"
+                      className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold"
+                    />
                   </div>
+
+                  {/* Phone Number */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">Brand / Company</label>
-                    <input type="text" className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold" placeholder="Company name" />
+                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                      Phone Number
+                    </label>
+                    <input
+                      required
+                      type="tel"
+                      placeholder="0123..."
+                      className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold"
+                    />
                   </div>
-                  <div className="grid grid-cols-2 gap-5">
-                    <div>
-                      <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">Budget</label>
-                      <select className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-gold">
-                        <option>$5K – $25K</option>
-                        <option>$25K – $100K</option>
-                        <option>$100K+</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">Campaign Type</label>
-                      <select className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-gold">
-                        <option>Influencer Campaign</option>
-                        <option>Brand Activation</option>
-                        <option>Content Creation</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                  </div>
+
+                  {/* Email */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">Timeline</label>
-                    <input type="text" className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold" placeholder="e.g. Q2 2026" />
+                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                      Email
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      placeholder="you@example.com"
+                      className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold"
+                    />
                   </div>
+
+                  {/* Message */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">Message</label>
-                    <textarea rows={4} className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold resize-none" placeholder="Tell us about your campaign" />
+                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                      Message
+                    </label>
+                    <textarea
+                      required
+                      rows={5}
+                      placeholder="Tell us about your project..."
+                      className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold resize-none"
+                    />
                   </div>
-                  <button type="submit" className="w-full rounded-sm py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold" style={{ background: "var(--gradient-gold)" }}>
-                    Send Inquiry
+
+                  {/* Send Enquiry */}
+                  <button
+                    type="submit"
+                    className="w-full rounded-sm py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold"
+                    style={{ background: "var(--gradient-gold)" }}
+                  >
+                    Send Enquiry
                   </button>
+
+                  {/* Divider */}
+                  <div className="flex items-center gap-4 py-2">
+                    <div className="flex-1 h-px bg-gold/20"></div>
+                    <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                      OR
+                    </span>
+                    <div className="flex-1 h-px bg-gold/20"></div>
+                  </div>
+
+                  {/* WhatsApp Button */}
+                  <a
+                    href="https://wa.me/2348093331112"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center rounded-sm border-green-500 text-green-500 border border-gold py-4 text-xs font-bold uppercase tracking-widest text-gold hover:bg-gold hover:text-background transition"
+                  >
+                    Chat on WhatsApp
+                  </a>
+
+                  {/* Instagram Button */}
+                  <a
+                    href="https://instagram.com/talentvilleafrica"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center border-pink-500 text-pink-500 justify-center rounded-sm border border-gold py-4 text-xs font-bold uppercase tracking-widest text-gold hover:bg-gold hover:text-background transition"
+                  >
+                    Chat on Instagram
+                  </a>
+
                 </form>
+
+
+
+
               )}
             </motion.div>
+
+
+
+
+
+
+
           </div>
         </div>
       </section>
