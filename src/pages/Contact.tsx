@@ -1,13 +1,93 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Send, Instagram, Twitter, Linkedin } from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [loading, setLoading] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+
     e.preventDefault();
-    setSubmitted(true);
+
+
+
+    setLoading(true);
+
+
+
+    try {
+
+      await emailjs.send(
+
+        "service_dc3icld",
+
+        "template_eurv81r",
+
+        {
+
+          name: formData.name,
+
+          phone: formData.phone,
+
+          email: formData.email,
+
+          message: formData.message,
+
+        },
+
+        "MfxvE2bw211EPBOSs"
+
+      );
+
+
+
+      setSubmitted(true);
+
+
+
+      setFormData({
+
+        name: "",
+
+        phone: "",
+
+        email: "",
+
+        message: "",
+
+      });
+
+    } catch (err) {
+
+      console.error(err);
+
+      alert("Something went wrong.");
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
   };
 
   return (
@@ -39,10 +119,59 @@ const Contact = () => {
 
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }}>
               {submitted ? (
-                <div className="glass-gold rounded-sm p-16 text-center">
-                  <Send className="mx-auto text-gold mb-6" size={36} />
-                  <h3 className="font-display text-2xl font-semibold mb-3">Message sent!</h3>
-                  <p className="text-sm text-muted-foreground">We'll get back to you within 24 hours.</p>
+                <div className="glass-gold rounded-sm p-10 text-center space-y-6">
+
+                  <Send className="mx-auto text-gold" size={36} />
+
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold mb-3">
+                      Message sent!
+                    </h3>
+
+                    <p className="text-sm text-muted-foreground">
+                      Thank you for contacting Talentville Africa.
+                      <br />
+                      We'll get back to you within 24 hours.
+                    </p>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="flex items-center gap-4 py-2">
+                    <div className="flex-1 h-px bg-gold/20"></div>
+                    <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                      Need a faster response?
+                    </span>
+                    <div className="flex-1 h-px bg-gold/20"></div>
+                  </div>
+
+                  {/* WhatsApp */}
+                  <a
+                    href="https://wa.me/2348093331112"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center rounded-sm border border-green-500 text-green-500 py-4 text-xs font-bold uppercase tracking-widest hover:bg-green-500 hover:text-white transition"
+                  >
+                    Chat on WhatsApp
+                  </a>
+
+                  {/* Instagram */}
+                  <a
+                    href="https://instagram.com/talentvilleafrica"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center rounded-sm border border-pink-500 text-pink-500 py-4 text-xs font-bold uppercase tracking-widest hover:bg-pink-500 hover:text-white transition"
+                  >
+                    Chat on Instagram
+                  </a>
+
+                  {/* Optional: Send Another Message */}
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="text-gold text-sm underline hover:opacity-80 transition"
+                  >
+                    Send another message
+                  </button>
+
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="glass-gold rounded-sm p-10 space-y-6">
@@ -55,6 +184,9 @@ const Contact = () => {
                     <input
                       required
                       type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
                       placeholder="Your name"
                       className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold"
                     />
@@ -68,6 +200,9 @@ const Contact = () => {
                     <input
                       required
                       type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
                       placeholder="0123..."
                       className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold"
                     />
@@ -81,6 +216,9 @@ const Contact = () => {
                     <input
                       required
                       type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
                       placeholder="you@example.com"
                       className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold"
                     />
@@ -94,6 +232,9 @@ const Contact = () => {
                     <textarea
                       required
                       rows={5}
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
                       placeholder="Tell us about your project..."
                       className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-gold resize-none"
                     />
@@ -102,10 +243,11 @@ const Contact = () => {
                   {/* Send Enquiry */}
                   <button
                     type="submit"
-                    className="w-full rounded-sm py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold"
+                    disabled={loading}
+                    className="w-full rounded-sm py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground glow-gold disabled:opacity-60"
                     style={{ background: "var(--gradient-gold)" }}
                   >
-                    Send Enquiry
+                    {loading ? "Sending..." : "Send Enquiry"}
                   </button>
 
                   {/* Divider */}
