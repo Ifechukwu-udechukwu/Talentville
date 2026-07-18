@@ -188,7 +188,7 @@ const socials = [
 
 
 
-              <h1 className="text-5xl md:text-7xl font-display font-bold leading-[0.9] mb-8">
+              <h1 className="text-4xl md:text-7xl font-display font-bold leading-[0.9] mb-8">
 
                 Let's create{" "}
 
