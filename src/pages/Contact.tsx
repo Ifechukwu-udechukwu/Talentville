@@ -334,7 +334,7 @@ const socials = [
 
                     placeholder="Your name"
 
-                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm"
+                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5"
 
                   />
 
@@ -368,7 +368,7 @@ const socials = [
 
                     placeholder="+234..."
 
-                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm"
+                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5"
 
                   />
 
@@ -402,7 +402,7 @@ const socials = [
 
                     placeholder="you@example.com"
 
-                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm"
+                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5"
 
                   />
 
@@ -436,7 +436,7 @@ const socials = [
 
                     placeholder="Tell us about your project..."
 
-                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 text-sm resize-none"
+                    className="w-full bg-secondary border border-border rounded-sm px-5 py-3.5 resize-none"
 
                   />
 
