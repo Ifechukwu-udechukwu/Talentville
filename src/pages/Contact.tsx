@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Send, Instagram, Twitter, Linkedin } from "lucide-react";
+import { Send, Instagram, Linkedin, Youtube } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
 const Contact = () => {
@@ -14,6 +14,21 @@ const Contact = () => {
     email: "",
     message: "",
   });
+
+  const socials = [
+    {
+      icon: Instagram,
+      href: "https://instagram.com/talentvilleafrica",
+    },
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/company/the-talentville-agency/",
+    },
+    {
+      icon: Youtube,
+      href: "https://youtube.com/@thetalentvilleafrica7802",
+    },
+  ];
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -108,8 +123,16 @@ const Contact = () => {
                 <p className="text-gold font-medium"> info@talentvilleafrica.com</p>
                 <p>Lagos • Canada • USA</p>
                 <div className="flex gap-5 pt-4">
-                  {[Instagram, Twitter, Linkedin].map((Icon, i) => (
-                    <a key={i} href="#" className="text-muted-foreground hover:text-gold transition-colors"><Icon size={20} /></a>
+                  {socials.map(({ icon: Icon, href }, i) => (
+                    <a
+                      key={i}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-gold transition-colors"
+                    >
+                      <Icon size={20} />
+                    </a>
                   ))}
                 </div>
               </div>
@@ -119,60 +142,86 @@ const Contact = () => {
 
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }}>
               {submitted ? (
-                <div className="glass-gold rounded-sm p-10 text-center space-y-6">
+                <div className="glass-gold rounded-sm p-10 min-h-[760px] flex flex-col justify-between">
 
-                  <Send className="mx-auto text-gold" size={36} />
 
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold mb-3">
-                      Message sent!
+
+                  <div className="text-center">
+
+                    <Send className="mx-auto text-gold mb-6" size={36} />
+
+                    <h3 className="text-2xl font-display font-semibold mb-3">
+
+                      Message Sent!
+
                     </h3>
 
-                    <p className="text-sm text-muted-foreground">
-                      Thank you for contacting Talentville Africa.
-                      <br />
+                    <p className="text-muted-foreground">
+
                       We'll get back to you within 24 hours.
+
                     </p>
+
                   </div>
 
-                  {/* Divider */}
-                  <div className="flex items-center gap-4 py-2">
-                    <div className="flex-1 h-px bg-gold/20"></div>
-                    <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                      Need a faster response?
-                    </span>
-                    <div className="flex-1 h-px bg-gold/20"></div>
+
+
+                  <div className="space-y-4">
+
+                    {/* WhatsApp */}
+
+                    <a
+
+                      href="https://wa.me/2348093331112"
+
+                      target="_blank"
+
+                      rel="noopener noreferrer"
+
+                      className="w-full flex items-center justify-center rounded-sm border border-green-500 text-green-500 py-4 text-xs font-bold uppercase tracking-widest hover:bg-green-500 hover:text-white transition"
+
+                    >
+
+                      Chat on WhatsApp
+
+                    </a>
+
+                    {/* Instagram */}
+
+                    <a
+
+                      href="https://instagram.com/talentvilleafrica"
+
+                      target="_blank"
+
+                      rel="noopener noreferrer"
+
+                      className="w-full flex items-center justify-center rounded-sm border border-pink-500 text-pink-500 py-4 text-xs font-bold uppercase tracking-widest hover:bg-pink-500 hover:text-white transition"
+
+                    >
+
+                      Chat on Instagram
+
+                    </a>
+
+                    <button
+
+                      onClick={() => setSubmitted(false)}
+
+                      className="w-full border border-gold rounded-sm py-4"
+
+                    >
+
+                      Send Another Message
+
+                    </button>
+
                   </div>
 
-                  {/* WhatsApp */}
-                  <a
-                    href="https://wa.me/2348093331112"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center rounded-sm border border-green-500 text-green-500 py-4 text-xs font-bold uppercase tracking-widest hover:bg-green-500 hover:text-white transition"
-                  >
-                    Chat on WhatsApp
-                  </a>
 
-                  {/* Instagram */}
-                  <a
-                    href="https://instagram.com/talentvilleafrica"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center rounded-sm border border-pink-500 text-pink-500 py-4 text-xs font-bold uppercase tracking-widest hover:bg-pink-500 hover:text-white transition"
-                  >
-                    Chat on Instagram
-                  </a>
-
-                  {/* Optional: Send Another Message */}
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="text-gold text-sm underline hover:opacity-80 transition"
-                  >
-                    Send another message
-                  </button>
 
                 </div>
+
               ) : (
                 <form onSubmit={handleSubmit} className="glass-gold rounded-sm p-10 space-y-6">
 
@@ -286,17 +335,10 @@ const Contact = () => {
 
               )}
             </motion.div>
-
-
-
-
-
-
-
           </div>
-        </div>
-      </section>
-    </div>
+        </div >
+      </section >
+    </div >
   );
 };
 
