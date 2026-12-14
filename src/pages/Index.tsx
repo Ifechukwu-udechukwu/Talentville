@@ -1,8 +1,7 @@
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { heroSrcSets } from "@/data/heroResponsive";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Users, TrendingUp, Eye, Star, Film, Megaphone, Sparkles, Target } from "lucide-react";
-import creator1 from "@/assets/creator-1.jpg";
+import { ArrowRight, Users, TrendingUp, Eye, Star, Film, Megaphone, Sparkles } from "lucide-react";
 import creator2 from "@/assets/creator-2.jpg";
 import creator3 from "@/assets/creator-3.jpg";
 import creator4 from "@/assets/creator-4.jpg";
@@ -21,13 +20,6 @@ import eco from "@/assets/eco.webp";
 import nlng from "@/assets/nlng.jpeg";
 import brand from "@/assets/brand.jpeg";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i: number) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.15, duration: 0.8, ease: "easeOut" as const },
-  }),
-};
 
 const stats = [
   { value: "200M+", label: "Total Reach", icon: Eye },
@@ -66,90 +58,117 @@ const testimonials = [
 ];
 
 const heroImages = [hero1, hero2, hero4, hero5, hero6, hero7, hero8];
+const heroSizes = "100vw";
 
 const Index = () => {
   const [currentImage, setCurrentImage] = useState(0);
+  const heroRef = useRef<HTMLImageElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [logosPaused, setLogosPaused] = useState(false);
 
- useEffect(() => {
+  useEffect(() => {
+    const current = heroRef.current;
+    if (!current || paused) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  heroImages.forEach((image) => {
-    const img = new Image();
-    img.src = image;
-  });
+    const schedule = () => {
+      if (cancelled) return;
+      timer = setTimeout(async () => {
+        if (cancelled) return;
+        if (document.hidden || reducedMotion.matches || current.getBoundingClientRect().bottom <= 0) {
+          schedule();
+          return;
+        }
+        const next = (currentImage + 1) % heroImages.length;
+        const image = new Image();
+        image.fetchPriority = "low";
+        image.sizes = heroSizes;
+        image.srcset = heroSrcSets[next];
+        image.src = heroImages[next];
+        try {
+          await image.decode();
+          if (!cancelled && !document.hidden && !reducedMotion.matches) {
+            setCurrentImage(next);
+          } else if (!cancelled) {
+            schedule();
+          }
+        } catch {
+          if (!cancelled) schedule();
+        }
+      }, currentImage === 0 ? 10000 : 5000);
+    };
 
-  const interval = setInterval(() => {
-    setCurrentImage((prev) =>
-      prev === heroImages.length - 1 ? 0 : prev + 1
-    );
-  }, 5000);
-
-  return () => clearInterval(interval);
-
-}, []);
+    void current.decode().then(schedule).catch(schedule);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [currentImage, paused]);
 
   return (
     <div className="overflow-hidden">
       {/* Hero - Full Screen Cinematic */}
       <section className="relative min-h-screen flex items-center justify-center">
         <div className="absolute inset-0">
-          <motion.img
-            key={currentImage}
+          <img
+            ref={heroRef}
             src={heroImages[currentImage]}
-            alt="African creators in a creative studio"
+            srcSet={heroSrcSets[currentImage]}
+            sizes={heroSizes}
+            alt=""
             className="w-full h-full object-cover absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1 }}
+            loading="eager"
+            fetchPriority={currentImage === 0 ? "high" : "auto"}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-transparent" />
         </div>
         <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <motion.div initial="hidden" animate="visible" className="max-w-4xl">
-            <motion.div variants={fadeUp} custom={0} className="editorial-divider mb-8" />
-            <motion.p
-              variants={fadeUp}
-              custom={1}
+          <div className="max-w-4xl">
+            <div className="editorial-divider mb-8" />
+            <p
               className="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-muted-foreground mb-6"
             >
               Building the bridge between
-            </motion.p>
-           <motion.h1 variants={fadeUp} custom={2} className="font-display font-bold leading-[0.9] tracking-tight mb-10 text-5xl md:text-7xl lg:text-[7.5rem]">
+            </p>
+           <h1 className="font-display font-bold leading-[0.9] tracking-tight mb-10 text-5xl md:text-7xl lg:text-[7.5rem]">
               <span className="italic font-normal">Talent,</span> <span className="italic font-normal">Culture</span>
               <br />
               & <span className="gold-text">Impact.</span>
-            </motion.h1>
-            <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-5">
+            </h1>
+            <div className="flex flex-wrap gap-5">
               <Link
-                to="/creators"
+                to="/our-team"
                 className="inline-flex items-center gap-3 rounded-sm px-8 py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground transition-all hover:opacity-90 glow-gold"
                 style={{ background: "var(--gradient-gold)" }}
               >
                 OUR TEAM <ArrowRight size={14} />
               </Link>
 
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        <button
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          className="absolute bottom-5 right-4 z-10 rounded-sm border border-gold/30 bg-background/80 px-3 py-2 text-xs text-foreground"
         >
-        </motion.div>
+          {paused ? "Play slideshow" : "Pause slideshow"}
+        </button>
       </section>
 
       {/* Stats */}
       <section className="py-24 border-y border-gold/10">
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
-            {stats.map((stat, i) => (
-              <motion.div key={stat.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12, duration: 0.7 }} className="text-center">
+            {stats.map((stat) => (
+              <div key={stat.label} className="text-center">
                 <stat.icon className="mx-auto mb-4 text-gold" size={22} />
                 <div className="text-4xl md:text-5xl font-display font-bold gold-text mb-2">{stat.value}</div>
                 <p className="text-xs tracking-widest uppercase text-muted-foreground">{stat.label}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -158,27 +177,23 @@ const Index = () => {
       {/* Who We Are */}
       <section className="py-32 border-y border-gold/10">
         <div className="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-16 items-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
+          <div>
             <div className="editorial-divider mb-6" />
             <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Who We Are</p>
             <h2 className="text-4xl md:text-6xl font-display font-bold leading-tight">
               We Engineer <span className="italic font-normal">Visibility.</span>
             </h2>
-          </motion.div>
-          <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.15 }} className="text-base md:text-lg text-muted-foreground leading-relaxed font-light">
+          </div>
+          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-light">
             We sit at the intersection of strategy, talent and culture, designing the platforms, partnerships and stories that move brands, audiences and institutions forward. Influence is not accidental. It is designed.
-          </motion.p>
+          </p>
         </div>
       </section>
 
       {/* What We Do */}
       <section className="py-32">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <div
             className="mb-20"
           >
             <div className="editorial-divider mb-6" />
@@ -190,16 +205,12 @@ const Index = () => {
               <br />
               <span className="italic font-normal">One ecosystem.</span>
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {pillars.map((p, i) => (
-              <motion.div
+            {pillars.map((p) => (
+              <div
                 key={p.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.7 }}
                 className="group glass-gold rounded-sm p-10 md:p-12 hover:border-gold/30 transition-all duration-500"
               >
                 <p.icon className="text-gold mb-6" size={32} />
@@ -209,7 +220,7 @@ const Index = () => {
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   {p.desc}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
 
@@ -230,63 +241,67 @@ const Index = () => {
       {/* Our Work tiles */}
       <section className="py-32 bg-card/40">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
             <div>
               <div className="editorial-divider mb-6" />
               <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Our Work</p>
               <h2 className="text-4xl md:text-6xl font-display font-bold">Brands. Productions.<br /><span className="italic font-normal">Experiences. Talent.</span></h2>
             </div>
-            <Link to="/creators" className="text-xs font-semibold tracking-widest uppercase text-gold hover:text-gold-light flex items-center gap-2 transition-colors">
+            <Link to="/our-work" className="text-xs font-semibold tracking-widest uppercase text-gold hover:text-gold-light flex items-center gap-2 transition-colors">
               View impact stories <ArrowRight size={12} />
             </Link>
-          </motion.div>
+          </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {workTiles.map((tile, i) => (
-              <motion.div key={tile.label} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.7 }}
+            {workTiles.map((tile) => (
+              <div key={tile.label}
                 className="relative h-80 group overflow-hidden rounded-sm glass-gold"
               >
-                <img src={tile.image} alt={tile.label} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={tile.image} alt={tile.label} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
                   <p className="font-display text-2xl font-bold gold-text">{tile.label}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* The Company We Keep — sliding logos + testimonials */}
+      {/* The Company We Keep â€” sliding logos + testimonials */}
       <section className="py-32 border-y border-gold/10">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-16 text-center">
+          <div className="mb-16 text-center">
             <div className="editorial-divider mx-auto mb-6" />
             <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">The Company We Keep</p>
             <h2 className="text-4xl md:text-6xl font-display font-bold">Brands we <span className="italic font-normal">keep.</span></h2>
-          </motion.div>
+          </div>
         </div>
 
         {/* Sliding logos marquee */}
-        <div className="relative overflow-hidden mb-20" aria-label="Partner brands">
+        <div className="container mx-auto px-4 mb-4 text-center"><button type="button" className="text-xs text-gold border border-gold/30 rounded-sm px-3 py-2" onClick={() => setLogosPaused(value => !value)}>{logosPaused ? "Play partner logos" : "Pause partner logos"}</button></div>
+        <div className="relative overflow-hidden mb-20" role="group" aria-label="Partner brands">
           <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
-          <div className="flex w-max animate-marquee gap-16 md:gap-24 px-8 items-center">
+          <div className="flex w-max animate-marquee gap-16 md:gap-24 px-8 items-center" style={{ animationPlayState: logosPaused ? "paused" : "running" }}>
 
             {[...brands, ...brands, ...brands].map((brand, i) => (
 
               <div
                 key={`${brand.name}-${i}`}
+                aria-hidden={i >= brands.length ? true : undefined}
                 className="flex items-center gap-4 whitespace-nowrap group"
               >
 
                 <img
                   src={brand.logo}
-                  alt={brand.name}
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
                   className="h-10 md:h-14 w-auto object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-500"
                 />
 
                 <span
-                  className="font-display text-3xl md:text-4xl font-bold text-muted-foreground/30 group-hover:text-gold/70 transition-colors duration-500"
+                  className="font-display text-3xl md:text-4xl font-bold text-muted-foreground group-hover:text-gold transition-colors duration-500"
                 >
                   {brand.name}
                 </span>
@@ -301,14 +316,14 @@ const Index = () => {
       {/* Testimonials */}
       <section className="py-32">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-20">
+          <div className="mb-20">
             <div className="editorial-divider mb-6" />
             <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">Testimonials</p>
             <h2 className="text-4xl md:text-6xl font-display font-bold">What brands <span className="italic font-normal">say.</span></h2>
-          </motion.div>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((t, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.7 }}
+              <div key={i}
                 className="glass-gold rounded-sm p-10"
               >
                 <TrendingUp className="text-gold mb-6" size={20} />
@@ -317,7 +332,7 @@ const Index = () => {
                   <p className="font-display font-semibold">{t.author}</p>
                   <p className="text-xs text-muted-foreground mt-1">{t.role}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -326,8 +341,8 @@ const Index = () => {
       {/* CTA */}
       <section className="py-32">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-            className="glass-gold rounded-sm p-16 md:p-24 text-center relative overflow-hidden"
+          <div
+            className="glass-gold rounded-sm p-8 sm:p-16 md:p-24 text-center relative overflow-hidden"
           >
             <div className="absolute inset-0 opacity-10" style={{ background: "var(--gradient-gold)" }} />
             <div className="relative z-10">
@@ -342,7 +357,7 @@ const Index = () => {
                 contact Us <ArrowRight size={14} />
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

@@ -49,7 +49,7 @@ const TeamCard = ({ member, large = false }: { member: TeamMember; large?: boole
       >
         {member.photo ? (
           <img
-            src={member.photo}
+            src={member.photo} loading="lazy" decoding="async"
             alt={member.name}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
@@ -72,6 +72,7 @@ const TeamCard = ({ member, large = false }: { member: TeamMember; large?: boole
           {member.linkedin && (
             <a
               href={member.linkedin}
+              aria-label={`LinkedIn: ${member.name}`}
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-gold transition-colors"
@@ -82,6 +83,7 @@ const TeamCard = ({ member, large = false }: { member: TeamMember; large?: boole
           {member.instagram && (
             <a
               href={member.instagram}
+              aria-label={`Instagram: ${member.name}`}
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-gold transition-colors"
@@ -100,7 +102,7 @@ const OurTeam = () => (
     {/* Hero */}
     <section className="section-hero min-h-[70vh]">
       <div className="absolute inset-0">
-        <img src={forBrandsHero} alt="The Talentville team" className="w-full h-full object-cover" />
+        <img src={forBrandsHero} loading="eager" fetchPriority="high" alt="The Talentville team" className="w-full h-full object-cover" />
         <div className="section-hero-overlay" />
       </div>
       <div className="container mx-auto px-4 md:px-8 relative z-10">
@@ -166,7 +168,7 @@ const OurTeam = () => (
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="glass-gold rounded-sm p-16 md:p-24 text-center relative overflow-hidden"
+          className="glass-gold rounded-sm p-8 sm:p-16 md:p-24 text-center relative overflow-hidden"
         >
           <div className="absolute inset-0 opacity-10" style={{ background: "var(--gradient-gold)" }} />
           <div className="relative z-10">

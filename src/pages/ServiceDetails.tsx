@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useState } from "react";
 import { serviceDetails } from "@/data/services";
 
@@ -13,7 +13,9 @@ const ServiceDetails = () => {
 
 
   const data =
-    serviceDetails[service as keyof typeof serviceDetails];
+    service && Object.prototype.hasOwnProperty.call(serviceDetails, service)
+      ? serviceDetails[service as keyof typeof serviceDetails]
+      : undefined;
 
 
 
@@ -37,6 +39,7 @@ const ServiceDetails = () => {
         <h1 className="text-3xl font-bold">
           Service not found
         </h1>
+        <Link className="text-gold underline" to="/services">Explore our services</Link>
 
       </div>
 
@@ -104,7 +107,7 @@ bg-black/30
 
                       <img
 
-                        src={campaign.image}
+                        src={campaign.image} loading="lazy" decoding="async"
 
                         alt={campaign.name}
 
@@ -355,7 +358,7 @@ rounded-sm
                   {campaign.logo && (
 
                     <img
-                      src={campaign.logo}
+                      src={campaign.logo} loading="lazy" decoding="async"
                       alt={campaign.name}
                       className="h-16 w-32 object-contain"
                     />
@@ -639,9 +642,9 @@ rounded-sm
 
 
 
-                          <div className="rounded-lg overflow-hidden h-64 md:h-72">
+                          <div key={`${img}-${index}`} className="rounded-lg overflow-hidden h-64 md:h-72">
                             <img
-                              src={img}
+                              src={img} loading="lazy" decoding="async"
                               alt={campaign.name}
                               className="w-full h-full object-cover"
                             />
@@ -663,13 +666,8 @@ rounded-sm
 
 
 
-                      <button
-
-
-                        onClick={() =>
-
-
-                          setExpandedImages({
+                      <button type="button" aria-expanded={Boolean(imageOpen)}
+                        onClick={() => setExpandedImages({
 
                             ...expandedImages,
 
@@ -767,7 +765,7 @@ rounded-sm
 
                             <video
 
-                              controls
+                              controls preload="none" playsInline aria-label={`${campaign.name} video ${index + 1}`}
 
                               className="w-full h-full object-cover"
 
@@ -805,13 +803,8 @@ rounded-sm
                     {campaign.videos.length > 2 && (
 
 
-                      <button
-
-
-                        onClick={() =>
-
-
-                          setExpandedVideos({
+                      <button type="button" aria-expanded={Boolean(videoOpen)}
+                        onClick={() => setExpandedVideos({
 
                             ...expandedVideos,
 

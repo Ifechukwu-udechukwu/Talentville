@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Twitter, Linkedin, Youtube } from "lucide-react";
+import { Instagram, Linkedin, Youtube } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -17,35 +17,36 @@ const Footer = () => {
             <div className="flex gap-5 mt-8">
               {[
                 {
-                  icon: Instagram,
+                  icon: Instagram, label: "Instagram",
                   link: "https://instagram.com/talentvilleafrica",
                 },
                 {
-                  icon: Linkedin,
+                  icon: Linkedin, label: "LinkedIn",
                   link: "https://www.linkedin.com/company/the-talentville-agency/",
                 },
                 {
-                  icon: Youtube,
+                  icon: Youtube, label: "YouTube",
                   link: "https://youtube.com/@thetalentvilleafrica7802",
                 },
-              ].map(({ icon: Icon, link }, i) => (
+              ].map(({ icon: Icon, link, label }, i) => (
                 <a
                   key={i}
                   href={link}
+                  aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-gold transition-colors"
                 >
-                  <Icon size={18} />
+                  <Icon size={18} aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
 
           <div>
-            <h4 className="font-display font-semibold text-sm mb-6 text-gold">
+            <h2 className="font-display font-semibold text-sm mb-6 text-gold">
               Company
-            </h4>
+            </h2>
 
             <div className="flex flex-col gap-4">
               {[
@@ -67,27 +68,28 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-display font-semibold text-sm mb-6 text-gold">Services</h4>
+            <h2 className="font-display font-semibold text-sm mb-6 text-gold">Services</h2>
             <div className="flex flex-col gap-4">
-              {["Influencer campaigns & brand storytelling  ", "Media & film ", "Events & Creative experiences", "Talent & creators networks"].map((item) => (
-                <span key={item} className="text-sm text-muted-foreground">{item}</span>
+              {[
+                {name: "Influencer campaigns & brand storytelling", href: "/services/influencer-campaigns"},
+                {name: "Media & film", href: "/services/media-film"},
+                {name: "Events & Creative experiences", href: "/services/productions-experiences"},
+                {name: "Talent & creators networks", href: "/services/talent-networks"},
+              ].map((item) => (
+                <Link key={item.href} to={item.href} className="text-sm text-muted-foreground hover:text-gold">{item.name}</Link>
               ))}
             </div>
           </div>
 
           <div>
-            <h4 className="font-display font-semibold text-sm mb-6 text-gold">Get in Touch</h4>
-            <p className="text-sm text-muted-foreground">info@talentvilleafrica.com </p>
+            <h2 className="font-display font-semibold text-sm mb-6 text-gold">Get in Touch</h2>
+            <a className="text-sm text-muted-foreground hover:text-gold break-all" href="mailto:info@talentvilleafrica.com">info@talentvilleafrica.com</a>
             <p className="text-sm text-muted-foreground mt-3">Lagos • Canada • USA</p>
           </div>
         </div>
 
         <div className="border-t border-border/30 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground">© 2026 The Talentville Africa. All rights reserved.</p>
-          <div className="flex gap-8">
-            <a href="#" className="text-xs text-muted-foreground hover:text-gold transition-colors">Privacy</a>
-            <a href="#" className="text-xs text-muted-foreground hover:text-gold transition-colors">Terms</a>
-          </div>
         </div>
       </div>
     </footer>

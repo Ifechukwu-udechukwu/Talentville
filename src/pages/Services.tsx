@@ -124,7 +124,7 @@ const Services = () => (
 
 <img
 
-src={servicesHero}
+src={servicesHero} loading="eager" fetchPriority="high"
 
 alt="Talentville services"
 

@@ -1,6 +1,46 @@
 {
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/our-work",
+      "destination": "/our-work/index.html"
+    },
+    {
+      "source": "/our-team",
+      "destination": "/our-team/index.html"
+    },
+    {
+      "source": "/loud-urban-choir",
+      "destination": "/loud-urban-choir/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/services/influencer-campaigns",
+      "destination": "/services/influencer-campaigns/index.html"
+    },
+    {
+      "source": "/services/media-film",
+      "destination": "/services/media-film/index.html"
+    },
+    {
+      "source": "/services/productions-experiences",
+      "destination": "/services/productions-experiences/index.html"
+    },
+    {
+      "source": "/services/talent-networks",
+      "destination": "/services/talent-networks/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
