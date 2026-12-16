@@ -1,0 +1,25 @@
+# The Talentville Africa
+
+> A creative and talent agency in Nigeria connecting brands, creators and audiences through strategy, storytelling and cultural experiences.
+
+Talentville Africa provides influencer marketing, talent management, media production, brand activation and live event production services.
+
+## Services
+
+- [Influencer Marketing](https://www.talentvilleafrica.com/services/influencer-campaigns): Creator partnerships, campaign strategy, influencer management and brand storytelling.
+- [Media and Film](https://www.talentvilleafrica.com/services/media-film): Branded content, documentaries and visual storytelling.
+- [Productions and Experiences](https://www.talentvilleafrica.com/services/productions-experiences): Brand activation, experiential marketing and live event production.
+- [Talent and Creator Networks](https://www.talentvilleafrica.com/services/talent-networks): Talent representation, creator development and brand partnerships.
+
+## Company
+
+- [Homepage](https://www.talentvilleafrica.com/): Company overview.
+- [About](https://www.talentvilleafrica.com/about): Company information.
+- [Our Work](https://www.talentvilleafrica.com/our-work): Campaigns and creative projects.
+- [Our Team](https://www.talentvilleafrica.com/our-team): Team information.
+- [Loud Urban Choir](https://www.talentvilleafrica.com/loud-urban-choir): Contemporary vocal collective and live performances.
+- [Contact](https://www.talentvilleafrica.com/contact): Business enquiries and bookings.
+
+## Optional
+
+- [Sitemap](https://www.talentvilleafrica.com/sitemap.xml): Public website pages.

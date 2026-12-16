@@ -1,48 +1,64 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/about",
-      "destination": "/about/index.html"
+      "src": "^/about/?$",
+      "dest": "/about/index.html"
     },
     {
-      "source": "/services",
-      "destination": "/services/index.html"
+      "src": "^/services/?$",
+      "dest": "/services/index.html"
     },
     {
-      "source": "/our-work",
-      "destination": "/our-work/index.html"
+      "src": "^/our-work/?$",
+      "dest": "/our-work/index.html"
     },
     {
-      "source": "/our-team",
-      "destination": "/our-team/index.html"
+      "src": "^/our-team/?$",
+      "dest": "/our-team/index.html"
     },
     {
-      "source": "/loud-urban-choir",
-      "destination": "/loud-urban-choir/index.html"
+      "src": "^/loud-urban-choir/?$",
+      "dest": "/loud-urban-choir/index.html"
     },
     {
-      "source": "/contact",
-      "destination": "/contact/index.html"
+      "src": "^/contact/?$",
+      "dest": "/contact/index.html"
     },
     {
-      "source": "/services/influencer-campaigns",
-      "destination": "/services/influencer-campaigns/index.html"
+      "src": "^/services/influencer-campaigns/?$",
+      "dest": "/services/influencer-campaigns/index.html"
     },
     {
-      "source": "/services/media-film",
-      "destination": "/services/media-film/index.html"
+      "src": "^/services/media-film/?$",
+      "dest": "/services/media-film/index.html"
     },
     {
-      "source": "/services/productions-experiences",
-      "destination": "/services/productions-experiences/index.html"
+      "src": "^/services/productions-experiences/?$",
+      "dest": "/services/productions-experiences/index.html"
     },
     {
-      "source": "/services/talent-networks",
-      "destination": "/services/talent-networks/index.html"
+      "src": "^/services/talent-networks/?$",
+      "dest": "/services/talent-networks/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "src": "^/$",
+      "dest": "/index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/\\.well-known/.*$",
+      "status": 404
+    },
+    {
+      "src": "^/.*\\.[^/]+$",
+      "status": 404
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html",
+      "status": 404
     }
   ]
 }
