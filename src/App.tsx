@@ -23,10 +23,10 @@ const App = () => (
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Index />} />
+          <Route path="/loud-urban-choir" element={<LoudUrbanChoir />} />
           <Route element={<RouteProviders />}>
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/loud-urban-choir" element={<LoudUrbanChoir />} />
             <Route path="/our-work" element={<OurWork />} />
             <Route path="/our-team" element={<OurTeam />} />
             <Route path="/contact" element={<Contact />} />

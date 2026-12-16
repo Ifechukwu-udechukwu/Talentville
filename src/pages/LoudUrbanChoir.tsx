@@ -1,4 +1,14 @@
-import { motion } from "framer-motion";
+import heroMobile1 from "@/assets/choir-optimized/loudslide1-mobile.webp";
+import heroMobile2 from "@/assets/choir-optimized/loudslide2-mobile.webp";
+import heroMobile3 from "@/assets/choir-optimized/loudslide3-mobile.webp";
+import heroMobile4 from "@/assets/choir-optimized/loudslide4-mobile.webp";
+import heroMobile5 from "@/assets/choir-optimized/loudslide5-mobile.webp";
+import heroMobile6 from "@/assets/choir-optimized/loudslide6-mobile.webp";
+import heroMobile7 from "@/assets/choir-optimized/loudslide7-mobile.webp";
+import heroMobile8 from "@/assets/choir-optimized/loudslide8-mobile.webp";
+import heroMobile9 from "@/assets/choir-optimized/loudslide9-mobile.webp";
+import heroMobile10 from "@/assets/choir-optimized/loudslide10-mobile.webp";
+
 import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Music, Mic, Calendar, Users, Megaphone, Tent, Briefcase, Tv, Star, Handshake, UserRound } from "lucide-react";
@@ -36,6 +46,8 @@ import shiiro from "@/assets/choir-optimized/shiiro.webp";
 
 
 
+
+const mobileHeroImages = [heroMobile1, heroMobile2, heroMobile3, heroMobile4, heroMobile5, heroMobile6, heroMobile7, heroMobile8, heroMobile9, heroMobile10];
 
 const heroImages = [hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8, hero9, hero10];
 
@@ -146,13 +158,15 @@ const LoudUrbanChoir = () => {
         if (document.hidden || reducedMotion.matches) { schedule(); return; }
         const next = (currentImage + 1) % heroImages.length;
         const image = new Image();
-        image.src = heroImages[next];
+        image.src = window.matchMedia("(max-width: 767px)").matches
+          ? mobileHeroImages[next]
+          : heroImages[next];
         try {
           await image.decode();
           if (!cancelled && !document.hidden && !reducedMotion.matches) setCurrentImage(next);
           else if (!cancelled) schedule();
         } catch { if (!cancelled) schedule(); }
-      }, 4000);
+      }, currentImage === 0 ? 10000 : 5000);
     };
     void current.decode().then(schedule).catch(schedule);
     return () => { cancelled = true; clearTimeout(timer); };
@@ -168,6 +182,8 @@ const LoudUrbanChoir = () => {
           <img
             ref={heroRef}
             src={heroImages[currentImage]}
+            srcSet={`${mobileHeroImages[currentImage]} 960w, ${heroImages[currentImage]} 1600w`}
+            sizes="(max-width: 767px) 480px, 100vw"
             alt=""
             loading="eager"
             fetchPriority="high"
@@ -178,10 +194,7 @@ const LoudUrbanChoir = () => {
 
         </div>
         <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+          <div
             className="max-w-3xl"
           >
             <div className="editorial-divider mb-6" />
@@ -191,7 +204,7 @@ const LoudUrbanChoir = () => {
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl font-light">
               Loud Urban Choir is a Nigerian contemporary vocal collective reimagining popular music through bold vocal arrangements, choral harmonies and live performances for concerts, corporate events and special occasions.
             </p>
-          </motion.div>
+          </div>
         </div>
         <button type="button" onClick={() => setPaused(value => !value)}
           className="absolute bottom-5 right-4 z-10 rounded-sm border border-gold/30 bg-background/80 px-3 py-2 text-xs text-foreground">
@@ -203,19 +216,15 @@ const LoudUrbanChoir = () => {
       <section className="py-20 border-y border-gold/10">
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
-            {highlights.map((item, i) => (
-              <motion.div
+            {highlights.map((item) => (
+              <div
                 key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
                 className="text-center "
               >
                 <item.icon size={20} className="text-gold mx-auto mb-3" />
                 <p className="text-2xl md:text-3xl font-display font-bold mb-1">{item.value}</p>
                 <p className="text-xs tracking-widest uppercase text-muted-foreground">{item.label}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -278,11 +287,7 @@ const LoudUrbanChoir = () => {
       {/* About */}
       <section className="py-32">
         <div className="container mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <div
           >
             <div className="editorial-divider mb-6" />
             <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">ABOUT US:</p>
@@ -303,20 +308,20 @@ const LoudUrbanChoir = () => {
                 Loud continues to redefine what a modern vocal group can be — genre-fluid, inclusive, and globally resonant.
               </p>
             </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.15 }}
+          </div>
+          <div
             className="relative h-[520px] md:h-[600px] overflow-hidden rounded-sm "
           >
             <img
-              src={hero3} loading="lazy" decoding="async"
+              src={hero3}
+              srcSet={`${heroMobile3} 960w, ${hero3} 1600w`}
+              sizes="(max-width: 767px) 380px, 50vw"
+              loading="lazy"
+              decoding="async"
               alt="Loud Urban Choir performance"
               className="w-full h-full object-contain hover:scale-105 transition duration-700"
             />
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -343,12 +348,8 @@ const LoudUrbanChoir = () => {
 
         {performances.map((show, index) => (
 
-          <motion.div
+          <div
             key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
           >
 
             <div className="overflow-hidden rounded-sm border border-gold/10 bg-black">
@@ -378,7 +379,7 @@ const LoudUrbanChoir = () => {
 
             </div>
 
-          </motion.div>
+          </div>
 
         ))}
 
@@ -406,11 +407,7 @@ const LoudUrbanChoir = () => {
       {/* Media / Gallery Placeholder */}
       <section className="py-32">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <div
             className="mb-16 max-w-2xl"
           >
             <div className="editorial-divider mb-6" />
@@ -418,17 +415,13 @@ const LoudUrbanChoir = () => {
             <h2 className="text-4xl md:text-5xl font-display font-bold">
               Loud Urban Choir <span className="italic font-normal">members.</span>
             </h2>
-          </motion.div>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
 
             {collectiveMembers.map((member, index) => (
 
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
                 className="group"
               >
 
@@ -455,7 +448,7 @@ const LoudUrbanChoir = () => {
 
                 </div>
 
-              </motion.div>
+              </div>
 
             ))}
 
@@ -548,11 +541,7 @@ const LoudUrbanChoir = () => {
       {/* Booking CTA */}
       <section className="pb-32">
         <div className="container mx-auto px-4 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <div
             className="glass-gold rounded-sm p-8 sm:p-16 md:p-24 text-center relative overflow-hidden"
           >
             <div className="absolute inset-0 opacity-10" style={{ background: "var(--gradient-gold)" }} />
@@ -575,7 +564,7 @@ const LoudUrbanChoir = () => {
                 Book Now <ArrowRight size={14} />
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
