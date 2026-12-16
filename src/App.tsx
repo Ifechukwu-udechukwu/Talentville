@@ -1,3 +1,4 @@
+import AnalyticsTracker from "./components/AnalyticsTracker";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import PageSeo from "./components/PageSeo";
@@ -17,6 +18,7 @@ const ServiceDetails = lazy(() => import("./pages/ServiceDetails"));
 const App = () => (
   <BrowserRouter>
     <PageSeo />
+    <AnalyticsTracker />
     <Suspense fallback={<div role="status" className="min-h-screen flex items-center justify-center bg-background text-gold">Loading...</div>}>
       <Routes>
         <Route element={<Layout />}>

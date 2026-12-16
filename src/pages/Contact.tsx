@@ -1,3 +1,4 @@
+import { trackEvent } from "@/lib/analytics";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Send, Instagram, Linkedin, Youtube } from "lucide-react";
@@ -55,11 +56,8 @@ const Contact = () => {
     try {
 
       await emailjs.send(
-
-        "service_dc3icld",
-
-        "template_eurv81r",
-
+        import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_dc3icld",
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_eurv81r",
         {
 
           name: formData.name,
@@ -71,12 +69,14 @@ const Contact = () => {
           message: formData.message,
 
         },
-
-        "MfxvE2bw211EPBOSs"
-
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "MfxvE2bw211EPBOSs"
       );
 
 
+
+      trackEvent("generate_lead", {
+        lead_source: "contact_form"
+      });
 
       setSubmitted(true);
 
