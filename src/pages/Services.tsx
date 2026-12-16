@@ -25,7 +25,7 @@ const sections = [
     ],
 
     desc:
-    "Driving visibility, engagement and measurable brand impact through creator-led narratives.",
+    "Influencer marketing, creator partnerships and campaign management designed to drive brand visibility and measurable engagement.",
   },
 
 
@@ -49,7 +49,7 @@ const sections = [
     ],
 
     desc:
-    "Crafting stories that inspire, influence and move audiences to action.",
+    "Media and film production, branded content and visual storytelling that inspire and engage audiences.",
   },
 
 
@@ -74,7 +74,7 @@ const sections = [
     ],
 
     desc:
-    "Creating memorable experiences that connect people with ideas and culture.",
+    "Brand activation, experiential marketing and live event production that connect people with ideas and culture.",
   },
 
 
@@ -99,7 +99,7 @@ const sections = [
     ],
 
     desc:
-    "Connecting talent with platforms, brands and audiences."
+    "Talent management, creator representation and strategic brand partnerships connecting African talent with new opportunities."
   }
 
 

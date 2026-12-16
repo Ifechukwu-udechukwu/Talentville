@@ -1,58 +1,59 @@
 export const siteOrigin = "https://www.talentvilleafrica.com";
+
 export const pageMetadata: Record<string, { title: string; description: string; url: string }> = {
   "/": {
-    "title": "Creator & Talent Agency | The Talentville Africa",
-    "description": "Talentville Africa connects brands and creators through influencer campaigns, talent representation, media production and creative experiences.",
+    "title": "Creative & Talent Agency in Nigeria | Talentville Africa",
+    "description": "Talentville Africa is a creative and talent agency connecting brands with creators through influencer marketing, media production and creative experiences.",
     "url": "https://www.talentvilleafrica.com/"
   },
   "/about": {
-    "title": "About Us | The Talentville Africa",
-    "description": "Discover Talentville Africa, a strategy, talent and storytelling company building cultural relevance and lasting audience connections.",
+    "title": "About Our Creative & Talent Agency | Talentville Africa",
+    "description": "Discover Talentville Africa, a strategy, talent and storytelling company connecting brands, creators and audiences through African culture.",
     "url": "https://www.talentvilleafrica.com/about"
   },
   "/services": {
-    "title": "Our Services | The Talentville Africa",
-    "description": "Explore influencer campaigns, media and film, productions, creative experiences and talent networks at Talentville Africa.",
+    "title": "Creative Agency Services in Nigeria | Talentville Africa",
+    "description": "Explore Talentville Africa's influencer marketing, talent management, media production, brand activation and creative event services.",
     "url": "https://www.talentvilleafrica.com/services"
   },
   "/our-work": {
-    "title": "Campaigns & Case Studies | The Talentville Africa",
-    "description": "Explore Talentville Africa’s creator campaigns, brand storytelling, live productions and cultural experiences.",
+    "title": "Creative Campaigns & Case Studies | Talentville Africa",
+    "description": "Explore our influencer marketing campaigns, brand storytelling, media productions and live creative experiences for leading brands.",
     "url": "https://www.talentvilleafrica.com/our-work"
   },
   "/our-team": {
-    "title": "Our Team | The Talentville Africa",
-    "description": "Meet the strategists, producers, managers and creatives behind Talentville Africa.",
+    "title": "Meet Our Creative & Strategy Team | Talentville Africa",
+    "description": "Meet the strategists, producers, talent managers and creative professionals behind Talentville Africa.",
     "url": "https://www.talentvilleafrica.com/our-team"
   },
   "/loud-urban-choir": {
-    "title": "Loud Urban Choir | The Talentville Africa",
-    "description": "Discover Loud Urban Choir, a contemporary vocal collective available for live concerts, events and creative collaborations.",
+    "title": "Loud Urban Choir | Live Performances & Event Bookings",
+    "description": "Discover Loud Urban Choir, a contemporary vocal collective available for corporate events, live concerts, festivals and creative collaborations.",
     "url": "https://www.talentvilleafrica.com/loud-urban-choir"
   },
   "/contact": {
-    "title": "Contact & Bookings | The Talentville Africa",
-    "description": "Contact Talentville Africa for brand campaigns, creator partnerships, talent bookings and creative production enquiries.",
+    "title": "Contact Talentville Africa | Campaigns & Talent Bookings",
+    "description": "Contact Talentville Africa for influencer marketing, talent bookings, brand partnerships, media production and creative event enquiries.",
     "url": "https://www.talentvilleafrica.com/contact"
   },
   "/services/influencer-campaigns": {
-    "title": "Influencer Campaigns & Brand Storytelling | The Talentville Africa",
-    "description": "Explore creator-led campaigns, influencer management, content production and brand storytelling.",
+    "title": "Influencer Marketing Agency in Nigeria | Talentville Africa",
+    "description": "Connect your brand with relevant creators through Talentville Africa's influencer marketing, campaign management, content production and brand storytelling.",
     "url": "https://www.talentvilleafrica.com/services/influencer-campaigns"
   },
   "/services/media-film": {
-    "title": "Media & Film | The Talentville Africa",
-    "description": "Explore editorial content, branded media, documentary and narrative production from Talentville Africa.",
+    "title": "Media & Film Production in Nigeria | Talentville Africa",
+    "description": "Explore Talentville Africa's media production services, including branded content, editorial storytelling, documentary and narrative production.",
     "url": "https://www.talentvilleafrica.com/services/media-film"
   },
   "/services/productions-experiences": {
-    "title": "Productions & Creative Experiences | The Talentville Africa",
-    "description": "Explore live productions, brand activations, cultural events and immersive creative experiences.",
+    "title": "Brand Activation & Event Production | Talentville Africa",
+    "description": "Discover brand activation, experiential marketing, live event production and cultural experiences created by Talentville Africa.",
     "url": "https://www.talentvilleafrica.com/services/productions-experiences"
   },
   "/services/talent-networks": {
-    "title": "Talent & Creator Networks | The Talentville Africa",
-    "description": "Discover talent representation, creator development and brand partnerships at Talentville Africa.",
+    "title": "Talent Management Agency in Nigeria | Talentville Africa",
+    "description": "Connect with African creative talent through Talentville Africa's talent representation, creator development, bookings and brand partnerships.",
     "url": "https://www.talentvilleafrica.com/services/talent-networks"
   }
 };

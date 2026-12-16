@@ -3,6 +3,21 @@ import { useState } from "react";
 import { serviceDetails } from "@/data/services";
 
 
+
+const serviceIntroductions: Record<string, string> = {
+  "influencer-campaigns":
+    "Talentville Africa helps brands connect with relevant audiences through influencer marketing in Nigeria and across Africa. Our services include campaign strategy, creator selection, influencer management, content production and performance reporting.",
+
+  "media-film":
+    "Our media and film production services bring brand stories to life through editorial content, branded media, documentaries and visual storytelling. We combine creative direction and production expertise to create meaningful content.",
+
+  "productions-experiences":
+    "Talentville Africa creates brand activations, experiential marketing campaigns and live events that connect brands with audiences. Our production services span creative planning, technical coordination, talent scheduling and event execution.",
+
+  "talent-networks":
+    "Our talent management and creator network connects African creative professionals with brands, audiences and commercial opportunities. We support talent representation, creator development, brand partnerships and bookings."
+};
+
 const ServiceDetails = () => {
 
 
@@ -64,11 +79,33 @@ const ServiceDetails = () => {
 
 
 
-          <h1 className="text-4xl md:text-5xl font-display font-bold mb-16">
+          <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">
 
             {data.title}
 
           </h1>
+
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-3xl mb-8">
+            {serviceIntroductions[service ?? ""]}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-6 mb-16">
+            <Link
+              to="/contact"
+              className="inline-flex items-center rounded-sm px-8 py-4 text-xs font-bold tracking-widest uppercase text-gold-foreground"
+              style={{ background: "var(--gradient-gold)" }}
+            >
+              Discuss Your Project
+            </Link>
+
+            <Link
+              to="/services"
+              className="text-sm font-semibold text-gold underline underline-offset-4"
+            >
+              Explore All Services
+            </Link>
+          </div>
+
 
 
 
