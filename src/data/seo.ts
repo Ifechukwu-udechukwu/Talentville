@@ -27,8 +27,8 @@ export const pageMetadata: Record<string, { title: string; description: string; 
     "url": "https://www.talentvilleafrica.com/our-team"
   },
   "/loud-urban-choir": {
-    "title": "Loud Urban Choir | Live Performances & Event Bookings",
-    "description": "Discover Loud Urban Choir, a contemporary vocal collective available for corporate events, live concerts, festivals and creative collaborations.",
+    "title": "Loud Urban Choir - Performances & Bookings | Talentville Africa",
+    "description": "Explore Loud Urban Choir on Talentville Africa, including contemporary choral music, live performance highlights and event booking enquiries.",
     "url": "https://www.talentvilleafrica.com/loud-urban-choir"
   },
   "/contact": {
