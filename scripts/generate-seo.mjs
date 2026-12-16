@@ -1,3 +1,4 @@
+import { choirSchema } from "../src/data/choirSchema.ts";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pageMetadata as pages } from "../src/data/seo.ts";
@@ -70,7 +71,12 @@ for (const [path, page] of Object.entries(pages)) {
 
   await writeFile(
     resolve(folder, "index.html"),
-    renderMetadata(page),
+    path === "/loud-urban-choir"
+      ? renderMetadata(page).replace(
+          "</head>",
+          `<script id="choir-structured-data" type="application/ld+json">${JSON.stringify(choirSchema)}</script>\n</head>`
+        )
+      : renderMetadata(page),
     "utf8"
   );
 

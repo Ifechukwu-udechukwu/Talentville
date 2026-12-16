@@ -1,3 +1,4 @@
+import { choirSchema } from "@/data/choirSchema";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { pageMetadata, siteOrigin } from "@/data/seo";
@@ -18,6 +19,25 @@ export default function PageSeo() {
       }
       element.content = value;
     };
+
+    const existingSchema =
+      document.getElementById("choir-structured-data");
+
+    if (path === "/loud-urban-choir") {
+      const script =
+        existingSchema || document.createElement("script");
+
+      script.id = "choir-structured-data";
+      script.setAttribute("type", "application/ld+json");
+      script.textContent = JSON.stringify(choirSchema);
+
+      if (!existingSchema) {
+        document.head.appendChild(script);
+      }
+    } else {
+      existingSchema?.remove();
+    }
+
     document.title = title;
     setMeta("name", "description", description);
     setMeta("name", "robots", page ? "index, follow" : "noindex, follow");

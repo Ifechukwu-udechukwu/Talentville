@@ -3,36 +3,36 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Music, Mic, Calendar, Users, Megaphone, Tent, Briefcase, Tv, Star, Handshake, UserRound } from "lucide-react";
 import { FaTiktok, FaInstagram, FaYoutube } from "react-icons/fa";
-import hero1 from "@/assets/loudslide1.jpeg";
-import hero2 from "@/assets/loudslide2.jpeg";
-import hero3 from "@/assets/loudslide3.jpeg";
-import hero4 from "@/assets/loudslide4.jpeg";
-import hero5 from "@/assets/loudslide5.jpeg";
-import hero6 from "@/assets/loudslide6.jpeg";
-import hero7 from "@/assets/loudslide7.jpeg";
-import hero8 from "@/assets/loudslide8.jpeg";
-import hero9 from "@/assets/loudslide9.jpeg";
-import hero10 from "@/assets/loudslide10.jpeg";
+import hero1 from "@/assets/choir-optimized/loudslide1.webp";
+import hero2 from "@/assets/choir-optimized/loudslide2.webp";
+import hero3 from "@/assets/choir-optimized/loudslide3.webp";
+import hero4 from "@/assets/choir-optimized/loudslide4.webp";
+import hero5 from "@/assets/choir-optimized/loudslide5.webp";
+import hero6 from "@/assets/choir-optimized/loudslide6.webp";
+import hero7 from "@/assets/choir-optimized/loudslide7.webp";
+import hero8 from "@/assets/choir-optimized/loudslide8.webp";
+import hero9 from "@/assets/choir-optimized/loudslide9.webp";
+import hero10 from "@/assets/choir-optimized/loudslide10.webp";
 
-import osareti from "@/assets/osareti.jpeg";
-import gideon from "@/assets/gideon.jpeg";
-import flora from "@/assets/flora.jpeg";
-import maechi from "@/assets/maechi.jpeg";
-import cabrini from "@/assets/cabrini.jpeg";
-import kenny from "@/assets/kenny.jpeg";
-import elizabeth from "@/assets/elizabeth.jpeg";
-import tamara from "@/assets/tamara.jpeg";
-import precious from "@/assets/precious.jpeg";
-import cynthia from "@/assets/cynthia.jpeg";
-import anita from "@/assets/anita.png";
-import troms from "@/assets/troms.jpeg";
-import jojo from "@/assets/jojo.jpeg";
-import dapo from "@/assets/dapo.jpeg";
-import freeborn from "@/assets/freeborn.png";
-import peace from "@/assets/peace.jpeg";
-import faith from "@/assets/faith.jpeg";
-import david from "@/assets/david.jpeg";
-import shiiro from "@/assets/shiiro.jpeg";
+import osareti from "@/assets/choir-optimized/osareti.webp";
+import gideon from "@/assets/choir-optimized/gideon.webp";
+import flora from "@/assets/choir-optimized/flora.webp";
+import maechi from "@/assets/choir-optimized/maechi.webp";
+import cabrini from "@/assets/choir-optimized/cabrini.webp";
+import kenny from "@/assets/choir-optimized/kenny.webp";
+import elizabeth from "@/assets/choir-optimized/elizabeth.webp";
+import tamara from "@/assets/choir-optimized/tamara.webp";
+import precious from "@/assets/choir-optimized/precious.webp";
+import cynthia from "@/assets/choir-optimized/cynthia.webp";
+import anita from "@/assets/choir-optimized/anita.webp";
+import troms from "@/assets/choir-optimized/troms.webp";
+import jojo from "@/assets/choir-optimized/jojo.webp";
+import dapo from "@/assets/choir-optimized/dapo.webp";
+import freeborn from "@/assets/choir-optimized/freeborn.webp";
+import peace from "@/assets/choir-optimized/peace.webp";
+import faith from "@/assets/choir-optimized/faith.webp";
+import david from "@/assets/choir-optimized/david.webp";
+import shiiro from "@/assets/choir-optimized/shiiro.webp";
 
 
 
@@ -124,6 +124,9 @@ const socialLinks = [
 
 
 
+
+
+
 const LoudUrbanChoir = () => {
 
   const [currentImage, setCurrentImage] = useState(0);
@@ -186,7 +189,7 @@ const LoudUrbanChoir = () => {
               Loud Urban <span className="italic font-normal">Choir.</span>
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl font-light">
-              A choral collective reimagining today's biggest songs through bold vocal arrangements, contemporary performance and unforgettable live experiences.
+              Loud Urban Choir is a Nigerian contemporary vocal collective reimagining popular music through bold vocal arrangements, choral harmonies and live performances for concerts, corporate events and special occasions.
             </p>
           </motion.div>
         </div>
@@ -224,7 +227,7 @@ const LoudUrbanChoir = () => {
         <div className="container mx-auto px-4 md:px-8">
 
           <h2 className="text-xl font-bold uppercase tracking-wider mb-10">
-            Available For
+            Live Performances &amp; Event Bookings
           </h2>
 
           {/* Available For Grid */}
@@ -284,7 +287,7 @@ const LoudUrbanChoir = () => {
             <div className="editorial-divider mb-6" />
             <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">ABOUT US:</p>
             <h2 className="text-4xl md:text-5xl font-display font-bold leading-tight mb-6">
-              The voice of <span className="italic font-normal">the city.</span>
+              About Loud Urban <span className="italic font-normal">Choir.</span>
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed font-light">
               <p>
@@ -330,7 +333,7 @@ const LoudUrbanChoir = () => {
         </p>
 
         <h2 className="text-4xl md:text-6xl font-display font-bold">
-          Moments on <span className="italic font-normal">stage.</span>
+          Songs &amp; live <span className="italic font-normal">performances.</span>
         </h2>
 
       </div>
@@ -351,7 +354,11 @@ const LoudUrbanChoir = () => {
             <div className="overflow-hidden rounded-sm border border-gold/10 bg-black">
 
               <video
-                controls preload="none" playsInline aria-label={show.title}
+                controls
+                preload="none"
+                playsInline
+                poster={`/videos/posters/${show.video.split("/").pop()?.replace(/\.mp4$/i, ".webp")}`}
+                aria-label={show.title}
                 className="w-full aspect-video object-cover"
               >
                 <source src={show.video} type="video/mp4" />
@@ -409,7 +416,7 @@ const LoudUrbanChoir = () => {
             <div className="editorial-divider mb-6" />
             <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">MEET THE COLLECTIVE:</p>
             <h2 className="text-4xl md:text-5xl font-display font-bold">
-              In <span className="italic font-normal">pictures.</span>
+              Loud Urban Choir <span className="italic font-normal">members.</span>
             </h2>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
@@ -430,7 +437,7 @@ const LoudUrbanChoir = () => {
                   <img
                     src={member.image} decoding="async"
                     loading="lazy"
-                    alt={member.name}
+                    alt={`${member.name} - Loud Urban Choir`}
                     className="w-full h-[380px] object-cover transition duration-500 group-hover:scale-105"
                   />
 
@@ -460,6 +467,84 @@ const LoudUrbanChoir = () => {
 
 
 
+
+      {/* Choir Booking FAQs */}
+      <section className="py-20 border-t border-gold/10">
+        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
+
+          <div className="editorial-divider mb-6" />
+
+          <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
+            Booking Information
+          </p>
+
+          <h2 className="text-4xl md:text-5xl font-display font-bold mb-10">
+            Frequently asked <span className="italic font-normal">questions.</span>
+          </h2>
+
+          <div className="space-y-4">
+            {[
+              {
+                question: "What type of music does Loud Urban Choir perform?",
+                answer: "The collective blends contemporary music, popular songs and choral harmonies through creative vocal arrangements."
+              },
+              {
+                question: "What events can I enquire about booking Loud Urban Choir for?",
+                answer: "Booking enquiries can cover live concerts, corporate events, festivals, television performances, brand campaigns and private events."
+              },
+              {
+                question: "How much does it cost to hire a choir?",
+                answer: "Contact Talentville Africa with your event location, date, performance requirements and budget to discuss availability and pricing."
+              },
+              {
+                question: "Where can I watch Loud Urban Choir performances?",
+                answer: "Explore the selected performance videos featured on this page."
+              },
+              {
+                question: "How do I submit a Loud Urban Choir booking enquiry?",
+                answer: "Use the booking button below or contact Talentville Africa with details of your proposed event."
+              }
+            ].map((item) => (
+              <details
+                key={item.question}
+                className="border border-gold/15 rounded-sm p-5 md:p-6"
+              >
+                <summary className="cursor-pointer font-display text-lg font-semibold">
+                  {item.question}
+                </summary>
+                <p className="mt-4 text-muted-foreground leading-relaxed">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-6 mt-10">
+            <Link
+              to="/contact"
+              className="text-gold font-semibold hover:underline"
+            >
+              Contact Talentville Africa
+            </Link>
+
+            <Link
+              to="/services/talent-networks"
+              className="text-gold font-semibold hover:underline"
+            >
+              Explore Talent Services
+            </Link>
+
+            <Link
+              to="/services/productions-experiences"
+              className="text-gold font-semibold hover:underline"
+            >
+              Explore Event Production
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
       {/* Booking CTA */}
       <section className="pb-32">
         <div className="container mx-auto px-4 md:px-8">
@@ -474,7 +559,7 @@ const LoudUrbanChoir = () => {
             <div className="relative z-10">
               <div className="editorial-divider mx-auto mb-8" />
               <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-                Book the <span className="italic font-normal">choir.</span>
+                Book Loud Urban <span className="italic font-normal">Choir.</span>
               </h2>
               <p className="text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed">
                 For events, performances, collaborations and special appearances — get in touch to bring
