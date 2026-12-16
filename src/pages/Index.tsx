@@ -29,10 +29,10 @@ const stats = [
 ];
 
 const pillars = [
-  { icon: Users, title: "Talent & Creator Networks", desc: "Connecting talent with platforms, brands and audiences." },
-  { icon: Megaphone, title: "Influencer Campaigns & Brand Storytelling", desc: "Driving visibility, engagement and measurable brand impact." },
-  { icon: Sparkles, title: "Productions & Creative Experiences", desc: "Creating memorable experiences that connect people with ideas and culture." },
-  { icon: Film, title: "Media & Film", desc: "Crafting stories that inspire, influence and move audiences to action." },
+  { icon: Users, title: "Talent & Creator Networks", desc: "Talent management, creator representation and strategic brand partnerships connecting African talent with brands and audiences.", href: "/services/talent-networks" },
+  { icon: Megaphone, title: "Influencer Campaigns & Brand Storytelling", desc: "Influencer marketing, creator-led campaigns and brand storytelling designed to drive engagement and measurable impact.", href: "/services/influencer-campaigns" },
+  { icon: Sparkles, title: "Productions & Creative Experiences", desc: "Brand activation, experiential marketing and live event production connecting people with ideas and culture.", href: "/services/productions-experiences" },
+  { icon: Film, title: "Media & Film", desc: "Creative media production, branded content and visual storytelling that inspire, influence and move audiences to action.", href: "/services/media-film" },
 ];
 
 const workTiles = [
@@ -185,7 +185,7 @@ const Index = () => {
             </h2>
           </div>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-light">
-            We sit at the intersection of strategy, talent and culture, designing the platforms, partnerships and stories that move brands, audiences and institutions forward. Influence is not accidental. It is designed.
+            Talentville Africa is a creative and talent agency in Nigeria, connecting brands with creators through influencer marketing, talent management, media production and creative experiences. We sit at the intersection of strategy, talent and culture. Influence is not accidental. It is designed.
           </p>
         </div>
       </section>
@@ -209,7 +209,8 @@ const Index = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {pillars.map((p) => (
-              <div
+              <Link
+                to={p.href}
                 key={p.title}
                 className="group glass-gold rounded-sm p-10 md:p-12 hover:border-gold/30 transition-all duration-500"
               >
@@ -220,7 +221,10 @@ const Index = () => {
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   {p.desc}
                 </p>
-              </div>
+                <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-gold">
+                  Explore service <ArrowRight size={14} />
+                </span>
+              </Link>
             ))}
           </div>
 
