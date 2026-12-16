@@ -220,6 +220,7 @@ export const serviceDetails = {
 
                 logo: johnventsLogo,
 
+                name: "Media & Film — Behind The Scenes",
                 subtitle: "Behind The Scenes",
 
 

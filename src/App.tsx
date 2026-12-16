@@ -1,30 +1,27 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import PageSeo from "./components/PageSeo";
 import Layout from "./components/Layout";
 import Index from "./pages/Index";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import LoudUrbanChoir from "./pages/LoudUrbanChoir";
-import OurWork from "./pages/OurWork";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import OurTeam from "./pages/OurTeam";
-import ServiceDetails from "./pages/ServiceDetails";
 
-const queryClient = new QueryClient();
+const RouteProviders = lazy(() => import("./components/RouteProviders"));
+const About = lazy(() => import("./pages/About"));
+const Services = lazy(() => import("./pages/Services"));
+const LoudUrbanChoir = lazy(() => import("./pages/LoudUrbanChoir"));
+const OurWork = lazy(() => import("./pages/OurWork"));
+const Contact = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const OurTeam = lazy(() => import("./pages/OurTeam"));
+const ServiceDetails = lazy(() => import("./pages/ServiceDetails"));
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Index />} />
+  <BrowserRouter>
+    <PageSeo />
+    <Suspense fallback={<div role="status" className="min-h-screen flex items-center justify-center bg-background text-gold">Loading...</div>}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Index />} />
+          <Route element={<RouteProviders />}>
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/loud-urban-choir" element={<LoudUrbanChoir />} />
@@ -33,11 +30,13 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/services/:service" element={<ServiceDetails />} />
           </Route>
+        </Route>
+        <Route element={<RouteProviders />}>
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+        </Route>
+      </Routes>
+    </Suspense>
+  </BrowserRouter>
 );
 
 export default App;

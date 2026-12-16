@@ -19,7 +19,7 @@ const About = () => (
     {/* Hero */}
     <section className="section-hero min-h-[70vh]">
       <div className="absolute inset-0">
-        <img src={aboutHero} alt="Inside Talentville" className="w-full h-full object-cover" />
+        <img src={aboutHero} loading="eager" fetchPriority="high" alt="Inside Talentville" className="w-full h-full object-cover" />
         <div className="section-hero-overlay" />
       </div>
       <div className="container mx-auto px-4 md:px-8 relative z-10">

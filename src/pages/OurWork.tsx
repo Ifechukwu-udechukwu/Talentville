@@ -166,7 +166,7 @@ const Campaigns = () => (
     {/* Hero */}
     <section className="section-hero min-h-[70vh]">
       <div className="absolute inset-0">
-        <img src={campaignsHero} alt="Campaign showcase" className="w-full h-full object-cover" />
+        <img src={campaignsHero} loading="eager" fetchPriority="high" alt="Campaign showcase" className="w-full h-full object-cover" />
         <div className="section-hero-overlay" />
       </div>
       <div className="container mx-auto px-4 md:px-8 relative z-10">

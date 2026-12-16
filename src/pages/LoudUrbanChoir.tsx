@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Music, Mic, Calendar, Users, Megaphone, Tent, Briefcase, Tv, Star, Handshake, UserRound } from "lucide-react";
-import { FaSpotify, FaTiktok, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaTiktok, FaInstagram, FaYoutube } from "react-icons/fa";
 import hero1 from "@/assets/loudslide1.jpeg";
 import hero2 from "@/assets/loudslide2.jpeg";
 import hero3 from "@/assets/loudslide3.jpeg";
@@ -40,7 +40,7 @@ import shiiro from "@/assets/shiiro.jpeg";
 const heroImages = [hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8, hero9, hero10];
 
 const highlights = [
-  { icon: Users, label: "18 MEMBERS + 1 MUSIC DIRECOR", value: "19" },
+  { icon: Users, label: "18 MEMBERS + 1 MUSIC DIRECTOR", value: "19" },
   { icon: Calendar, label: "DIGITAL VIEWS", value: "20M+" },
   { icon: Music, label: "Genre", value: "Contemporary Vocal Collective" },
   { icon: Mic, label: "Performances", value: "100+" },
@@ -119,11 +119,7 @@ const socialLinks = [
     label: "TikTok",
     url: "https://www.tiktok.com/@officialloud?_r=1&_t=ZS-97ili17VNae",
   },
-  {
-    icon: FaSpotify,
-    label: "Spotify",
-    url: "https://open.spotify.com/artist/your-id-here",
-  },
+
 ];
 
 
@@ -131,14 +127,34 @@ const socialLinks = [
 const LoudUrbanChoir = () => {
 
   const [currentImage, setCurrentImage] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const heroRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
+    const current = heroRef.current;
+    if (!current || paused) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const schedule = () => {
+      if (cancelled) return;
+      timer = setTimeout(async () => {
+        if (cancelled) return;
+        if (document.hidden || reducedMotion.matches) { schedule(); return; }
+        const next = (currentImage + 1) % heroImages.length;
+        const image = new Image();
+        image.src = heroImages[next];
+        try {
+          await image.decode();
+          if (!cancelled && !document.hidden && !reducedMotion.matches) setCurrentImage(next);
+          else if (!cancelled) schedule();
+        } catch { if (!cancelled) schedule(); }
+      }, 4000);
+    };
+    void current.decode().then(schedule).catch(schedule);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [currentImage, paused]);
 
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="overflow-hidden">
@@ -146,25 +162,14 @@ const LoudUrbanChoir = () => {
       <section className="section-hero min-h-[75vh]">
         <div className="absolute inset-0 overflow-hidden">
 
-          {heroImages.map((image, index) => (
-
-            <motion.img
-              key={index}
-              src={image}
-              alt={`Loud Urban Choir ${index + 1}`}
-              initial={{ opacity: 0 }}
-              animate={{
-                opacity: currentImage === index ? 1 : 0,
-                scale: currentImage === index ? 1.05 : 1,
-              }}
-              transition={{
-                opacity: { duration: 1.2 },
-                scale: { duration: 4, ease: "linear" },
-              }}
-              className="absolute inset-0 w-full h-full object-cover object-[50%_30%]"
-            />
-
-          ))}
+          <img
+            ref={heroRef}
+            src={heroImages[currentImage]}
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_30%]"
+          />
 
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
 
@@ -185,6 +190,10 @@ const LoudUrbanChoir = () => {
             </p>
           </motion.div>
         </div>
+        <button type="button" onClick={() => setPaused(value => !value)}
+          className="absolute bottom-5 right-4 z-10 rounded-sm border border-gold/30 bg-background/80 px-3 py-2 text-xs text-foreground">
+          {paused ? "Play slideshow" : "Pause slideshow"}
+        </button>
       </section>
 
       {/* Quick Stats */}
@@ -250,6 +259,7 @@ const LoudUrbanChoir = () => {
                   rel="noopener noreferrer"
                   className="p-3 border border-gold/20 rounded-sm hover:bg-gold/10 transition hover:scale-105"
                   title={social.label}
+                  aria-label={social.label}
                 >
                   <Icon className="text-gold" size={20} />
                 </a>
@@ -299,7 +309,7 @@ const LoudUrbanChoir = () => {
             className="relative h-[520px] md:h-[600px] overflow-hidden rounded-sm "
           >
             <img
-              src={hero3}
+              src={hero3} loading="lazy" decoding="async"
               alt="Loud Urban Choir performance"
               className="w-full h-full object-contain hover:scale-105 transition duration-700"
             />
@@ -341,7 +351,7 @@ const LoudUrbanChoir = () => {
             <div className="overflow-hidden rounded-sm border border-gold/10 bg-black">
 
               <video
-                controls
+                controls preload="none" playsInline aria-label={show.title}
                 className="w-full aspect-video object-cover"
               >
                 <source src={show.video} type="video/mp4" />
@@ -418,7 +428,7 @@ const LoudUrbanChoir = () => {
                 <div className="overflow-hidden rounded-sm border border-gold/15">
 
                   <img
-                    src={member.image}
+                    src={member.image} decoding="async"
                     loading="lazy"
                     alt={member.name}
                     className="w-full h-[380px] object-cover transition duration-500 group-hover:scale-105"
@@ -458,7 +468,7 @@ const LoudUrbanChoir = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="glass-gold rounded-sm p-16 md:p-24 text-center relative overflow-hidden"
+            className="glass-gold rounded-sm p-8 sm:p-16 md:p-24 text-center relative overflow-hidden"
           >
             <div className="absolute inset-0 opacity-10" style={{ background: "var(--gradient-gold)" }} />
             <div className="relative z-10">

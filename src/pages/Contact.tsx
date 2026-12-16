@@ -7,6 +7,7 @@ const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
 
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -17,15 +18,15 @@ const Contact = () => {
 
   const socials = [
     {
-      icon: Instagram,
+      icon: Instagram, label: "Instagram",
       href: "https://instagram.com/talentvilleafrica",
     },
     {
-      icon: Linkedin,
+      icon: Linkedin, label: "LinkedIn",
       href: "https://www.linkedin.com/company/the-talentville-agency/",
     },
     {
-      icon: Youtube,
+      icon: Youtube, label: "YouTube",
       href: "https://youtube.com/@thetalentvilleafrica7802",
     },
   ];
@@ -45,6 +46,8 @@ const Contact = () => {
 
 
 
+    if (loading) return;
+    setError("");
     setLoading(true);
 
 
@@ -95,7 +98,7 @@ const Contact = () => {
 
       console.error(err);
 
-      alert("Something went wrong.");
+      setError("Unable to send your message. Please try again or contact us via WhatsApp.");
 
     } finally {
 
@@ -120,13 +123,14 @@ const Contact = () => {
                 Whether you're a brand looking to launch a campaign or a creator wanting to join our roster, we'd love to hear from you.
               </p>
               <div className="space-y-4 text-sm text-muted-foreground">
-                <p className="text-gold font-medium"> info@talentvilleafrica.com</p>
+                <a href="mailto:info@talentvilleafrica.com" className="text-gold font-medium break-all">info@talentvilleafrica.com</a>
                 <p>Lagos • Canada • USA</p>
                 <div className="flex gap-5 pt-4">
-                  {socials.map(({ icon: Icon, href }, i) => (
+                  {socials.map(({ icon: Icon, href, label }, i) => (
                     <a
                       key={i}
                       href={href}
+                      aria-label={label}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-muted-foreground hover:text-gold transition-colors"
@@ -146,7 +150,7 @@ const Contact = () => {
 
 
 
-                  <div className="text-center">
+                  <div className="text-center" role="status">
 
                     <Send className="mx-auto text-gold mb-6" size={36} />
 
@@ -223,17 +227,17 @@ const Contact = () => {
                 </div>
 
               ) : (
-                <form onSubmit={handleSubmit} className="glass-gold rounded-sm p-10 space-y-6">
+                <form onSubmit={handleSubmit} aria-busy={loading} className="glass-gold rounded-sm p-10 space-y-6">
 
                   {/* Name */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                    <label htmlFor="contact-name" className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
                       Name
                     </label>
                     <input
                       required
                       type="text"
-                      name="name"
+                      id="contact-name" name="name" autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your name"
@@ -243,13 +247,13 @@ const Contact = () => {
 
                   {/* Phone Number */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                    <label htmlFor="contact-phone" className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
                       Phone Number
                     </label>
                     <input
                       required
                       type="tel"
-                      name="phone"
+                      id="contact-phone" name="phone" autoComplete="tel"
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="0123..."
@@ -259,13 +263,13 @@ const Contact = () => {
 
                   {/* Email */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                    <label htmlFor="contact-email" className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
                       Email
                     </label>
                     <input
                       required
                       type="email"
-                      name="email"
+                      id="contact-email" name="email" autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="you@example.com"
@@ -275,13 +279,13 @@ const Contact = () => {
 
                   {/* Message */}
                   <div>
-                    <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
+                    <label htmlFor="contact-message" className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-2 block">
                       Message
                     </label>
                     <textarea
                       required
                       rows={5}
-                      name="message"
+                      id="contact-message" name="message"
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Tell us about your project..."
@@ -289,6 +293,7 @@ const Contact = () => {
                     />
                   </div>
 
+                  {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
                   {/* Send Enquiry */}
                   <button
                     type="submit"
