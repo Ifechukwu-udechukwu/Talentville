@@ -19,6 +19,7 @@ const Services = lazy(() => import("./pages/Services"));
 const LoudUrbanChoir = lazy(() => import("./pages/LoudUrbanChoir"));
 const OurWork = lazy(() => import("./pages/OurWork"));
 const Contact = lazy(() => import("./pages/Contact"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const OurTeam = lazy(() => import("./pages/OurTeam"));
 const ServiceDetails = lazy(() => import("./pages/ServiceDetails"));
@@ -68,7 +69,14 @@ function AnalyticsConsent() {
             We use optional analytics cookies to understand
             how visitors use our website and improve your
             experience. You can accept or reject analytics
-            cookies and change your preference at any time.
+            cookies and change your preference at any time.{" "}
+            <a
+              href="/privacy-policy"
+              className="underline hover:text-white"
+            >
+              Privacy Policy
+            </a>
+            .
           </p>
 
           <div className="mt-5 grid grid-cols-2 gap-3">
@@ -132,6 +140,7 @@ const App = () => (
             <Route path="/our-work" element={<OurWork />} />
             <Route path="/our-team" element={<OurTeam />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
             <Route
               path="/services/:service"

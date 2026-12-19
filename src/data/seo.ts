@@ -55,5 +55,10 @@ export const pageMetadata: Record<string, { title: string; description: string; 
     "title": "Talent Management Agency in Nigeria | Talentville Africa",
     "description": "Connect with African creative talent through Talentville Africa's talent representation, creator development, bookings and brand partnerships.",
     "url": "https://www.talentvilleafrica.com/services/talent-networks"
+  },
+  "/privacy-policy": {
+    "title": "Privacy Policy | Talentville Africa",
+    "description": "Learn how Talentville Africa handles website information, cookies, analytics, visitor consent and privacy enquiries.",
+    "url": "https://www.talentvilleafrica.com/privacy-policy"
   }
 };

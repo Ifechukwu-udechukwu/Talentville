@@ -55,6 +55,7 @@ const Footer = () => {
                 { name: "Our Work", link: "/our-work" },
                 { name: "Loud Urban Choir", link: "/loud-urban-choir" },
                 { name: "Contact", link: "/contact" },
+                { name: "Privacy Policy", link: "/privacy-policy" },
               ].map((item) => (
                 <Link
                   key={item.link}
