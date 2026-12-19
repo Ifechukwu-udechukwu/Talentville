@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 src/assets/*.mp4
 public/videos/new/
+
+# Environment configuration
+.env
+.env.*
+!.env.example

@@ -114,3 +114,48 @@ await writeFile(
 
 console.log(`Successfully synchronized all ${Object.keys(pages).length} pages.`);
 console.log("Homepage responsive hero preload preserved.");
+
+
+// CHOIR_HERO_PRELOAD
+{
+  const fs = await import("node:fs/promises");
+
+  const assets = await fs.readdir("dist/assets");
+
+  const matches = assets.filter(
+    name => /^loudslide1-(?!mobile-)[\w-]+\.webp$/.test(name)
+  );
+
+  if (matches.length !== 1) {
+    throw new Error("Expected exactly one built choir hero image");
+  }
+
+  const mobileMatches = assets.filter(
+    name => /^loudslide1-mobile-[\w-]+\.webp$/.test(name)
+  );
+
+  if (mobileMatches.length !== 1) {
+    throw new Error("Missing mobile choir hero");
+  }
+
+  const htmlPath = "dist/loud-urban-choir/index.html";
+
+  let html = await fs.readFile(htmlPath, "utf8");
+
+  html = html.replace(
+    /<link\b[^>]*>/gi,
+    tag => /\brel=["']preload["']/i.test(tag)
+      && /\bas=["']image["']/i.test(tag)
+      ? ""
+      : tag
+  );
+
+  html = html.replace(
+    "</head>",
+    `<link rel="preload" as="image" imagesrcset="/assets/${mobileMatches[0]} 960w, /assets/${matches[0]} 1600w" imagesizes="(max-width: 767px) 480px, 100vw" fetchpriority="high" />\n</head>`
+  );
+
+  await fs.writeFile(htmlPath, html, "utf8");
+
+  console.log("Choir-specific hero preload generated.");
+}
