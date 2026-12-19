@@ -21,10 +21,15 @@ export function trackEvent(
 
   const analyticsWindow = window as AnalyticsWindow;
 
-  analyticsWindow.dataLayer =
-    analyticsWindow.dataLayer || [];
+  analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
 
+  // Clear previous event parameters to prevent stale tracking values.
   analyticsWindow.dataLayer.push({
+    page_path: undefined,
+    service_name: undefined,
+    booking_channel: undefined,
+    platform: undefined,
+    lead_source: undefined,
     ...parameters,
     event
   });
