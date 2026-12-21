@@ -53,6 +53,9 @@ export default function ConcertPopup() {
         <img
           className="concert-popup-poster"
           src="/loud-christmas-concert.webp"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           alt="Loud Sing With Us 2.0 live in concert. Fall in love with Christmas again. December 22 at 7 PM, The Podium, Lekki."
         />
         <button className="concert-popup-close" type="button" onClick={dismiss} aria-label="Close concert announcement">

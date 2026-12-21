@@ -16,7 +16,7 @@
 .concert-popup {
   position: relative;
   display: flex;
-  max-width: min(100%, 680px);
+  width: min(100%, 460px);
   max-height: 100%;
   align-items: center;
   justify-content: center;
@@ -26,8 +26,8 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: 100%;
-  max-height: calc(100dvh - 16px);
+  max-width: min(100%, 460px);
+  max-height: calc(100dvh - 48px);
   object-fit: contain;
 }
 
