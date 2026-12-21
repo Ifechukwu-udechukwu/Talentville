@@ -2,6 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
+.concert-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: rgb(0 0 0 / 78%);
+}
+
+.concert-popup {
+  position: relative;
+  display: flex;
+  max-width: min(100%, 680px);
+  max-height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.concert-popup-poster {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 16px);
+  object-fit: contain;
+}
+
+.concert-popup-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 75%));
+}
+
+.concert-popup-close:hover,
+.concert-popup-close:focus-visible {
+  background: rgb(0 0 0 / 28%);
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
 @layer base {
   :root {
     --background: 20 10% 5%;
