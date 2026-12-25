@@ -1,0 +1,58 @@
+.christmas-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(300px, calc(100vw - 32px), calc((100vh - 48px) * 0.8));
+  width: min(300px, calc(100vw - 32px), calc((100dvh - 48px) * 0.8));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid rgb(217 169 74 / 45%);
+  border-radius: 12px;
+  background: #16100c;
+  overflow: hidden;
+  box-shadow: 0 14px 48px rgb(0 0 0 / 35%);
+}
+
+.christmas-popup::backdrop {
+  background: rgb(0 0 0 / 42%);
+}
+
+.christmas-popup-card {
+  position: relative;
+}
+
+.christmas-popup-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.christmas-popup-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  background: rgb(16 10 6 / 75%);
+  color: white;
+  cursor: pointer;
+}
+
+.christmas-popup-close:hover,
+.christmas-popup-close:focus-visible {
+  background: #21150b;
+  outline: 2px solid #f6d38c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .christmas-popup {
+    width: min(270px, calc(100vw - 32px), calc((100vh - 48px) * 0.8));
+    width: min(270px, calc(100vw - 32px), calc((100dvh - 48px) * 0.8));
+  }
+}
