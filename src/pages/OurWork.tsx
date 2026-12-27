@@ -150,7 +150,7 @@ const campaigns = [
 
 
     impressions:
-      "1 Edition",
+      "2 Editions",
 
 
     color:

@@ -10,6 +10,9 @@ import heroMobile9 from "@/assets/choir-optimized/loudslide9-mobile.webp";
 import heroMobile10 from "@/assets/choir-optimized/loudslide10-mobile.webp";
 
 import { Link } from "react-router-dom";
+import { ConcertGallery } from "@/components/ConcertGallery";
+import { PerformancePhones } from "@/components/PerformancePhones";
+import { concertHeroSlides } from "@/data/concertAlbums";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Music, Mic, Calendar, Users, Megaphone, Tent, Briefcase, Tv, Star, Handshake, UserRound } from "lucide-react";
 import { FaTiktok, FaInstagram, FaYoutube } from "react-icons/fa";
@@ -50,6 +53,8 @@ import shiiro from "@/assets/choir-optimized/shiiro.webp";
 const mobileHeroImages = [heroMobile1, heroMobile2, heroMobile3, heroMobile4, heroMobile5, heroMobile6, heroMobile7, heroMobile8, heroMobile9, heroMobile10];
 
 const heroImages = [hero1, hero2, hero3, hero4, hero5, hero6, hero7, hero8, hero9, hero10];
+const originalSlides = heroImages.map((desktop, index) => ({ desktop, mobile: mobileHeroImages[index], wide: false }));
+const slides = [originalSlides[0], ...concertHeroSlides, ...originalSlides.slice(1)];
 
 const highlights = [
   { icon: Users, label: "18 MEMBERS + 1 MUSIC DIRECTOR", value: "19" },
@@ -156,11 +161,11 @@ const LoudUrbanChoir = () => {
       timer = setTimeout(async () => {
         if (cancelled) return;
         if (document.hidden || reducedMotion.matches) { schedule(); return; }
-        const next = (currentImage + 1) % heroImages.length;
+        const next = (currentImage + 1) % slides.length;
         const image = new Image();
         image.src = window.matchMedia("(max-width: 767px)").matches
-          ? mobileHeroImages[next]
-          : heroImages[next];
+          ? slides[next].mobile
+          : slides[next].desktop;
         try {
           await image.decode();
           if (!cancelled && !document.hidden && !reducedMotion.matches) setCurrentImage(next);
@@ -181,13 +186,13 @@ const LoudUrbanChoir = () => {
 
           <img
             ref={heroRef}
-            src={heroImages[currentImage]}
-            srcSet={`${mobileHeroImages[currentImage]} 960w, ${heroImages[currentImage]} 1600w`}
+            src={slides[currentImage].desktop}
+            srcSet={`${slides[currentImage].mobile} 960w, ${slides[currentImage].desktop} ${slides[currentImage].wide ? 1800 : 1600}w`}
             sizes="(max-width: 767px) 480px, 100vw"
             alt=""
             loading="eager"
             fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover object-[50%_30%]"
+            className={`absolute inset-0 w-full h-full ${slides[currentImage].wide ? "object-contain object-top md:object-cover md:object-[50%_30%]" : "object-cover object-[50%_30%]"}`}
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
@@ -204,6 +209,7 @@ const LoudUrbanChoir = () => {
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl font-light">
               Loud Urban Choir is a Nigerian contemporary vocal collective reimagining popular music through bold vocal arrangements, choral harmonies and live performances for concerts, corporate events and special occasions.
             </p>
+            <a href="#concert-gallery" className="mt-6 inline-flex items-center gap-2 rounded-md border border-gold/50 bg-background/60 px-5 py-3 text-xs font-bold uppercase tracking-wider text-gold hover:bg-gold hover:text-gold-foreground transition">View Concert Gallery <ArrowRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
         <button type="button" onClick={() => setPaused(value => !value)}
@@ -229,6 +235,8 @@ const LoudUrbanChoir = () => {
           </div>
         </div>
       </section>
+
+      <ConcertGallery />
 
       {/* Available For */}
 
@@ -328,63 +336,7 @@ const LoudUrbanChoir = () => {
 
 
 
-      {/* Selected Performances */}
-      <div className="text-center mb-16">
-
-        <div className="editorial-divider mx-auto mb-6" />
-
-        <p className="text-xs font-semibold tracking-[0.4em] uppercase text-gold mb-4">
-          Selected Performances
-        </p>
-
-        <h2 className="text-4xl md:text-6xl font-display font-bold">
-          Songs &amp; live <span className="italic font-normal">performances.</span>
-        </h2>
-
-      </div>
-
-
-      <div className="grid md:grid-cols-2 gap-10">
-
-        {performances.map((show, index) => (
-
-          <div
-            key={index}
-          >
-
-            <div className="overflow-hidden rounded-sm border border-gold/10 bg-black">
-
-              <video
-                controls
-                preload="none"
-                playsInline
-                poster={`/videos/posters/${show.video.split("/").pop()?.replace(/\.mp4$/i, ".webp")}`}
-                aria-label={show.title}
-                className="w-full aspect-video object-cover"
-              >
-                <source src={show.video} type="video/mp4" />
-              </video>
-
-            </div>
-
-            <div className="mt-5">
-
-              <h3 className="text-2xl font-display font-bold">
-                {show.title}
-              </h3>
-
-              <p className="text-sm uppercase tracking-widest text-gold mt-2">
-                {show.subtitle}
-              </p>
-
-            </div>
-
-          </div>
-
-        ))}
-
-      </div>
-
+      <PerformancePhones performances={performances} />
 
       {/* youtube button */}
       <div className="flex justify-center mt-16">
