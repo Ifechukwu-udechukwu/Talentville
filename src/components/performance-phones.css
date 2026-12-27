@@ -5,9 +5,9 @@
 .performance-phones-header { margin-bottom: 20px; }
 .performance-phones-carousel { max-width: 100%; margin: auto; }
 .performance-phones-track {
-  --phone-width: clamp(250px, 28vw, 320px);
-  --side-offset: clamp(137px, 15vw, 202px);
-  --outer-offset: clamp(250px, 25vw, 338px);
+  --phone-width: clamp(215px, 24vw, 260px);
+  --side-offset: clamp(114px, 12.6vw, 164px);
+  --outer-offset: clamp(202px, 20vw, 274px);
   display: grid;
   place-items: center;
   position: relative;
@@ -44,14 +44,14 @@
   aspect-ratio: 9/17.4;
   background: linear-gradient(135deg,#4a4238 0%,#171411 18%,#080706 55%,#453a2d 100%);
   border: 1px solid #7d6b54;
-  border-radius: 34px;
+  border-radius: 28px;
   box-shadow: 0 16px 30px #0009, inset 0 0 0 2px #1b1916;
   gap: 5px;
 }
 .is-featured .performance-phone-frame { border-color: #ab9360; box-shadow: 0 18px 42px #000c, inset 0 0 0 2px #1b1916; }
 .performance-phone-camera { height: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .performance-phone-camera i { height: 8px; width: 42px; border-radius: 10px; background: #050505; border: 1px solid #3d3933; }
-.performance-phone-screen { flex: 1; min-height: 0; overflow: hidden; border-radius: 23px; background: #000; display: grid; place-items: center; }
+.performance-phone-screen { flex: 1; min-height: 0; overflow: hidden; border-radius: 19px; background: #000; display: grid; place-items: center; }
 .performance-phone-screen video { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #000; }
 .performance-phone-home { height: 3px; width: 64px; border-radius: 5px; margin: 1px auto 0; background: #d3cbbd55; flex-shrink: 0; }
 .performance-phone-select {
@@ -77,7 +77,7 @@
 .performance-playback-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: hsl(var(--gold)); border: 1px solid hsl(var(--gold)/.26); background: hsl(var(--card)); padding: 8px 12px; font-size: 12px; border-radius: 999px; }
 .performance-playback-controls button:hover { border-color: hsl(var(--gold)); }
 @media (max-width: 639px) {
-  .performance-phones-track { --phone-width: min(68vw, 270px); --side-offset: 32vw; }
+  .performance-phones-track { --phone-width: min(58vw, 228px); --side-offset: 29vw; }
   .performance-phone-card.is-previous, .performance-phone-card.is-next { transform: translate(calc(-50% + var(--offset)), -50%) scale(.78); }
   .performance-phone-card.depth-2 { display: none; }
   .performance-phone-frame { padding: 7px 5px 6px; border-radius: 25px; }

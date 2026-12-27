@@ -8,23 +8,40 @@ export function PerformancePhones({ performances }: { performances: Performance[
   const track = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
   const [selected, setSelected] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => {
+    const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const connection = typeof navigator === "undefined" ? undefined : (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    return !reducedMotion && !connection?.saveData;
+  });
   const [soundOn, setSoundOn] = useState(false);
   const count = performances.length;
   const active = count ? selected % count : 0;
   useEffect(() => {
     const stage = track.current;
     if (!stage) return;
+    let timers: ReturnType<typeof setTimeout>[] = [];
     const updatePlayback = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
       const rect = stage.getBoundingClientRect();
-      const inView = rect.top < window.innerHeight && rect.bottom > 0 && rect.width > 0;
-      stage.querySelectorAll("video").forEach(video => {
+      const inView = document.visibilityState !== "hidden" && rect.top < window.innerHeight && rect.bottom > 0 && rect.width > 0;
+      const clips = [...stage.querySelectorAll("video")];
+      const featured = stage.querySelector<HTMLVideoElement>(".is-featured video");
+      const ordered = featured ? [featured, ...clips.filter(video => video !== featured)] : clips;
+      let delay = 0;
+      ordered.forEach(video => {
         const visible = playing && inView && video.getClientRects().length > 0;
-        video.autoplay = visible;
-        if (visible) {
-          if (video.paused) void video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
-        } else if (!video.paused) {
-          video.pause();
+        if (!visible) {
+          video.autoplay = false;
+          if (!video.paused) video.pause();
+        } else {
+          const start = () => {
+            video.autoplay = true;
+            if (video.paused) void video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+          };
+          if (delay === 0 || !video.paused) start();
+          else timers.push(setTimeout(start, delay));
+          delay += 250;
         }
       });
     };
@@ -32,9 +49,12 @@ export function PerformancePhones({ performances }: { performances: Performance[
     observer?.observe(stage);
     updatePlayback();
     window.addEventListener("resize", updatePlayback);
+    document.addEventListener("visibilitychange", updatePlayback);
     return () => {
+      timers.forEach(clearTimeout);
       observer?.disconnect();
       window.removeEventListener("resize", updatePlayback);
+      document.removeEventListener("visibilitychange", updatePlayback);
     };
   }, [active, count, playing]);
 
@@ -59,7 +79,7 @@ export function PerformancePhones({ performances }: { performances: Performance[
           <div className="editorial-divider mb-5" />
           <p className="text-xs font-semibold tracking-[0.32em] uppercase text-gold mb-3">Selected Performances</p>
           <h2 id="performance-phones-heading" className="text-4xl md:text-5xl font-display font-bold">Songs &amp; live <span className="italic font-normal">performances.</span></h2>
-          <p className="text-muted-foreground mt-3 text-sm">Videos play on mute. Bring any phone forward and turn on sound to enjoy the full performance.</p>
+          <p className="text-muted-foreground mt-3 text-sm">Videos play on mute by default. Bring any phone forward and turn on sound to enjoy the full performance.</p>
         </div>
       </div>
       <div className="performance-phones-carousel" role="group" aria-roledescription="carousel" aria-label="Performance videos"

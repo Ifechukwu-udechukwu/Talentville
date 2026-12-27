@@ -90,22 +90,22 @@ const performances = [
   {
     title: "Loud Urban Choir at Unilag - 3Kings Concert",
     subtitle: "3Kings Concert • Lagos",
-    video: "/videos/loudunilag.mp4",
+    video: "/videos/optimized/loudunilag.mp4",
   },
   {
     title: "Loud Urban Choir at Chivas Regal UCL Watch Party",
     subtitle: "Chivas Regal Performance",
-    video: "/videos/loudchivas.mp4",
+    video: "/videos/optimized/loudchivas.mp4",
   },
   {
     title: "Loud Urban Choir at John Alamu All-White Party",
     subtitle: "John Alamu All-White  Performance",
-    video: "/videos/loudjohnalamu.mp4",
+    video: "/videos/optimized/loudjohnalamu.mp4",
   },
   {
     title: "Loud Urban Choir at Wedding Ceremony",
     subtitle: "Special Performance",
-    video: "/videos/loudwedding.mp4",
+    video: "/videos/optimized/loudwedding.mp4",
   },
 ];
 
