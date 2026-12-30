@@ -1,0 +1,161 @@
+/* The same container + horizontal padding as the site's hero content. */
+.tal-newyear-position { position: absolute; inset-inline: 0; top: 12px; height: min(calc(100% - 24px), calc(100svh - 104px)); z-index: 20; pointer-events: none; }
+.tal-newyear-stage {
+  width: 100%; height: 100%; position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 8px; border: 1px solid #b88b46; background: #140b15; color: #fff6dc; pointer-events: auto;
+  box-shadow: 0 14px 46px #0009, inset 0 0 30px #0008;
+}
+.tal-stage-scene, .tal-stage-scene picture, .tal-stage-scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tal-stage-scene { background: radial-gradient(ellipse at 50% 40%,#45254b,#120914 75%); overflow: hidden; }
+.tal-stage-scene img { object-fit: cover; object-position: center 52%; transform: scale(1.035); transition: transform 1.8s cubic-bezier(.2,.7,.3,1); }
+.tal-newyear-stage.is-entered .tal-stage-scene img { transform: scale(1); }
+.tal-stage-scene::after { content: ""; position:absolute; inset: 0; background: linear-gradient(180deg, #10091511, transparent 55%, #120a15bb 77%, #100914 100%); pointer-events:none; }
+.tal-stage-sweep { position:absolute; z-index:1; inset:0; background: linear-gradient(102deg,transparent 26%,#fddc8a44 47%,#fff2ca55 50%,transparent 70%); transform:translateX(-110%); pointer-events:none; }
+.is-entered .tal-stage-sweep { animation: tal-stage-beam 1.4s .55s both ease-out; }
+@keyframes tal-stage-beam { to { transform:translateX(110%); opacity:0; } }
+.tal-curtain { position:absolute; z-index:2; top:0; bottom:0; width:50.15%; background:#5b071b url('/images/new-year-2027/velvet-curtain.webp') no-repeat; background-size:200% 100%; box-shadow:inset 0 0 26px #11000133; transition:transform 1.18s cubic-bezier(.6,.05,.21,1) .22s; }
+.tal-curtain-left { left:0; background-position:left center; }
+.tal-curtain-right { right:0; background-position:right center; }
+.is-entered .tal-curtain-left { transform:translateX(-101%); }
+.is-entered .tal-curtain-right { transform:translateX(101%); }
+.tal-ticket-cue {
+  position:absolute; z-index:3; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(12px,2.4vh,25px);
+  background:linear-gradient(90deg,#13000933,transparent 38%,transparent 62%,#13000933); padding:12px 12px 18px;
+}
+.tal-stage-eyebrow { color:#f9dfae; font-size:clamp(9px,1.1vw,13px); letter-spacing:.24em; text-transform:uppercase; font-weight:600; text-align:center; text-shadow:0 2px 8px #150000; }
+.tal-ticket-gold { position:relative; padding:5px; background:linear-gradient(130deg,#7e4820 0%,#ffe2a2 16%,#bd8235 31%,#fff0b6 52%,#a66524 83%,#eac080); width:clamp(188px,24vw,260px); transform:rotate(-6deg); box-shadow:0 18px 36px #0a0009aa; border-radius:15px 5px 15px 5px; }
+.tal-ticket-gold::after { content:""; position:absolute; inset:5px; border:1px dashed #f8dfa555; border-radius:9px 2px 9px 2px; pointer-events:none; }
+.tal-ticket { overflow:hidden; text-align:center; display:flex; flex-direction:column; align-items:center; padding: clamp(10px,2vh,20px) 8px 12px; background: radial-gradient(ellipse at 50% 10%,#35302b,#15120f 64%); color:#f3d093; border:1px solid #a46f37; border-radius:11px 2px 11px 2px; }
+.tal-ticket-logo { width:clamp(32px,6vh,57px); height:auto; margin-bottom:4px; }
+.tal-ticket strong { font-size:clamp(14px,1.7vw,21px); font-weight:800; line-height:1.12; letter-spacing:.035em; }
+.tal-ticket-africa { font-size:10px; letter-spacing:.13em; color:#e2ba76; }
+.tal-ticket-admit { margin:12px -8px 4px; padding:5px 7px; width:calc(100% + 16px); color:#2c1506; font-size:13px; font-weight:850; letter-spacing:.12em; background:linear-gradient(120deg,#c28c40,#ffe5a6,#c29049); }
+.tal-ticket-year { font-family:"Playfair Display",Georgia,serif; font-size:clamp(48px,8vh,76px); font-weight:700; line-height:1.1; color:#f9d58f; text-shadow:1px 2px #6c421c,-1px -1px #ffedba; }
+.tal-ticket-barcode { width:72%; height:21px; margin-top:9px; background:repeating-linear-gradient(90deg,#e2bd7a 0 2px,transparent 2px 5px,#e2bd7a 5px 6px,transparent 6px 10px,#e2bd7a 10px 14px,transparent 14px 18px); }
+.tal-ticket-small { margin-top:7px; font-size:8px; letter-spacing:.11em; }
+.tal-enter { display:inline-flex; gap:10px; align-items:center; justify-content:center; border:1px solid #f9d28c; border-radius:999px; padding:11px 24px; min-height:44px; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:600; font-size:clamp(17px,2vw,23px); color:#fff2d2; background:linear-gradient(180deg,#8c1730,#410916); box-shadow:0 0 0 3px #b577252a,0 6px 18px #1b000a99; transition:filter .18s, transform .18s; }
+.tal-enter:hover { filter:brightness(1.2); transform:translateY(-2px); }
+.tal-stage-close { position:absolute; z-index:5; right:10px; top:10px; display:grid; place-items:center; width:44px; height:44px; background:#180d13bd; border:1px solid #ffffff2e; border-radius:50%; color:#fff; }
+.tal-stage-close:focus-visible,.tal-enter:focus-visible { outline:2px solid #fff3ad; outline-offset:3px; }
+.tal-stage-greeting { position:absolute; bottom:0; inset-inline:0; z-index:1; text-align:center; padding:10px 20px clamp(16px,3vh,30px); background:linear-gradient(180deg,transparent,#100914e8 35%,#100914f2); animation:tal-stage-greeting 800ms 1.13s both; }
+.tal-stage-heading { font-family:"Playfair Display",Georgia,serif; font-style:italic; color:#ffe4b0; font-weight:500; font-size:clamp(23px,4vw,44px); line-height:1.12; outline:none; margin:0 0 6px; }
+.tal-stage-year-label { color:#f7d2a0; text-transform:uppercase; font-size:clamp(10px,1.4vw,14px); letter-spacing:.2em; font-weight:700; }
+.tal-stage-message { font-size:clamp(11px,1.45vw,15px); color:#f5e9df; margin:6px auto 0; max-width:38ch; line-height:1.35; }
+.tal-stage-signature { font-size:10px; color:#ddbc8b; margin-top:9px; letter-spacing:.06em; }
+.tal-stage-fallback { position:absolute; left:50%; top:43%; transform:translate(-50%,-50%); font-family:"Playfair Display",Georgia,serif; font-weight:800; color:#ffd16a; text-shadow:0 0 25px #c57a25; font-size:clamp(75px,14vw,200px); line-height:1; }
+@keyframes tal-stage-greeting { from { opacity:0;transform:translateY(14px); } to {opacity:1;transform:translateY(0);} }
+@media (max-width:640px) {
+ .tal-newyear-position { top:8px; height:min(calc(100% - 16px),calc(100svh - 96px)); }
+ .tal-newyear-stage { border-radius:6px; }
+ .tal-stage-scene img { object-fit:cover; object-position:center 49%; }
+ .tal-ticket-gold { width:min(212px,63%); }
+ .tal-stage-heading { font-size:clamp(21px,7vw,32px); }
+ .tal-stage-greeting { padding:12px 12px 18px; }
+}
+@media (max-height:540px) {
+ .tal-ticket-cue { gap:6px; padding:4px; }
+ .tal-ticket-gold { width:150px; padding:3px; }
+ .tal-ticket { padding:4px 4px 5px; }
+ .tal-ticket-logo {width:25px;}
+ .tal-ticket strong {font-size:12px;}
+ .tal-ticket-africa,.tal-ticket-small {font-size:7px;}
+ .tal-ticket-admit {margin-top:4px;padding:2px;font-size:10px;}
+ .tal-ticket-year {font-size:36px;}
+ .tal-ticket-barcode {height:11px;margin-top:3px;}
+ .tal-enter {font-size:15px;padding:4px 16px;min-height:36px;}
+ .tal-stage-message,.tal-stage-signature {margin-top:3px;}
+ .tal-stage-greeting {padding:5px 10px 9px;}
+ .tal-stage-heading{font-size:22px;}
+}
+@media (prefers-reduced-motion: reduce) {
+ .tal-curtain,.tal-stage-scene img,.tal-enter {transition:none;}
+ .tal-stage-greeting,.is-entered .tal-stage-sweep {animation:none;}
+ .tal-stage-sweep {display:none;}
+}
+.is-entered .tal-ticket-cue { pointer-events:none; animation: tal-ticket-dismiss 440ms cubic-bezier(.5,.05,.7,1) forwards; }
+@keyframes tal-ticket-dismiss { to { transform: translateY(-45px) scale(.91); opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .is-entered .tal-ticket-cue {animation:none;visibility:hidden;} }
+/* Keep the existing bottom-left cookie control outside the artwork and greeting. */
+.tal-newyear-position { height:min(calc(100% - 24px),calc(100svh - 148px)); }
+@media (max-width:640px) {
+ .tal-newyear-position { height:min(calc(100% - 16px),calc(100svh - 144px)); }
+ .tal-stage-scene img { object-fit:contain; object-position:center top; }
+ .tal-stage-scene::after { background:linear-gradient(180deg,transparent 45%,#10091411 62%,#100914 94%); }
+}
+@media (min-width:641px) and (max-height:640px) {
+ .tal-newyear-position { height:min(calc(100% - 24px),calc(100svh - 126px)); }
+}
+/* Compact Grand Reveal: ticket's four digits fly to the year line. */
+.tal-newyear-position{top:clamp(12px,calc((100svh - 570px)/2),130px);height:min(466px,calc(100svh - 144px));}
+.tal-newyear-stage{width:min(100%,720px);border-radius:12px;background:#190b16;}
+.tal-ticket-cue{gap:14px;}
+.tal-ticket-gold{width:216px;padding:4px;}
+.tal-ticket{padding:14px 8px 11px;}
+.tal-ticket-logo{width:42px;}
+.tal-ticket strong{font-size:16px;}
+.tal-ticket-admit{font-size:12px;margin-top:10px;padding:4px 7px;}
+.tal-ticket-year{display:flex;font-size:58px;line-height:1.06;}
+.tal-ticket-year span{display:inline-block;}
+.is-entered .tal-ticket-year{visibility:hidden;}
+.tal-ticket-barcode{height:18px;margin-top:7px;}
+.tal-enter{font-size:20px;padding:9px 22px;}
+.tal-stage-scene{background:radial-gradient(ellipse at 50% 38%,#5b1a2d 0%,#2d101e 43%,#160c12 83%);}
+.tal-stage-scene::before{content:"";position:absolute;inset:0;opacity:.17;background:repeating-linear-gradient(45deg,transparent 0 43px,#d7aa5a33 44px,transparent 45px 78px),repeating-linear-gradient(-45deg,transparent 0 43px,#d7aa5a22 44px,transparent 45px 78px);mask-image:radial-gradient(ellipse,#0000 16%,black 92%);}
+.tal-stage-scene::after{display:none;}
+.tal-gold-orbit{position:absolute;width:78%;height:55%;border:1px solid #e1ad6540;border-radius:50%;left:11%;top:25%;transform:rotate(-21deg) scale(.8);opacity:0;}
+.tal-gold-orbit-two{transform:rotate(21deg) scale(.8);border-color:#e1ad6529;}
+.is-entered .tal-gold-orbit{animation:tal-orbit 1.5s .3s both ease-out;}
+.is-entered .tal-gold-orbit-two{animation-delay:.48s;}
+@keyframes tal-orbit{0%{opacity:0;scale:.65;}50%{opacity:.9;}100%{opacity:.36;scale:1;}}
+.tal-curtain{transition:transform 1s cubic-bezier(.6,.05,.21,1) .05s;}
+.is-entered .tal-ticket-cue{animation:tal-ticket-dismiss-compact 660ms 80ms cubic-bezier(.5,.05,.7,1) forwards;}
+@keyframes tal-ticket-dismiss-compact{to{transform:translateY(30px) scale(.94);opacity:0;visibility:hidden;}}
+.tal-stage-close{z-index:6;}
+.tal-grand-reveal{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px 20px 20px;pointer-events:none;}
+.tal-brand-reveal{display:flex;align-items:center;gap:8px;color:#f7dea2;font-size:10px;font-weight:750;letter-spacing:.1em;line-height:1.2;animation:tal-copy 600ms 1.17s both;}
+.tal-brand-reveal img{width:27px;height:auto;}
+.tal-brand-reveal small{font-size:8px;font-weight:500;}
+.tal-number-line{display:flex;justify-content:center;align-items:center;line-height:1.04;font-size:clamp(100px,15vw,168px);font-weight:800;font-family:"Playfair Display",Georgia,serif;letter-spacing:-.035em;perspective:800px;padding:0 6px;}
+.tal-reveal-digit{display:block;transform-origin:center;position:relative;color:#e4ad47;background:linear-gradient(178deg,#fff4c4 5%,#f5d38b 33%,#b97321 49%,#ffda77 66%,#f0b750 82%,#bf7725 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7e481c) drop-shadow(0 5px 9px #1c090c);--dx:0px;--dy:55px;--from-scale:.4;}
+.tal-number-line:not([data-motion-ready="true"]) .tal-reveal-digit{visibility:hidden;}
+.tal-number-line[data-motion-ready="true"] .tal-reveal-digit{animation:tal-digit-rise 1.08s calc(var(--digit-i)*115ms) both cubic-bezier(.2,.75,.25,1);}
+@keyframes tal-digit-rise{0%{transform:translate(var(--dx),var(--dy)) rotate(-6deg) scale(var(--from-scale));filter:drop-shadow(0 1px 0 #7e481c);opacity:1;}32%{opacity:1;}67%{transform:translate(0,-13px) rotate(0deg) scale(1.045);filter:drop-shadow(0 0 9px #ffda7977) drop-shadow(0 3px 0 #8b4d1d);}100%{transform:translate(0,0) rotate(0deg) scale(1);filter:drop-shadow(0 2px 0 #7e481c) drop-shadow(0 5px 9px #1c090c);}}
+.tal-stage-greeting{position:static;padding:0;background:none;animation:tal-copy 650ms 1.48s both;max-width:100%;}
+.tal-stage-heading{font-style:italic;color:#ffe7c8;font-weight:500;font-size:clamp(24px,4vw,41px);line-height:1.1;margin:0 0 8px;}
+.tal-stage-message{font-size:clamp(12px,1.6vw,16px);max-width:36ch;line-height:1.4;margin:0 auto;}
+.tal-stage-signature{margin-top:12px;}
+@keyframes tal-copy{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:640px){
+ .tal-newyear-position{top:clamp(12px,calc((100svh - 570px)/2),70px);height:min(450px,calc(100svh - 144px));}
+ .tal-newyear-stage{border-radius:10px;}
+ .tal-ticket-gold{width:min(210px,63%);}
+ .tal-grand-reveal{padding:22px 12px 16px;gap:12px;}
+ .tal-number-line{font-size:clamp(76px,25vw,112px);}
+ .tal-stage-heading{font-size:clamp(26px,7.2vw,34px);}
+ .tal-stage-signature{margin-top:9px;}
+}
+@media(max-height:590px){
+ .tal-newyear-position{top:10px;}
+ .tal-ticket-cue{gap:6px;padding:4px;}
+ .tal-ticket-gold{width:174px;padding:3px;}
+ .tal-ticket{padding:7px 4px;}
+ .tal-ticket-logo{width:27px;}
+ .tal-ticket strong{font-size:13px;}
+ .tal-ticket-africa,.tal-ticket-small{font-size:7px;}
+ .tal-ticket-admit{margin-top:5px;padding:3px;font-size:10px;}
+ .tal-ticket-year{font-size:42px;}
+ .tal-ticket-barcode{height:12px;margin-top:3px;}
+ .tal-enter{font-size:16px;padding:5px 16px;min-height:40px;}
+ .tal-grand-reveal{gap:7px;padding:10px;}
+ .tal-number-line{font-size:clamp(75px,18vw,115px);}
+ .tal-stage-heading{font-size:26px;}
+ .tal-stage-signature{margin-top:5px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .tal-curtain{transition:none;}
+ .is-entered .tal-ticket-cue{animation:none;visibility:hidden;}
+ .tal-reveal-digit,.tal-number-line[data-motion-ready="true"] .tal-reveal-digit,.tal-stage-greeting,.tal-brand-reveal,.is-entered .tal-gold-orbit{animation:none;}
+}
+
+/* Keep the approved card centered on larger screens. */
+@media(min-width:641px){.tal-newyear-stage{margin-inline:auto;}}
