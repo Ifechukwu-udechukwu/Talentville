@@ -4,7 +4,7 @@ import "./ChristmasPopup.css";
 
 // Match EBA's Christmas greeting cadence in Lagos (UTC+1).
 const STARTS_AT = Date.UTC(2026, 11, 24, 23);
-const ENDS_AT = Date.UTC(2027, 0, 1, 23);
+const ENDS_AT = Date.UTC(2026, 11, 31, 23); // New Year takes over exactly at midnight Lagos time.
 const SESSION_KEY = "talentville-christmas-greeting-appearances-2026-v2";
 const MAX_APPEARANCES = 4;
 const INITIAL_DELAY = 1800;

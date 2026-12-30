@@ -108,23 +108,23 @@ describe("ChristmasPopup", () => {
     expect(visible()).toBeInTheDocument();
   });
 
-  it("does not load after January 1 in Lagos", () => {
-    vi.setSystemTime(new Date("2027-01-01T23:00:00Z"));
+  it("does not load after December 31 in Lagos", () => {
+    vi.setSystemTime(new Date("2026-12-31T23:00:00Z"));
     render(<ChristmasPopup />);
     expect(screen.queryByAltText(/Merry Christmas/)).not.toBeInTheDocument();
   });
 
   it("does not open a delayed image once the greeting has expired", () => {
-    vi.setSystemTime(new Date("2027-01-01T22:59:57Z"));
+    vi.setSystemTime(new Date("2026-12-31T22:59:57Z"));
     render(<ChristmasPopup />);
     advance(1800);
-    vi.setSystemTime(new Date("2027-01-01T23:00:00Z"));
+    vi.setSystemTime(new Date("2026-12-31T23:00:00Z"));
     loadImage(); advance(0);
     expect(visible()).not.toBeInTheDocument();
   });
 
   it("closes automatically at expiry", () => {
-    vi.setSystemTime(new Date("2027-01-01T22:59:57Z"));
+    vi.setSystemTime(new Date("2026-12-31T22:59:57Z"));
     render(<ChristmasPopup />);
     loadImage(); advance(1800);
     expect(visible()).toBeInTheDocument();
