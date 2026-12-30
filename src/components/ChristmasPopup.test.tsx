@@ -44,14 +44,26 @@ describe("ChristmasPopup", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("does not load outside Christmas Day and Boxing Day in Lagos", () => {
-    vi.setSystemTime(new Date("2026-12-26T23:00:00Z"));
+  it("shows the extended greeting once even if the original was dismissed", () => {
+    vi.setSystemTime(new Date("2026-12-30T11:00:00Z"));
+    localStorage.setItem("talentville-christmas-2026-dismissed", "true");
+    const { unmount } = render(<ChristmasPopup />);
+    openGreeting();
+    expect(screen.getByRole("dialog", { name: title })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close Christmas greeting" }));
+    unmount();
+    render(<ChristmasPopup />);
+    expect(screen.queryByAltText(/Merry Christmas/)).not.toBeInTheDocument();
+  });
+
+  it("does not load after January 1 in Lagos", () => {
+    vi.setSystemTime(new Date("2027-01-01T23:00:00Z"));
     render(<ChristmasPopup />);
     expect(screen.queryByAltText(/Merry Christmas/)).not.toBeInTheDocument();
   });
 
   it("closes automatically at expiry", () => {
-    vi.setSystemTime(new Date("2026-12-26T22:59:57Z"));
+    vi.setSystemTime(new Date("2027-01-01T22:59:57Z"));
     render(<ChristmasPopup />);
     openGreeting();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
