@@ -62,6 +62,24 @@ describe("ChristmasPopup", () => {
     expect(screen.queryByAltText(/Merry Christmas/)).not.toBeInTheDocument();
   });
 
+  it("does not open a delayed image once the greeting has expired", () => {
+    vi.setSystemTime(new Date("2027-01-01T22:59:57Z"));
+    render(<ChristmasPopup />);
+    act(() => { vi.advanceTimersByTime(1200); });
+    // A suspended tab can resume with network callbacks before its expiry timer.
+    vi.setSystemTime(new Date("2027-01-01T23:00:00Z"));
+    fireEvent.load(screen.getByAltText(/Merry Christmas/));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("closes on resume after another tab dismisses the greeting", () => {
+    render(<ChristmasPopup />);
+    openGreeting();
+    localStorage.setItem("talentville-christmas-2026-new-year-extension-dismissed", "true");
+    fireEvent(document, new Event("visibilitychange"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("closes automatically at expiry", () => {
     vi.setSystemTime(new Date("2027-01-01T22:59:57Z"));
     render(<ChristmasPopup />);

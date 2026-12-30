@@ -28,15 +28,27 @@ export default function ChristmasPopup() {
     if (!eligible) return;
     const delay = window.setTimeout(() => setDelayElapsed(true), SHOW_DELAY);
     const expiry = window.setTimeout(() => setEligible(false), Math.max(0, ENDS_AT - Date.now()));
+    const recheck = () => {
+      if (!shouldShow()) setEligible(false);
+    };
+    document.addEventListener("visibilitychange", recheck);
+    window.addEventListener("storage", recheck);
     return () => {
       window.clearTimeout(delay);
       window.clearTimeout(expiry);
+      document.removeEventListener("visibilitychange", recheck);
+      window.removeEventListener("storage", recheck);
     };
   }, [eligible]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!eligible || !loaded || !delayElapsed || !dialog) return;
+    // Network callbacks can run before expiry timers when a sleeping tab resumes.
+    if (!shouldShow()) {
+      setEligible(false);
+      return;
+    }
     if (!dialog.open) dialog.showModal();
     return () => {
       if (dialog.open) dialog.close();
