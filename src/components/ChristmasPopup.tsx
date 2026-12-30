@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import "./ChristmasPopup.css";
 
-// Christmas Day and Boxing Day in Lagos (UTC+1).
+// Christmas greeting extended through New Year's Day in Lagos (UTC+1).
 const STARTS_AT = Date.UTC(2026, 11, 24, 23);
-const ENDS_AT = Date.UTC(2026, 11, 26, 23);
-const DISMISSED_KEY = "talentville-christmas-2026-dismissed";
+const ENDS_AT = Date.UTC(2027, 0, 1, 23);
+const DISMISSED_KEY = "talentville-christmas-2026-new-year-extension-dismissed";
 const SHOW_DELAY = 1200;
 
 function shouldShow() {
