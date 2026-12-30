@@ -127,7 +127,7 @@ const Index = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-transparent" />
         </div>
-        <div data-tal-hero-content aria-hidden={newYearVisible || undefined} style={{ visibility: newYearVisible ? "hidden" : undefined }} className="container mx-auto px-4 md:px-8 relative z-10">
+        <div data-tal-hero-content ref={(element) => { if (element) element.inert = newYearVisible; }} className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="max-w-4xl">
             <div className="editorial-divider mb-8" />
             <p
@@ -155,7 +155,7 @@ const Index = () => {
         <NewYearStageSlot onVisibility={setNewYearVisible} />
         <button
           type="button"
-          style={{ visibility: newYearVisible ? "hidden" : undefined }}
+          disabled={newYearVisible}
           onClick={() => setPaused((value) => !value)}
           className="absolute bottom-5 right-4 z-10 rounded-sm border border-gold/30 bg-background/80 px-3 py-2 text-xs text-foreground"
         >
