@@ -4,7 +4,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import PageSeo from "./components/PageSeo";
 import Layout from "./components/Layout";
 import Index from "./pages/Index";
-import ChristmasPopup from "./components/ChristmasPopup";
 
 import {
   getConsent,
@@ -115,8 +114,7 @@ const App = () => (
   <BrowserRouter>
     <PageSeo />
     <AnalyticsConsent />
-    <ChristmasPopup />
-
+    
     <Suspense
       fallback={
         <div
