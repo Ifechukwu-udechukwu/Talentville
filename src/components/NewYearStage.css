@@ -159,3 +159,56 @@
 
 /* Keep the approved card centered on larger screens. */
 @media(min-width:641px){.tal-newyear-stage{margin-inline:auto;}}
+
+/* Hanging gold stars built into the stage: no additional asset downloads. */
+.tal-hanging-stars { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
+.tal-hanging-star {
+  position:absolute; top:0; left:var(--star-x); width:var(--star-size); padding-top:var(--star-drop);
+  transform-origin:50% 0; animation:tal-star-sway 4.8s ease-in-out var(--star-delay,0s) 3 alternate;
+}
+.tal-hanging-star::before {
+  content:""; position:absolute; width:1px; left:50%; top:0; height:var(--star-drop);
+  background:linear-gradient(#eac28544,#f8d78fbb 70%,#fff0b7);
+}
+.tal-hanging-star > span { display:block; aspect-ratio:1; filter:drop-shadow(0 0 7px #f8cf7c99); }
+.tal-hanging-star > span::before {
+  content:""; display:block; width:100%; height:100%;
+  clip-path:polygon(50% 0,61% 34%,98% 36%,69% 58%,79% 95%,50% 73%,21% 95%,31% 58%,2% 36%,39% 34%);
+  background:linear-gradient(135deg,#fff8d5 0%,#d79d46 41%,#fff0b0 51%,#996320 100%);
+}
+.tal-hanging-star-1 { --star-x:5%; --star-drop:70px; --star-size:24px; --star-delay:-.4s; }
+.tal-hanging-star-2 { --star-x:12%; --star-drop:112px; --star-size:38px; --star-delay:-1.3s; }
+.tal-hanging-star-3 { --star-x:20%; --star-drop:48px; --star-size:20px; --star-delay:-2.2s; }
+.tal-hanging-star-4 { --star-x:calc(80% - 20px); --star-drop:48px; --star-size:20px; --star-delay:-1.9s; }
+.tal-hanging-star-5 { --star-x:calc(88% - 38px); --star-drop:112px; --star-size:38px; --star-delay:-.7s; }
+.tal-hanging-star-6 { --star-x:calc(95% - 24px); --star-drop:70px; --star-size:24px; --star-delay:-2.7s; }
+@keyframes tal-star-sway { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+.tal-ticket-cue { z-index:4; }
+.tal-grand-reveal { z-index:5; }
+.tal-ticket-dedication { color:#f3dfb5; font-size:9px; line-height:1.2; margin-top:7px; max-width:22ch; }
+.tal-stage-message { max-width:49ch; font-size:clamp(12px,1.6vw,15px); line-height:1.48; text-wrap:pretty; }
+.tal-stage-signature { font-size:11px; }
+@media(min-width:641px) {
+  .tal-newyear-stage { width:min(100%,760px); }
+  .tal-grand-reveal { gap:8px; }
+  .tal-number-line { font-size:clamp(100px,14vw,152px); }
+}
+@media(max-width:640px) {
+  .tal-hanging-star-1,.tal-hanging-star-6 { --star-drop:52px; --star-size:17px; }
+  .tal-hanging-star-2,.tal-hanging-star-5 { --star-drop:84px; --star-size:24px; }
+  .tal-hanging-star-3,.tal-hanging-star-4 { display:none; }
+  .tal-stage-message { max-width:37ch; line-height:1.36; }
+  .tal-grand-reveal { gap:8px; padding-inline:16px; }
+}
+@media(max-height:590px) {
+  .tal-hanging-star { --star-drop:32px; --star-size:15px; }
+  .tal-ticket-dedication { margin-top:3px; font-size:8px; }
+  .tal-grand-reveal { gap:5px; }
+  .tal-stage-message { font-size:11px; line-height:1.3; }
+  .tal-number-line { font-size:clamp(60px,15vw,100px); }
+}
+@media(prefers-reduced-motion:reduce) { .tal-hanging-star { animation:none; } }
+/* Keep the rightmost ornament outside the close button's touch target. */
+@media(max-width:640px) {
+  .tal-hanging-star-6 { --star-drop:72px; --star-size:17px; }
+}
