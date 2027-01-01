@@ -7,6 +7,7 @@ import "./NewYearStage.css";
 const root = "/images/new-year-2027";
 const curtain = root + "/velvet-curtain.webp";
 const digits = ["2", "0", "2", "7"];
+const hangingStars = [1, 2, 3, 4, 5, 6];
 function persist(s: Session) {
   try { sessionStorage.setItem(NEW_YEAR_KEY, JSON.stringify(s)); } catch { /* Memory still caps the mounted greeting. */ }
 }
@@ -113,6 +114,9 @@ export default function NewYearStage({ onVisibility }: { onVisibility: (visible:
         </div>
         <div className="tal-curtain tal-curtain-left" aria-hidden="true" />
         <div className="tal-curtain tal-curtain-right" aria-hidden="true" />
+        <div className="tal-hanging-stars" aria-hidden="true">
+          {hangingStars.map(star => <span key={star} className={`tal-hanging-star tal-hanging-star-${star}`}><span /></span>)}
+        </div>
         <div className="tal-ticket-cue" aria-hidden={entered || undefined}>
           <p className="tal-stage-eyebrow">Your invitation to a new year</p>
           <div className="tal-ticket-gold" aria-hidden="true">
@@ -124,6 +128,7 @@ export default function NewYearStage({ onVisibility }: { onVisibility: (visible:
               <span ref={ticketYear} className="tal-ticket-year">{digits.map((digit, i) => <span key={i}>{digit}</span>)}</span>
               <span className="tal-ticket-barcode" />
               <span className="tal-ticket-small">A NEW CHAPTER · 01 JAN</span>
+              <span className="tal-ticket-dedication">Here’s to a year of remarkable moments.</span>
             </div>
           </div>
           <button type="button" aria-label="Open 2027 invitation" className="tal-enter" disabled={entered} onClick={enter}>Open 2027 <ArrowRight size={16} aria-hidden="true" /></button>
@@ -136,7 +141,7 @@ export default function NewYearStage({ onVisibility }: { onVisibility: (visible:
           <div className="tal-stage-greeting">
             <h2 ref={greeting} tabIndex={-1} className="tal-stage-heading">Happy New Year</h2>
             <span className="sr-only tal-stage-year-label">Happy New Year 2027</span>
-            <p className="tal-stage-message">Here's to the talent, culture and ideas that bring us together.</p>
+            <p className="tal-stage-message">Thank you for being part of our story. May 2027 bring new opportunities to celebrate talent, shape culture and tell stories that matter. Here’s to bold creative productions, unforgettable brand experiences and greater impact, together.</p>
             <p className="tal-stage-signature">With love, The Talentville Africa</p>
           </div>
         </div>}
